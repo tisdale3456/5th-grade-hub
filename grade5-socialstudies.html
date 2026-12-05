@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEWYqKIkUEtKamTY29UtU0x1jIYsUk1VVVUsUUsaQz1pg3y4wrsA/wARPTe+x8AsUkz29O0AAAAjS0Xu7eYeR0FZdm/U2NEAf38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABuwWlxAAAAGHRSTlP/KP//yP+gA1X///8B///+/wD//////wL/B43PAAACJUlEQVR42qWX65KkIAyFI4jT6uyCh8u8/5tuQHDsKt0GSfWPtsp8hIQTA23JfrZtmEZdaeM0JJdolN1f1d6Z8cqICPji1XWzcRRfO4D99SNLBOJAHvpHwk8EPPZnAgOGbXoOmLaBtpfusNdG32MPYPymQXfZQFMfYKKxDzDShxfwiXAPgMPuDf7XDnDwRDJIKUMgEkAbAFDBnG31aAFASHaSavELWWOt5Se6SccVAD56GfoDYBbBsD//1uoIoGV0MGFPht83wUBUAhwlf2NE8sDf/GgFKiPYA7BG4czjZ1eZg1BiTg5OFQBVAkA5ggUPAd6cknjaQi1AY+FjYNcR7zk1tUmMhfT+OL25CtasaNACjsMPkTdwXUX9Sc56jjvgc2k9GuWsMTvWMWU1CTT3A9YzKzqGH8gDzQ2F6583z+1ghn4KSBkIpPTDLaQ9RAvqURJLFmNPoWdl3OuYENVH+VqdN2e5AvB/NdHNQT6tBVXUFGrVKLw/VQ2iAOxFLa8AFNswvfUHc9sV6aohpRWPqmEpEciaCLJ8T8u5Iweypgq/ARf9NlbhAPxuWBZN6LpzIN9rNh89UdX1xD3i40s2+7x+vRZSGawR8dvqoPaOamyDGkGpjErw1z3sSuSW5hr6gRNkz+OFbW5pcFqVAWelRd9POLdqhCuT1TFstba0qiGPAd2DZveo2z1sd4/73ReO/itP76Wr/9rXffHsv/r2X767rv//ACoz7PUyPvL9AAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEWLnpdQbmh5kIkuUUri49y4wrsYQz1qg30+YFosUkwjS0X7+fLt7OUAAADS1tAeR0EAf38sUUwsUkwsUk3CysNLa2Svu7RhfHYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACjxECSAAAAGHRSTlP///8W///////+////AP//AkTaif/////PjG1sAAAA+klEQVR42oWTQRaDIAxEI0ptJgi2ot7/pg3YRSug2aBv/huSkNA0T/3y5kq8l15FmqcXN+M1zXSlJ4J6voyelmtgoVN+OGdKv2LIcviDfgA8KfrB+a1DFcDohHi1IkKoAFiT8gAP4sSgBAKpsIERj7N02JNDOACLWg4U849PV4RqFSkeycjWy9RYdzO4aLgF6P0inlag7bBvysQnGkBKYtMkfbWTyM5arnMyouxDZ/MjoBO1oFA6DJKdD8AUgD6FE6cWwXw/CgevDkBIZ/WxsHqJ3HWqD2O1D2Bjvdd5MYxGJ49ZQ/hrzWloUQ7t7djfLs7t6t0v7836fwDtWCa7vAA7wgAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 5 Social Studies</title>
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#A9761F; --on-brand:#FFFFFF;
+    --u1:#46579E; --u2:#A9761F; --u3:#BC5A38;
+    --draft:#BC5A38; --warn:#A9761F;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#D6A94F; --on-brand:#2A1F0A;
+      --u1:#8C9AD8; --u2:#D6A94F; --u3:#E38A65;
+      --draft:#E38A65; --warn:#D6A94F;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#D6A94F; --on-brand:#2A1F0A;
+    --u1:#8C9AD8; --u2:#D6A94F; --u3:#E38A65;
+    --draft:#E38A65; --warn:#D6A94F;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3,h4{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.6rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px; height:6px; border-radius:50%; background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.5rem); line-height:1.02; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:64ch;}
+  .mast .meta{display:flex; flex-wrap:wrap; gap:.5rem .9rem; margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+  .mast .meta b{color:var(--ink-soft); font-weight:500;}
+
+  .draftbar{display:flex; align-items:flex-start; gap:.6rem; background:color-mix(in srgb,var(--draft) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--draft) 35%,transparent); border-radius:12px; padding:.8rem 1.1rem; margin-bottom:1.2rem; font-size:.88rem; color:var(--ink-soft); line-height:1.55;}
+  .draftbar .lbl{color:var(--draft); font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; flex:none;}
+  .draftbar ul{margin:.4rem 0 0; padding-left:1.1rem;}
+  .draftbar li{margin-bottom:.2rem;}
+  .draftbar li b{color:var(--ink);}
+
+  section{margin-bottom:3rem;}
+  .shead{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.2rem; padding-bottom:.6rem; border-bottom:1px solid var(--line);}
+  .shead h2{font-size:1.6rem;}
+  .shead .cap{color:var(--ink-soft); font-size:.9rem; max-width:56ch;}
+  .count{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+
+  .ugrid{display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem;}
+  .ucard{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; border-top:3px solid var(--uc);}
+  .ucard .top{padding:.9rem 1.1rem; border-bottom:1px solid var(--line-soft);}
+  .ucard .top .un{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--uc); font-weight:500;}
+  .ucard .top .ut{font-family:"Fraunces",serif; font-size:1.2rem; color:var(--ink); margin-top:.2rem;}
+  .ucard .top .ud{font-size:12px; color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; margin-top:.3rem;}
+  .ucard .body{padding:.8rem 1.1rem 1rem;}
+  .ucard .body ol{margin:0; padding-left:1.1rem; font-size:.86rem; color:var(--ink-soft); line-height:1.6;}
+  .ucard .body ol li{margin-bottom:.15rem;}
+  .ucard .body .stdct{margin-top:.5rem; font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--ink-faint);}
+
+  table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+  thead th{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); text-align:left; font-weight:500; padding:.6rem .85rem; border-bottom:1px solid var(--line);}
+  td{padding:.65rem .85rem; border-bottom:1px solid var(--line-soft); vertical-align:top; font-size:.88rem;}
+  tr:last-child td{border-bottom:none;}
+  .mo{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink); white-space:nowrap; font-weight:500; width:6rem;}
+  .un{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.04em; text-transform:uppercase; padding:.1rem .4rem; border-radius:5px; border:1px solid var(--uc); color:var(--uc); white-space:nowrap;}
+  .chk{font-size:.78rem; color:var(--ink-faint); font-style:italic;}
+
+  /* ---- unit deep-dive ---- */
+  .udeep{border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:1.4rem;}
+  .udeep .uhead{background:color-mix(in srgb,var(--uc) 10%,var(--surface)); border-bottom:1px solid color-mix(in srgb,var(--uc) 28%,var(--line)); padding:1rem 1.3rem;}
+  .udeep .uhead .un{border-color:var(--uc); color:var(--uc);}
+  .udeep .uhead h3{font-size:1.35rem; margin-top:.25rem;}
+  .udeep .uhead .ud2{font-size:.86rem; color:var(--ink-soft); margin-top:.3rem;}
+  .udeep .ubody{padding:1.1rem 1.3rem 1.3rem; background:var(--surface-2);}
+  .udeep .ublock{margin-bottom:1.3rem;}
+  .udeep .ublock:last-child{margin-bottom:0;}
+  .udeep .ublock h4{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.6rem;}
+
+  .stditem{display:flex; gap:.7rem; padding:.4rem 0; border-bottom:1px solid var(--line-soft); font-size:.84rem;}
+  .stditem:last-child{border-bottom:none;}
+  .stditem .sc{flex:none; width:6.2rem; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--uc); font-weight:500;}
+  .stditem .sd{color:var(--ink-soft); line-height:1.5;}
+
+  .eqlist{margin:0; padding-left:1.2rem; font-size:.9rem; color:var(--ink-soft); line-height:1.7;}
+  .eqlist li{margin-bottom:.2rem;}
+  .eqcut{color:var(--ink-faint); font-style:italic;}
+
+  .tlist{display:flex; flex-direction:column;}
+  .titem{display:flex; gap:.85rem; padding:.85rem 0; border-bottom:1px solid var(--line-soft);}
+  .titem:last-child{border-bottom:none;}
+  .titem .tk{flex:none; width:1.9rem; height:1.9rem; margin-top:.1rem; border-radius:7px; display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:500; color:var(--uc); background:color-mix(in srgb,var(--uc) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--uc) 26%,transparent);}
+  .titem .tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:.35rem;}
+  .titem .tt{font-size:.95rem; color:var(--ink); font-weight:500;}
+  .titem .tstd{font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--ink-faint);}
+  .titem .tobj{font-size:.82rem; color:var(--ink-soft); line-height:1.5;}
+  .titem .tres{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.15rem;}
+  .res{font-family:"IBM Plex Mono",monospace; font-size:10.5px; padding:.22rem .55rem; border-radius:6px; background:var(--surface); border:1px dashed var(--line); color:var(--ink-faint);}
+
+  .vocgrid{display:grid; grid-template-columns:1fr; gap:.55rem;}
+  .vocrow{font-size:.83rem; line-height:1.6;}
+  .vocrow b{color:var(--ink); font-weight:500;}
+  .vocrow span{color:var(--ink-soft);}
+
+  .aplan{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.7rem;}
+  .acard{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.7rem .85rem;}
+  .acard h5{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--uc); margin:0 0 .35rem;}
+  .acard p{font-size:.8rem; color:var(--ink-soft); margin:0; line-height:1.5;}
+
+  .u3empty{background:color-mix(in srgb,var(--u3) 8%,var(--surface-2)); border:1px dashed color-mix(in srgb,var(--u3) 40%,var(--line)); border-radius:10px; padding:.9rem 1.1rem; font-size:.86rem; color:var(--ink-soft); line-height:1.6;}
+  .u3empty b{color:var(--u3);}
+
+  .folder{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-top:2.2rem; box-shadow:var(--shadow);}
+  .folder h3{font-size:1.05rem; margin-bottom:.6rem;}
+  .fl{display:flex; flex-direction:column;}
+  .fl a{display:flex; align-items:baseline; gap:.5rem; padding:.55rem .2rem; border-bottom:1px solid var(--line-soft); font-size:.9rem;}
+  .fl a:last-child{border-bottom:none;}
+  .fl a .arw{color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; font-size:11px;}
+
+  .foot{border-top:1px solid var(--line); margin-top:1.6rem; padding-top:1.3rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:78ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+
+  @media (max-width:760px){
+    .ugrid{grid-template-columns:1fr;}
+    .stditem{flex-direction:column; gap:.15rem;}
+    .titem{flex-direction:column;}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .mast{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  }
+  </style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+<style>
+  /* Grade 5 additions (not on the Grade 4 page) */
+  .g3note{font-size:.84rem;color:var(--ink-soft);line-height:1.55;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--q3);border-radius:10px;padding:.75rem .95rem;margin:.9rem 0 1.2rem;}
+  .g3note b{color:var(--ink);font-weight:600;}
+  .g3grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;}
+  .g3grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .g3chips{display:flex;flex-wrap:wrap;gap:4px 6px;margin:.35rem 0 .2rem;}
+  .g3chips span,.g3chips a{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);background:var(--surface-2);text-decoration:none;}
+  .g3chips a{color:var(--brand,var(--q1));}
+  .g3list{margin:.3rem 0 .5rem;padding-left:1.1rem;font-size:.86rem;color:var(--ink-soft);line-height:1.5;}
+  .g3h{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin:.7rem 0 .2rem;}
+  .g3wk{width:100%;border-collapse:collapse;font-size:.86rem;}
+  .g3wk th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);}
+  .g3wk td{padding:.55rem .5rem;border-bottom:1px solid var(--line-soft,var(--line));vertical-align:top;color:var(--ink-soft);line-height:1.45;}
+  .g3wk td b{color:var(--ink);font-weight:600;}
+  .g3wk .dt{white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink);}
+  .g3wk .ts{display:inline-block;margin:.15rem .25rem 0 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--q2) 14%,transparent);color:var(--ink);}
+  .g3scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  @media (max-width:760px){.g3grid,.g3grid.two{grid-template-columns:1fr;} .g3wk{font-size:.82rem;}}
+</style>
+<style id="al-style">a.al{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:3px}a.al:hover,a.al:focus-visible{text-decoration-style:solid}</style>
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Grade 5 Social Studies year at a glance, read from the district's Grade 5 Social Studies pacing calendar and its Unit Planning Organizers for Units 1 and 2.</h2>
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> <a href="index.html" style="color:inherit;">5th Grade Hub</a> · Social Studies</div>
+    <h1>Grade 5 Social Studies</h1>
+    <p class="sub">Early America, unit by unit: Migration and Settlement; The Colonial Era; The American Revolution; The United States Constitution and Civic Participation. Standards, essential questions and vocabulary come from the district&rsquo;s own documents.</p>
+    <div class="meta"><span><b>Units</b> 4, one per quarter</span><span><b>Source</b> Grade 5 Social Studies folder (Pacing Calendar + Unit Planning Organizers), SY 2026&ndash;27</span></div>
+  </header>
+  <div class="draftbar">
+    <span class="lbl">Read carefully</span>
+    <div>Gaps in the district folder, carried through rather than papered over:
+      <ul><li><b>Units 3 and 4 have no Unit Planning Organizer</b> in this year&rsquo;s Grade 5 folder (checked Dec 5, 2026). Last year&rsquo;s (2025&ndash;26) unit plans have the same four unit titles, so every unit card links its 2025&ndash;26 plan, and the quarter guides are listed below.</li><li><b>The pacing calendar has a row that isn&rsquo;t social studies:</b> &ldquo;Aug 28-Oct 15 · Unit 1 Understand the Place Value System · 5.NBT.1-7 · IAB Number and Operations in Base Ten&rdquo; (a Grade 5 math unit). It is left out here.</li></ul>
+    </div>
+  </div>
+
+  <section id="units">
+    <div class="shead"><div><h2>The four units</h2><span class="cap">Quarters and standards from the district&rsquo;s 2026&ndash;27 Grade 5 Social Studies Pacing Calendar.</span></div><span class="count">Q1 &ndash; Q4</span></div>
+    <div class="ugrid">
+      <div class="ucard" style="--uc:var(--u1);">
+        <div class="top"><div class="un"><a class="al" href="#unit1">Unit 1</a> &middot; Quarter 1</div><div class="ut"><a class="al" href="#unit1">Migration and Settlement</a></div><div class="ud"><a href="#unit1">Unit Planning Organizer, in full below</a> &middot; <a href="open.html#f=2/3cd1e5fb29bc70dc2e34bc8e46f3adf7&amp;t=Unit%201%20Plan%20Grade%205" target="_blank" rel="noopener">2025&ndash;26 Unit 1 plan (PDF)</a></div></div>
+        <div class="body"><div class="g3chips"><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.14.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Geo.8.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.14.b</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.5.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Geo.4.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Civ.6.a</a></span></div><div class="stdct">6 social studies standards · literacy RI.5.1 RI.5.2 RI.5.3 RI.5.4 RI.5.5 RI.5.6</div></div>
+      </div>
+      <div class="ucard" style="--uc:var(--u2);">
+        <div class="top"><div class="un"><a class="al" href="#unit2">Unit 2</a> &middot; Quarter 2</div><div class="ut"><a class="al" href="#unit2">The Colonial Era</a></div><div class="ud"><a href="#unit2">Unit Planning Organizer, in full below</a> &middot; <a href="open.html#f=1/33a4c0aa1fda5103c06393677e5e829d&amp;t=Unit%202%20plan%20grade%205" target="_blank" rel="noopener">2025&ndash;26 Unit 2 plan (PDF)</a></div></div>
+        <div class="body"><div class="g3chips"><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Geo.2.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Eco.5.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Eco.14.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.9.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Eco.3.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Eco.4.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Eco.4.b</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.14.c</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.14.d</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Civ.4.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.16.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Civ.8.a</a></span></div><div class="stdct">12 social studies standards · literacy RI.5.1 RI.5.2 RI.5.3 RI.5.4 RI.5.5 RI.5.6</div></div>
+      </div>
+      <div class="ucard" style="--uc:var(--u3);">
+        <div class="top"><div class="un"><a class="al" href="#units">Unit 3</a> &middot; Quarter 3</div><div class="ut"><a class="al" href="#units">The American Revolution</a></div><div class="ud">no 2026&ndash;27 organizer yet &middot; <a href="open.html#f=3/2660f796111e2f27fd5b74dee4697c11&amp;t=Unit%203%20plan%20grade%205" target="_blank" rel="noopener">2025&ndash;26 Unit 3 plan (PDF)</a></div></div>
+        <div class="body"><div class="g3chips"><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.1.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Eco.1.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.4.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.4.b</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.6.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.10.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.14.e</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.16.b</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.16.c</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Eco.15.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.14.f</a></span></div><div class="stdct">11 social studies standards · literacy RI.5.1 RI.5.2 RI.5.3 RI.5.4 RI.5.5 RI.5.6 RI.5.7 RI.5.8 RI.5.9 RI.5.10</div></div>
+      </div>
+      <div class="ucard" style="--uc:var(--u3);">
+        <div class="top"><div class="un"><a class="al" href="#units">Unit 4</a> &middot; Quarter 4</div><div class="ut"><a class="al" href="#units">The United States Constitution and Civic Participation</a></div><div class="ud">no 2026&ndash;27 organizer yet &middot; <a href="open.html#f=2/58459142515c99ada67aa259ea189263&amp;t=Unit%204%20plan%20grade%205" target="_blank" rel="noopener">2025&ndash;26 Unit 4 plan (PDF)</a></div></div>
+        <div class="body"><div class="g3chips"><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Civ.3.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Civ.4.b</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Civ.5.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Civ.10.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Civ.14.a</a></span><span><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Civ.10.b</a></span></div><div class="stdct">6 social studies standards · literacy RI.5.1 RI.5.2 RI.5.3 RI.5.4 RI.5.5 RI.5.6 RI.5.7 RI.5.8 RI.5.9 RI.5.10</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="unit1">
+    <div class="shead"><div><h2>Unit 1, in full</h2><span class="cap">The district&rsquo;s Unit Planning Organizer for Unit 1: standards, essential questions, what students will know and do, big ideas, assessment and vocabulary.</span></div></div>
+    <div class="udeep" style="--uc:var(--u1);">
+      <div class="uhead"><span class="un">Unit 1</span><h3>Migration and Settlement</h3><div class="ud2">Grade 5 &middot; Social Studies &middot; <a href="open.html#f=3/1722a9329498186200bc7d49fd384a70&amp;t=Unit%201%20Planning%20Organizer" target="_blank" rel="noopener">Planning Organizer (PDF)</a></div></div>
+      <div class="ubody">
+        <div class="ublock"><h4>Priority standards</h4><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.14.a</a></span><span class="sd">Explain probable causes and effects of the migration of Indigenous peoples and the formation of Native nations in North America (e.g., archeological evidence).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Geo.8.a</a></span><span class="sd">Describe the connection between natural resources and human settlement patterns in the Atlantic and Pacific Worlds (e.g., Caribbean, Europe, North America, South America, West Africa).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.14.b</a></span><span class="sd">Describe the causes and effects of European exploration and settlement of the Americas (e.g., conflict, enslavement, land rights, sovereignty, trade).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.5.a</a></span><span class="sd">Explain how the culture and experiences of African, Indigenous, and European people influenced their perspectives during the Age of Exploration (e.g., cultural norms, political beliefs, trade motives, exploitation).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Geo.4.a</a></span><span class="sd">Explain how cultural diffusion of agricultural and technological knowledge held by African, Indigenous, and European communities contributed to North American settlements (e.g., rice cultivation, open field system, companion planting).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Civ.6.a</a></span><span class="sd">Describe gender roles within and among Black, Indigenous, and European communities in early United States history.</span></div></div>
+        <div class="ublock"><h4>Essential questions</h4><ul class="g3list"><li>How did the movement of people contribute to social and political developments during this period?</li><li>How did the exploration of Europeans impact historical developments during this era?</li></ul></div>
+        <div class="ublock"><h4>Students will know</h4><ul class="g3list"><li>Possible causes and effects of the migration of Indigenous peoples</li><li>Possible causes and effects of the forming of Native Nations in North America</li><li>Natural resources are connected to where people settle, using Atlantic world and Pacific world examples</li><li>Causes and effects of European exploration of the Americas</li><li>Causes and effects of the European settlement of the Americas</li><li>The cultures and experiences of specific groups influence their perspective on a period of time</li><li>Different cultures have their own expertise and contribute to the development of settlements</li><li>A community’s knowledge is built by various cultures.</li><li>Gender roles can be different from other communities.</li><li>Gender roles can be different within a given community.</li></ul></div>
+        <div class="ublock"><h4>Students will be able to</h4><ul class="g3list"><li>I can explain possible causes and effects of migration of Indigenous peoples and the formation of Native Nations by using maps and primary source material such as archaeological evidence.</li><li>I can describe how natural resources show where settlements are located through the analysis of maps that represent both the Atlantic and Pacific worlds.</li><li>I can describe the causes and effects of European exploration and settlement using timelines and graphic organizers.</li><li>I can explain how the cultures and experiences of specific groups influence their perspective on a period of time using inquiry strategies as well as primary and/or secondary sources.</li><li>I can explain how different cultures have their own expertise and contribute to the development of settlements using a graphic organizer.</li><li>I can explain how a community’s knowledge is built by various cultures using various sources and evidence.</li><li>I can describe how gender roles can be different from other communities and among a community using teacher models.</li></ul></div>
+        <div class="ublock"><h4>Big ideas</h4><ul class="g3list"><li>This unit requires students and teachers to develop an understanding of settlement and migration. The required understandings for this unit include:</li><li>People migrate and settle where there is greater access to natural resources and favorable geographic features.</li><li>Early interactions with colonists and indigenous peoples varied by context and place.</li><li>The transatlantic slave trade emerged because of European exploration, exploitation, and settlement patterns.</li><li>Migration, exploration, and settlement created instances of conflict within and across groups. As a result of the movement of people, goods, and ideas, cultural diffusion took place.</li></ul></div>
+        <div class="ublock"><h4>Assessment plan</h4><ul class="g3list"><li>Common Formative Pre-Assessment:</li><li>K.W. of a K.W.L. Chart on Migration and Settlement before the United States existed</li><li>Informal Progress-Monitoring Tools:</li><li>Graphic organizers</li><li>Timelines (create, label, and/or infer from)</li><li>Journal entries with historical details</li><li>Exit Tickets</li><li>Timed Writings</li><li>A 3-Circle Venn Diagram comparing Native, African, and European culture/experiences/viewpoints</li><li>Contributions to turn-and-talk / whole class verbal discussions (content and academic vocabulary)</li><li>Other Informal Progress-Monitoring Tools as determined by Data Teams and teacher</li><li>Common Formative or Summative Post-Assessment:</li><li>Students “Need to Know” and “Skills” checklists</li></ul></div>
+        <div class="ublock"><h4>Academic vocabulary</h4><div class="g3chips"><span>archeology</span><span>authority</span><span>belief</span><span>bias</span><span>cause</span><span>claim</span><span>compelling</span><span>effect</span><span>evidence</span><span>formation</span><span>exploitation</span><span>governance</span><span>motive (trade)</span><span>pattern</span><span>perspective</span><span>sequence</span><span>supporting details</span></div></div>
+        <div class="ublock"><h4>Teaching resources (linked in the organizer)</h4><ul class="g3list"><li><a href="https://portal.ct.gov/sde/publications/teaching-native-american-studies/online-resources" target="_blank" rel="noopener">CT State Dept of Ed Online Resources</a></li><li><a href="https://www.youtube.com/watch?v=8Vra53Dl2gc" target="_blank" rel="noopener">Colonial Williamsburg YouTube - Indigenous People Before the 13 Colonies</a></li><li><a href="https://americanindian.si.edu/nk360/" target="_blank" rel="noopener">Smithsonian Institute - Museum of the American Indian</a></li><li><a href="https://americanindian.si.edu/nk360/pamunkey/" target="_blank" rel="noopener">Life Along the River - Book, Lesson Plan, Handouts</a></li><li><a href="https://americanindian.si.edu/nk360/informational/native-life-food" target="_blank" rel="noopener">Native Life and Food</a></li><li><a href="https://americanindian.si.edu/nk360/informational/native-american-spirit-animal" target="_blank" rel="noopener">Honoring Animal Relatives</a></li><li><a href="https://www.opensocialstudies.org/K-6.html" target="_blank" rel="noopener">Open Social Studies Curriculum (Lesson plans, Sources, Student workbooks)</a></li><li><a href="https://cptv.pbslearningmedia.org/resource/midlit11.soc.splcol/the-columbian-exchange-interactive-lesson/" target="_blank" rel="noopener">PBS Resources- The Columbian Exchange</a></li><li><a href="https://youtu.be/6RzBgj1LU4I?si=BnKo9IQSYyu_gta7" target="_blank" rel="noopener">Pursuit of History - The Columbian Exchange (Video)</a></li><li><a href="https://americanindian.si.edu/nk360/thanksgiving/" target="_blank" rel="noopener">Smithsonian Institute - The &quot;First Thanksgiving&quot;</a></li><li><a href="https://www.youtube.com/watch?v=lgZIuesPiTw" target="_blank" rel="noopener">Colonial Williamsburg YouTube - Slavery in the Colonies</a></li><li><a href="https://www.doe.mass.edu/investigatinghistory/curriculum/units.aspx?grade=5&amp;unit=1" target="_blank" rel="noopener">Investigating History - Before and Beyond the Colonies</a></li><li><a href="https://education.nationalgeographic.org/resource/africans-colonial-america/" target="_blank" rel="noopener">National Geographic - Africans in Colonial America</a></li><li><a href="https://cptv.pbslearningmedia.org/resource/native-nations-before-american-revolution-gallery/the-american-revolution/" target="_blank" rel="noopener">PBS for Teachers - Native Nations Before the American Revolution</a></li><li><a href="https://www.splcenter.org/learning-for-justice/frameworks/teaching-hard-history/essential-knowledge-16/" target="_blank" rel="noopener">Southern Poverty Law Center - Preserving Home Cultures While Creating New Traditions</a></li><li><a href="https://www.youtube.com/watch?v=bN-Y78w5IMs&amp;t=41s" target="_blank" rel="noopener">Colonial Williamsburg YouTube - Women in the Colonies</a></li><li><a href="https://wams.nyhistory.org/topic/early-encounters_english-colonies/" target="_blank" rel="noopener">NY History . Org - Women in the English Colonies</a></li><li><a href="https://americanindian.si.edu/sites/1/files/pdf/education/AmRev-Native-Women-Leaders.pdf" target="_blank" rel="noopener">Smithsonian - Native Women Leading the Way</a></li><li><a href="https://www.ducksters.com/history/colonial_america/" target="_blank" rel="noopener">Ducksters - Colonial America</a></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="unit2">
+    <div class="shead"><div><h2>Unit 2, in full</h2><span class="cap">The district&rsquo;s Unit Planning Organizer for Unit 2: standards, essential questions, what students will know and do, big ideas, assessment and vocabulary.</span></div></div>
+    <div class="udeep" style="--uc:var(--u2);">
+      <div class="uhead"><span class="un">Unit 2</span><h3>The Colonial Era</h3><div class="ud2">Grade 5 &middot; Social Studies &middot; <a href="open.html#f=1/d8568b64b4101344db44e0b56a1929cd&amp;t=Unit%202%20Planning%20Organizer" target="_blank" rel="noopener">Planning Organizer (PDF)</a></div></div>
+      <div class="ubody">
+        <div class="ublock"><h4>Priority standards</h4><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Geo.2.a</a></span><span class="sd">Use maps to explain the relationship between the location of the New England, Middle, and Southern colonies, and the environmental characteristics of each region (e.g., New Amsterdam, New France, Jamestown, Plymouth, Saint Augustine).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Eco.5.a</a></span><span class="sd">Describe the role of money and currency in trade during the Colonial Era (e.g., British and Spanish coins, tobacco, wampum, paper money).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Eco.14.a</a></span><span class="sd">Explain how the desire for global power and influence led to the exploitation of colonies (e.g., Spanish galleon, Triangle Trade, Dutch East India Company, British East India Company).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.9.a</a></span><span class="sd">Summarize how the Fundamental Orders of Connecticut represented new ideas about government (e.g., enfranchisement, representative government, consent of the governed).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Eco.3.a</a></span><span class="sd">Identify examples of resources used to produce goods and services throughout colonial settlements in the New England, Middle, and Southern regions (e.g., indentured and slave labor, natural resources, tools, machines).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Eco.4.a</a></span><span class="sd">Compare the reasons for different areas of specialization and trade among individuals and businesses in New England, Middle, and Southern colonies (e.g., availability and access to natural resources, hydropower, labor, trade routes).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Eco.4.b</a></span><span class="sd">Analyze how the abilities and expertise that individuals from the African Diaspora brought with them to the colonies contributed to economic specialization and trade (e.g., West African rice cultivation, metal working, and basket weaving).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.14.c</a></span><span class="sd">Describe resistance movements, both individual and group, against oppression in the Colonial Era (e.g., Stono Rebellion, Pontiac Rebellion, New English Canaan).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.14.d</a></span><span class="sd">Explain Connecticut’s connection to the transatlantic slave trade (e.g., New London’s deep water ports, Wethersfield-constructed ship The Tryall).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Civ.4.a</a></span><span class="sd">Compare how political systems were used to make rules that establish community leadership and protect freedoms for various groups in the Colonial Era (e.g., town hall meetings, tribal council, juries).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.His.16.a</a></span><span class="sd">Use evidence to develop a claim about a significant person, place, or event in Connecticut during the Colonial Era (e.g., Pequot War, Connecticut Witch Trials, Charter Oak).</span></div><div class="stditem"><span class="sc"><a class="al" href="https://portal.ct.gov/-/media/sde/social-studies/socialstudiesstandards.pdf" target="_blank" rel="noopener">5.Civ.8.a</a></span><span class="sd">Identify the civic virtues and democratic principles that contributed to the rejection of British parliamentary rule of the North American colonies</span></div></div>
+        <div class="ublock"><h4>Essential questions</h4><ul class="g3list"><li>What were the economic, political, and social impacts of colonization in the Americas?</li></ul></div>
+        <div class="ublock"><h4>Students will know</h4><ul class="g3list"><li>Location and available natural resources resulted in three differing colonial areas</li><li>Power and influence through trade drove the exploitation of the colonies by European nations</li><li>The Fundamental Orders of Connecticut represented new ideas about government</li><li>Natural resources in different colonial regions allowed for specialized goods, services, and trades</li><li>The three regions relied on trade amongst individuals and businesses.</li><li>Africans in the colonies contributed unique knowledge and skills that led to economic specialization</li><li>Colonial regions resisted against the exploitation and power of European nations</li><li>Connecticut was played a role in the transatlantic slave trade in the New England colonies</li><li>Types of political systems can establish leadership and protections for various groups</li><li>Connecticut history includes significant people, places, and events from the Colonial Era</li><li>Principles and virtues of democracy and civic freedom were a driving force of the resistance and rejection of British rule over the colonies</li></ul></div>
+        <div class="ublock"><h4>Students will be able to</h4><ul class="g3list"><li>I can use maps to explain the relationship between the location of the New England, Middle, and Southern colonies and the environmental characteristics of the region.</li><li>I can describe the role of money and currency in trade during the Colonial Era.</li><li>I can explain how the desire for global power and influence led to exploitation among nations and their colonies.</li><li>I can summarize how the Fundamental Orders of Connecticut represented new ideas about government.</li><li>I can identify examples of resources used to produce goods and services throughout colonial settlements in the New England, Middle, and Southern regions.</li><li>I can compare the reasons for different areas of specialization and trade among individuals and businesses in New England, Middle, and Southern colonies.</li><li>I can analyze how the skills and strengths of the African Diaspora influenced economic specialization in the colonies.</li><li>I can describe resistance movements, both individual and group, against oppression in the Colonial Era.</li><li>I can explain Connecticut’s connection to the transatlantic slave trade.</li><li>I can compare how political systems were used to make rules that establish community leadership and protect freedoms for various groups in the Colonial Era.</li><li>I can use evidence to develop a claim about a significant person, place, or event in Connecticut during the Colonial Era.</li><li>I can identify the civic virtues and democratic principles that contributed to the rejection of British parliamentary rule of the North American colonies.</li></ul></div>
+        <div class="ublock"><h4>Big ideas</h4><ul class="g3list"><li>This unit requires students and teachers to develop an understanding of how the economic, political, and social forces that united the 13 Colonies shaped a national identity that led to the American Revolution.</li><li>Economic factors, globally and domestically, led to different areas of specialization of trade in the colonies.</li><li>The colonies were interdependent, to varying degrees, on the Transatlantic slave trade for their economic growth and development.</li><li>The colonies’ distinct characteristics led to the emergence of resistance movements within the colonies.</li><li>The development of economic, political, and social diversity of America during the Colonial Era created groundwork for increasing tensions between the colonies and Great Britain.</li></ul></div>
+        <div class="ublock"><h4>Assessment plan</h4><ul class="g3list"><li>Common Formative Pre-Assessment:</li><li>K.W. of a K.W.L. Chart on the Colonial Era</li><li>Informal Progress-Monitoring Tools:</li><li>Graphic organizers</li><li>Timelines (create, label, and/or infer from)</li><li>Journal entries with historical details</li><li>Exit Tickets</li><li>Timed Writings</li><li>A 3-Circle Venn Diagram comparing Native, African, and European culture/experiences/viewpoints</li><li>Contributions to turn-and-talk / whole class verbal discussions (content and academic vocabulary)</li><li>Other Informal Progress-Monitoring Tools as determined by Data Teams and teacher</li><li>Common Formative or Summative Post-Assessment:</li><li>Students “Need to Know” and “Skills” checklists</li></ul></div>
+        <div class="ublock"><h4>Academic vocabulary</h4><div class="g3chips"><span>African Diaspora</span><span>British East India Company</span><span>Canaan – New English</span><span>cash crops</span><span>civic virtue</span><span>colony</span><span>currency</span><span>Dutch East India Company</span><span>enslaved person</span><span>enslaver</span><span>environmental characteristics</span><span>exploitation</span><span>goods</span><span>government</span><span>indentured</span><span>Jamestown</span><span>jury</span><span>location</span><span>money</span><span>nation</span><span>New Amsterdam</span><span>New France</span><span>oppression</span><span>Parliament</span><span>Pequot War</span><span>Plymouth</span><span>rebellion</span><span>Stono Rebellion</span><span>Pontiac Rebellion</span><span>resources</span><span>rice cultivation</span><span>Saint Augustine</span><span>slavery</span><span>Spanish Galleon</span><span>specialization</span><span>tobacco</span><span>town hall</span><span>Transatlantic Slave Trade</span><span>tribal council</span><span>The Tryall</span><span>Wampum</span><span>Witch Trials (Connecticut)</span></div></div>
+        <div class="ublock"><h4>Teaching resources (linked in the organizer)</h4><ul class="g3list"><li><a href="https://www.loc.gov/classroom-materials/geography-and-its-impact-on-colonial-life/" target="_blank" rel="noopener">Library of Congress - Geography and Its Impact on Colonial Life</a></li><li><a href="https://kids.britannica.com/students/article/New-England-colonies/632342" target="_blank" rel="noopener">Britannica Kids - New England Colonies</a></li><li><a href="https://kids.kiddle.co/Middle_Colonies" target="_blank" rel="noopener">Kiddle Kids Encyclopedia - Middle Colonies</a></li><li><a href="https://kids.kiddle.co/Southern_Colonies" target="_blank" rel="noopener">Kiddle Kids Encyclopedia - Southern Colonies</a></li><li><a href="https://www.opensocialstudies.org/K-6.html" target="_blank" rel="noopener">Open Social Studies Curriculum (Lesson plans, Sources, Student workbooks)</a></li><li><a href="https://cptv.pbslearningmedia.org/subjects/social-studies/us-history/the-colonial-era-1585-1763/colonial-economy-and-slavery/?rank_by=recency&amp;selected_facet=grades:3-5" target="_blank" rel="noopener">PBS Resources- The Colonial Era - Colonial Economy and Slavery Resources</a></li><li><a href="https://kids.britannica.com/kids/article/triangular-trade/628657" target="_blank" rel="noopener">Britannica Kids - Triangular Trade</a></li><li><a href="https://www.youtube.com/watch?v=lgZIuesPiTw" target="_blank" rel="noopener">Colonial Williamsburg YouTube - Slavery in the Colonies</a></li><li><a href="https://www.connecticutmuseum.org/educators/distancelearning/fundamentalorders/" target="_blank" rel="noopener">Connecticut Museum of Culture and History - The Fundamental Orders of Connecticut</a></li><li><a href="https://www.cga.ct.gov/hco/books/The_Fundamental_Orders.pdf" target="_blank" rel="noopener">CT General Assembly - Primary Source - Public Records of the Colony of Connecticut 1665</a></li><li><a href="https://www.youtube.com/playlist?list=PLGWf_8t0UG_iIf_AYDN9M65kjczAW7YtX" target="_blank" rel="noopener">Colonial Williamsburg YouTube - Historic Trades Playlist</a></li><li><a href="https://www.youtube.com/watch?v=Do4Ryapg3eU&amp;list=RDDo4Ryapg3eU&amp;start_radio=1" target="_blank" rel="noopener">Flocabulary YouTube - The History of America&#x27;s 13 Colonies</a></li><li><a href="https://www.ducksters.com/history/colonial_america/" target="_blank" rel="noopener">Ducksters - Colonial America</a></li><li><a href="https://www.courant.com/2026/06/26/connecticuts-declaration-of-independence-and-the-courants-american-revolution-role/" target="_blank" rel="noopener">Hartford Courant - Connecticut&#x27;s &#x27;Declaration of Independence&#x27; and the Courant&#x27;s American Revolution role</a></li><li><a href="https://revolutionary-war.org/thirteen-colonies/new-england-colonies/connecticut-colony" target="_blank" rel="noopener">Revolutionary War . Org - Connecticut Colony</a> <span style="opacity:.65;">(didn&rsquo;t open on Dec 5, 2026: site did not load)</span></li><li><a href="https://www.youtube.com/@LibertysKids" target="_blank" rel="noopener">Liberty&#x27;s Kids from WildBrain - YouTube Playlist</a></li><li><a href="https://www.civiced.org/resourcecenter/level3/unit1/lesson6" target="_blank" rel="noopener">Center for Civic Education - Why Did American Colonists Want to Free Themselves from Great Britain?</a> <span style="opacity:.65;">(didn&rsquo;t open on Dec 5, 2026: page not found)</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="g3note"><b>Last year&rsquo;s (2025&ndash;26) quarter guides:</b> <a href="open.html#f=2/93347d8f601f59285a9605abd973835a&amp;t=Grade%205%20Quarter%201" target="_blank" rel="noopener">Grade 5 Quarter 1</a> &middot; <a href="open.html#f=3/e3eeff8fb615c1d2de49640587a6b942&amp;t=Grade%205%20Quarter%202" target="_blank" rel="noopener">Grade 5 Quarter 2</a> &middot; <a href="open.html#f=2/e864773eb07e2e7f0bb0b67e1635a5df&amp;t=Grade%205%20Quarter%203" target="_blank" rel="noopener">Grade 5 Quarter 3</a> &middot; <a href="open.html#f=3/7da2ea9f3300075c61377e5f17355b9d&amp;t=Grade%205%20Quarter%204" target="_blank" rel="noopener">Grade 5 Quarter 4</a>. More in the <a href="grade5-library.html#social-studies">District Library</a>.</p>
+
+  <div class="folder" style="background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1rem 1.2rem; margin-top:1.2rem;"><h3 style="font-size:1.05rem; margin-bottom:.6rem;">Where the material is</h3><div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:.4rem .9rem;"><a href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse/Curriculum/Social%20Studies/SY-2026-27/Grade%205%20Social%20Studies" target="_blank" rel="noopener" style="font-size:.9rem;">&rarr;&nbsp; Grade 5 Social Studies folder, SY 2026–27</a><a href="https://bridgeportedunet.sharepoint.com/:x:/r/sites/CurriculumWarehouse/_layouts/15/Doc.aspx?sourcedoc=%7B24BB4B7E-B49F-4CCE-9C34-A5F5BE50524A%7D&amp;file=2025-26%20Social%20Studies%20Curriculum%20Maps.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener" style="font-size:.9rem;">&rarr;&nbsp; 2025-26 Social Studies Curriculum Maps</a><a href="https://bridgeportedunet.sharepoint.com/sites/CurriculumWarehouse" target="_blank" rel="noopener" style="font-size:.9rem;">&rarr;&nbsp; District Curriculum Warehouse</a></div></div>
+
+  <p class="foot"><b>Where this comes from.</b> Read by <code>tools/build-socialstudies.py</code> from the district&rsquo;s Grade 5 Social Studies <a href="open.html#f=2/73cc18f723f8fb37d6785e90e8b464ca&amp;t=Pacing%20Calendar" target="_blank" rel="noopener">Pacing Calendar</a> and the <a href="open.html#f=3/1722a9329498186200bc7d49fd384a70&amp;t=Unit%201%20Planning%20Organizer" target="_blank" rel="noopener">Unit 1</a> and <a href="open.html#f=1/d8568b64b4101344db44e0b56a1929cd&amp;t=Unit%202%20Planning%20Organizer" target="_blank" rel="noopener">Unit 2</a> Planning Organizers (Word originals, downloaded from the Curriculum Warehouse on Dec 4, 2026). Built Dec 5, 2026.</p>
+</div>
+</body>
+</html>

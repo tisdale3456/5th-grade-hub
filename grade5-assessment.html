@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEWYqKIkUEtKamTY29UtU0x1jIYsUk1VVVUsUUsaQz1pg3y4wrsA/wARPTe+x8AsUkz29O0AAAAjS0Xu7eYeR0FZdm/U2NEAf38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABuwWlxAAAAGHRSTlP/KP//yP+gA1X///8B///+/wD//////wL/B43PAAACJUlEQVR42qWX65KkIAyFI4jT6uyCh8u8/5tuQHDsKt0GSfWPtsp8hIQTA23JfrZtmEZdaeM0JJdolN1f1d6Z8cqICPji1XWzcRRfO4D99SNLBOJAHvpHwk8EPPZnAgOGbXoOmLaBtpfusNdG32MPYPymQXfZQFMfYKKxDzDShxfwiXAPgMPuDf7XDnDwRDJIKUMgEkAbAFDBnG31aAFASHaSavELWWOt5Se6SccVAD56GfoDYBbBsD//1uoIoGV0MGFPht83wUBUAhwlf2NE8sDf/GgFKiPYA7BG4czjZ1eZg1BiTg5OFQBVAkA5ggUPAd6cknjaQi1AY+FjYNcR7zk1tUmMhfT+OL25CtasaNACjsMPkTdwXUX9Sc56jjvgc2k9GuWsMTvWMWU1CTT3A9YzKzqGH8gDzQ2F6583z+1ghn4KSBkIpPTDLaQ9RAvqURJLFmNPoWdl3OuYENVH+VqdN2e5AvB/NdHNQT6tBVXUFGrVKLw/VQ2iAOxFLa8AFNswvfUHc9sV6aohpRWPqmEpEciaCLJ8T8u5Iweypgq/ARf9NlbhAPxuWBZN6LpzIN9rNh89UdX1xD3i40s2+7x+vRZSGawR8dvqoPaOamyDGkGpjErw1z3sSuSW5hr6gRNkz+OFbW5pcFqVAWelRd9POLdqhCuT1TFstba0qiGPAd2DZveo2z1sd4/73ReO/itP76Wr/9rXffHsv/r2X767rv//ACoz7PUyPvL9AAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEWLnpdQbmh5kIkuUUri49y4wrsYQz1qg30+YFosUkwjS0X7+fLt7OUAAADS1tAeR0EAf38sUUwsUkwsUk3CysNLa2Svu7RhfHYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACjxECSAAAAGHRSTlP///8W///////+////AP//AkTaif/////PjG1sAAAA+klEQVR42oWTQRaDIAxEI0ptJgi2ot7/pg3YRSug2aBv/huSkNA0T/3y5kq8l15FmqcXN+M1zXSlJ4J6voyelmtgoVN+OGdKv2LIcviDfgA8KfrB+a1DFcDohHi1IkKoAFiT8gAP4sSgBAKpsIERj7N02JNDOACLWg4U849PV4RqFSkeycjWy9RYdzO4aLgF6P0inlag7bBvysQnGkBKYtMkfbWTyM5arnMyouxDZ/MjoBO1oFA6DJKdD8AUgD6FE6cWwXw/CgevDkBIZ/WxsHqJ3HWqD2O1D2Bjvdd5MYxGJ49ZQ/hrzWloUQ7t7djfLs7t6t0v7836fwDtWCa7vAA7wgAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEUhSUOZqaJScGrS19AgV1IsUkwsUkw/Pz9eXl53jYdogny5w7x/AAAAAH8qVT8A//++x8AaRD4SPTcsUkz08usAAADv7ucjS0UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsVL28AAAAGHRSTlP5////G6NhBAL///8CAgwB/////v8A//8i811hAAAGS0lEQVR42u2da5fiIAyGU6Bqde9U8v//6UKtTi9JnWkpTc4Zztn94My6jzENkLwEuHPjnP5y7lTX4AsOqOuTcy8AcgD9skv/IgIX5R2SnxL32X0B2l06Yn/o6Lgv7rPQ0cruYOKe29FOMod2UpCf2O499Dk6hhc0opOc30G7+wm8qAGnma1h6honL26cpi4ygr4I8uaJZ1846OjOXugYOzaoYJ5Qgw7mMTUM/Nl72dSXKbR45iH1y9LimRP1GPpyr+VD109TQ/8QKmBO1OcP6IvEeZCeGy8vaOdABzQ89jSgydBPU0foy2/n1Qz3+/KA1vEUDiII3H/cFRk6BesfEfqsydCPsAd3XYbu5kU46wkdzwByBvez1gVd/3SgzTuSf4A270j+AfdaG3R9h19e3fgFTh+0g5M+6BPU+qBrndCgD1ojc6T+hvaICOMRX5EMjRDxzLWphqO5mv4n8qATlqkqG9r5CLaqjM/JDXmcAprK9ojT8XjZ5uSGHG9hqvDgbenx+EHkzoS9GRp9Yz+Ax+Ydgac/mbBhq2Nc7Qfx3LpT7lB5PBoazG2EZ20fNLonksS2DR4LjU0YIKdnrQ/TMZQ0fyjq9NJ2Y8MWb64GXKE1/3AUA41tyQjY2q3UsIF5BBXaCucfah9qyMSc3GP+5jz1QZaef/lmZj/kPKTCI6DnRowkszdDQ8831O/uD42GALnhZx0k/rbB8tDU926pD7eHqWGtoSkYwnr4ZwdTQyaP5qzH+ccmU8Pa0PHJmEA4/zPsFbY07akkBwK7Xl3vH5ApdnBPIv2ldB/xWhyadlRiembml01OnReaCh83OdD0V07sS5APH4Xdg3FUyqfFQNNTBjmPL0FD4cmlIaEb4t3E+DQTyOynVylHhLyIcp2hREPjF+J08cmFcNW0YUX/eejy03hP/bETDyzzLmtT2JQ/GPgz82VzIZ1cxxZIIYDvs6QxLXrl9tdknOHCY4lkTcxtgEljIR+K3Ibc4IG5PHyT6rdtdkPvXXNhVylGMDS926LnTinQ3BanQsElOW4DjILriGDoXC8KLn6mZC/BvD2rDnva2c7zfXHqBLllZuzKBBJrLtRMk0acIbsC0qRwFKo8AoIdLB3n9a4UGialLkF1xGFMtoMq4qQkl9ZUkiq2xIxNECNKVCEwGZw4lXj49xdlSifY5f6t00/EhxMVQT9ruY1BgQ9iy4oQwlP4YbL8h3v4NClECE/9hAfRlg6k7iMDNuSdVfqRhEyW1iE8hAgocBrHTogwmRbzCRF2XOUhjGQK4/SS3D0iAiufCAemEN5j70G9t2yTz+VtEH3srjVl8mKb0qb7C2S56viGvGkBaH56X+vWJaTIbM22kgvNClVWm7oANOsfq726CHTILJ8oIq+3mR/FEtBcKXF1LbEINCsZW+nUW7SmvRZ2ffhYG/Rg/brTpCMLjXmf0ViAvpWEBvM8A5CyXW+wF6BtQehUru03sF1mYzkIyIDG0Y4kvFsci4CeRYOwXDSW4NPYELKJpSW9iOhhvxhxBcRpZiuyID7nFEEFZ0QaYbFCbzOvTSHT8mfhm0Z+F1BqlccsNJegj19PMwgLAPzOpTUoFXpBmVdqj/hl92A3LutlTPkeRC56QX6xKWTbh7BmY9WEUA6asZz1XzV0U1BrSvoo+10viAmLZk2ppQT7HLKntwrr8mjj0S4Nu5zug0zZW9ql/+5zIhF8nl0A6R1QMYHjkELRfJKjzl34in4ED1OLTepWlj6cTdYR7fWo4ieODwVXw+4SnRyoscwZ7AwqJtiiBRtgRx2K6euf3ptXZ4S5WOyKR54bf7jsUKhk+0E3RugKzFnEYpsSkN35/DaM5BFMT4FcpfwcJ/Sxwx54Cdm8oXsp3JpsKdrNou8+qUd2mmhf0rH3Cb+yrTJSew8b2llLksEzmk8IlC+p/kj73ma9X0JqQvHQXHmRPWsSWDzV0DQfDXaiEhZzasT2E6kMWxntgPvdPOq7udh75u9+eaWgVbZTVNm4UmWLUJXNWHW2vdXYYFhlK2eVTbNVtifX2QheZct9lZcb6LxGQuWFHTqvRtF5CY3K6350Xqyk8worpZeFabyWTecFeDqvGtR5qaPO6zN1XlSq80pYpZfv6rzmWOeF0kqv7tZ5Sbr06+j/AyigSg6jSKZZAAAAAElFTkSuQmCC">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 5 Assessments</title>
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#2C524C; --on-brand:#FFFFFF;
+    --screen:#46579E; --interim:#57843A; --summ:#BC5A38; --warn:#A9761F; --sci:#2E7D6B;
+    --q1:#46579E; --q2:#A9761F; --q3:#BC5A38; --q4:#57843A;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#7FB3AA; --on-brand:#12211E;
+      --screen:#8C9AD8; --interim:#8FBE6E; --summ:#E38A65; --warn:#D6A94F; --sci:#6FC0AC;
+      --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#7FB3AA; --on-brand:#12211E;
+    --screen:#8C9AD8; --interim:#8FBE6E; --summ:#E38A65; --warn:#D6A94F; --sci:#6FC0AC;
+    --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+  
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.6rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.5rem); line-height:1.02; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:62ch;}
+  
+  .legend{display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:2rem;}
+  .lg{font-family:"IBM Plex Mono",monospace; font-size:11.5px; padding:.25rem .65rem; border-radius:20px; border:1px solid var(--lc); color:var(--lc); background:color-mix(in srgb,var(--lc) 10%,var(--surface));}
+  .lg.s{--lc:var(--screen)} .lg.i{--lc:var(--interim)} .lg.m{--lc:var(--summ)} .lg.q{--lc:var(--sci)}
+  
+  .next{background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--brand); border-radius:0 14px 14px 0; padding:1.1rem 1.3rem; margin-bottom:2.2rem; box-shadow:var(--shadow);}
+  .next .nh{display:flex; align-items:center; gap:.5rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--brand); font-weight:500; margin-bottom:.5rem;}
+  .next .nh .live{width:7px;height:7px;border-radius:50%;background:var(--brand);}
+  .next .nt{font-family:"Fraunces",serif; font-size:1.5rem; color:var(--ink); margin-bottom:.15rem;}
+  .next .nd{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-faint);}
+  .next .nn{margin-top:.7rem; font-size:.9rem; color:var(--ink-soft);}
+  
+  .qsec{margin-bottom:2.2rem;}
+  .qhead{display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; padding:.55rem .9rem; border-radius:10px 10px 0 0; background:color-mix(in srgb,var(--qc) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--qc) 28%,transparent); border-bottom:none;}
+  .qhead .qn{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--qc); font-weight:500;}
+  .qhead .qd{font-size:12.5px; color:var(--ink-soft);}
+  .q1{--qc:var(--q1)} .q2{--qc:var(--q2)} .q3{--qc:var(--q3)} .q4{--qc:var(--q4)}
+  
+  table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:0 0 12px 12px; overflow:hidden;}
+  thead th{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); text-align:left; font-weight:500; padding:.6rem .85rem; border-bottom:1px solid var(--line);}
+  td{padding:.7rem .85rem; border-bottom:1px solid var(--line-soft); vertical-align:top; font-size:.92rem;}
+  tr:last-child td{border-bottom:none;}
+  .dt{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums; width:8.6rem;}
+  .nm{color:var(--ink);}
+  .nm small{display:block; color:var(--ink-faint); font-size:11.5px; margin-top:.1rem;}
+  .tag{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.04em; text-transform:uppercase; padding:.12rem .45rem; border-radius:6px; border:1px solid var(--tc); color:var(--tc); white-space:nowrap;}
+  .tag.s{--tc:var(--screen)} .tag.i{--tc:var(--interim)} .tag.m{--tc:var(--summ)} .tag.q{--tc:var(--sci)}
+  .past td{opacity:.45;}
+  .nowrow{background:color-mix(in srgb,var(--brand) 9%,var(--surface)); box-shadow:inset 3px 0 0 var(--brand);}
+  .nowrow td{opacity:1;}
+  
+  .gloss{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-top:2.2rem; box-shadow:var(--shadow);}
+  .gloss h3{font-size:1.12rem; margin-bottom:.7rem;}
+  .gloss dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:.5rem 1rem;}
+  .gloss dt{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--brand); font-weight:500; padding-top:.15rem;}
+  .gloss dd{margin:0; font-size:.9rem; color:var(--ink-soft); line-height:1.5;}
+  
+  .claims{margin-top:1.4rem;}
+  .claims h3{font-size:1.12rem; margin-bottom:.2rem;}
+  .claims p{font-size:.88rem; color:var(--ink-soft); margin:.2rem 0 .8rem;}
+  
+  .foot{border-top:1px solid var(--line); margin-top:2.4rem; padding-top:1.4rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:78ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+  
+  @media (max-width:700px){ .gloss dl{grid-template-columns:1fr;} .dt{width:auto;} }
+  </style>
+<style>/* Grade 5: keep the tables inside a phone screen */ td,th{overflow-wrap:anywhere;} @media (max-width:600px){table{table-layout:fixed;width:100%;}}</style>
+<style id="asm-extras">
+  button.lg{font-family:"IBM Plex Mono",monospace; cursor:pointer; line-height:inherit;}
+  button.lg:hover{background:color-mix(in srgb,var(--lc) 22%,var(--surface));}
+  button.lg[aria-pressed="true"]{background:var(--lc); color:var(--surface);}
+  .lghint{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-faint); margin:-1.4rem 0 2rem;}
+  tr.ev.off, tr.tbd.off, .qsec.off{display:none;}
+  .next .nt a, .next .nd a{color:inherit;}
+  .mats{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-bottom:2.2rem;}
+  .mats h2{font-family:"Fraunces",serif; font-weight:500; font-size:1.35rem; margin:0 0 .2rem; color:var(--ink);}
+  .mats .msub{font-size:.88rem; color:var(--ink-soft); margin:0 0 .8rem;}
+  .mats .mgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.8rem 1.2rem;}
+  .mats .mg{min-width:0;}
+  .mats .mg b{display:block; font-size:.92rem; color:var(--ink); margin-bottom:.3rem;}
+  .mats .mg div{font-family:"IBM Plex Mono",monospace; font-size:11.5px; line-height:1.6;}
+  .mats .mg a{overflow-wrap:anywhere;}
+  .mats .mg .pair{display:block; margin:.15rem 0 .35rem;}
+  .mats .mg .pair a + a{color:var(--ink-faint); margin-left:.35rem;}
+</style>
+<style id="al-style">a.al{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:3px}a.al:hover,a.al:focus-visible{text-decoration-style:solid}</style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Grade 5 assessment calendar for 2026-27, with every testing window and what each assessment measures.</h2>
+
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> <a href="index.html" style="color:inherit;">5th Grade Hub</a> · 2026–27</div>
+    <h1>Assessments</h1>
+    <p class="sub">Every testing window on the Grade 5 calendar — what it is, when it opens, and what it measures.</p>
+  </header>
+
+  <div class="legend">
+    <button type="button" class="lg s" data-k="s" aria-pressed="false">Screener · all students</button>
+    <button type="button" class="lg i" data-k="i" aria-pressed="false">Interim · tied to a unit</button>
+    <button type="button" class="lg m" data-k="m" aria-pressed="false">Summative · state</button>
+    <button type="button" class="lg q" data-k="q" aria-pressed="false">Science quarterly · district</button>
+  </div>
+  <p class="lghint" id="lghint">Tap a label to show only that kind of test.</p>
+
+  <div class="next" id="nextcard">
+    <div class="nh"><span class="live"></span><span id="ntag">Next up</span></div>
+    <div class="nt" id="ntitle">—</div>
+    <div class="nd" id="ndate">reading today's date…</div>
+    <div class="nn" id="nnote"></div>
+  </div>
+
+  <section class="mats" id="materials">
+    <h2>Testing materials</h2>
+    <p class="msub">Everything you need to give and score DIBELS, progress monitoring, fluency and QPS. Each student form has its scoring copy right after it.</p>
+    <div class="mgrid"><div class="mg"><b>DIBELS · benchmark (BOY · MOY · EOY)</b><div><span class="pair"><a href="open.html#f=3/377124bb1771020c1628b74092d73f7a&amp;t=G5%20Benchmark%20ORF%20StudentMaterials" target="_blank" rel="noopener">ORF student materials</a><a href="open.html#f=1/447cc5b5fb7d364735b95249888b769d&amp;t=G5%20Benchmark%20ScoringBooklet" target="_blank" rel="noopener">scoring booklet</a></span><span class="pair"><a href="open.html#f=2/5056bc8a53217fa142889033ab1b9e20&amp;t=G5%20Benchmark%20Maze%20StudentMaterials" target="_blank" rel="noopener">Maze student</a><a href="open.html#f=3/6d9947f67ac06afc04d5a2e6d3a2fec4&amp;t=G5%20Benchmark%20Maze%20ScoringKey" target="_blank" rel="noopener">Maze key</a></span></div></div><div class="mg"><b>Progress monitoring · Oct 26, Nov 9, Nov 30</b><div><span class="pair"><a href="open.html#f=1/1ce1fe120e1fa331225c131d79c18458&amp;t=DIBELS%20QPS%20ProgressMonitoring%20Schedule%202026-27" target="_blank" rel="noopener">District schedule (DIBELS, QPS, progress monitoring)</a></span><span class="pair"><a href="open.html#f=2/8ef8932c890b134fbd109d25c9335844&amp;t=G5%20PM%20ORF%20StudentMaterials" target="_blank" rel="noopener">ORF student</a><a href="open.html#f=1/e3f60e00863a5bd16b2d08c45ea4dfaf&amp;t=G5%20PM%20ORF%20ScoringBooklet" target="_blank" rel="noopener">scoring</a></span><span class="pair"><a href="open.html#f=3/43365635b70528443180e7bfe7ceda0c&amp;t=G5%20PM%20Maze%20StudentBooklet" target="_blank" rel="noopener">Maze student</a><a href="open.html#f=2/1f8b5c4528667f175b4d9cc12a698740&amp;t=G5%20PM%20Maze%20KeyBooklet" target="_blank" rel="noopener">key</a></span></div></div><div class="mg"><b>Fluency · DIBELS ORF</b><div><span class="pair"><a href="open.html#f=3/377124bb1771020c1628b74092d73f7a&amp;t=G5%20Benchmark%20ORF%20StudentMaterials" target="_blank" rel="noopener">Benchmark passages</a><a href="open.html#f=1/447cc5b5fb7d364735b95249888b769d&amp;t=G5%20Benchmark%20ScoringBooklet" target="_blank" rel="noopener">scoring booklet</a></span><span class="pair"><a href="open.html#f=2/8ef8932c890b134fbd109d25c9335844&amp;t=G5%20PM%20ORF%20StudentMaterials" target="_blank" rel="noopener">Progress monitoring passages</a><a href="open.html#f=1/e3f60e00863a5bd16b2d08c45ea4dfaf&amp;t=G5%20PM%20ORF%20ScoringBooklet" target="_blank" rel="noopener">scoring</a></span></div></div><div class="mg"><b>QPS · Sep, Jan, May–Jun</b><div><span class="pair"><a href="open.html#f=1/07ea0a4a9063c1875540ef8265b09457&amp;t=QPS%20Grades2-6%20AdminScoringGuide" target="_blank" rel="noopener">Admin &amp; scoring guide + student probe</a></span></div></div><div class="mg"><b>How to give and score DIBELS</b><div><span class="pair"><a href="open.html#f=1/6abd047de5ecd9b2f00aa77f2f928ecb&amp;t=DIBELS8%20AdminScoringGuide%20National" target="_blank" rel="noopener">Administration &amp; scoring guide</a></span><span class="pair"><a href="open.html#f=3/62c9fb8794e8169732e11a03e06ae7d5&amp;t=DIBELS8%20AdminScoringGuide%20National%20p143-147" target="_blank" rel="noopener">Grade 5 composite score worksheet · p.143</a></span></div></div></div>
+  </section>
+
+  <div class="qsec">
+    <div class="qhead q1"><span class="qn"><a class="al" href="grade5-literacy.html#q1">Quarter 1</a></span><span class="qd">through Nov 7 · literary focus</span></div>
+    <table>
+      <thead><tr><th>Window</th><th>Assessment</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr class="ev" data-s="2026-09-08" data-e="2026-09-11" id="t-2026-09-08-qps"><td class="dt"><a class="al" href="grade5-week.html#w-2026-09-07">Sep 8 – 11</a></td><td class="nm"><a class="al" href="#qps">QPS</a><small>Quarterly Progress Screener · beginning of year (Sep)</small></td><td><span class="tag s">Screener</span></td></tr>
+        <tr class="ev" data-s="2026-09-22" data-e="2026-10-06" id="t-2026-09-22-boy-dibels"><td class="dt"><a class="al" href="grade5-week.html#w-2026-09-21">Sep 22 – Oct 6</a></td><td class="nm"><a class="al" href="#dibels">BOY DIBELS</a><small>Beginning-of-year screener</small></td><td><span class="tag s">Screener</span></td></tr>
+        <tr class="ev" data-s="2026-09-28" data-e="2026-10-02" id="t-2026-09-28-fiab-make-support-infere"><td class="dt"><a class="al" href="grade5-week.html#w-2026-09-28">Sep 28 – Oct 2</a></td><td class="nm"><a class="al" href="grade5-interim-calendar.html">FIAB · Make &amp; Support Inferences — Literary</a><small>Interim Opp 1 · same window for Grades 3–8</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2026-10-19" data-e="2026-10-23" id="t-2026-10-19-iab-read-literary-text"><td class="dt"><a class="al" href="grade5-week.html#w-2026-10-19">Oct 19 – 23</a></td><td class="nm"><a class="al" href="grade5-interim-calendar.html">IAB · Read Literary Text</a><small>Interim Opp 1 · same window for Grades 3–8</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2026-10-21" data-e="2026-10-27" id="t-2026-10-21-fiab-volume"><td class="dt"><a class="al" href="grade5-week.html#w-2026-10-19">Oct 21 – 27</a></td><td class="nm"><a class="al" href="grade5-interim-calendar.html">FIAB · Volume</a><small>Math · module taught Oct 8 – 21 · the window opens the day the module ends</small></td><td><span class="tag i">Interim</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="qsec">
+    <div class="qhead q2"><span class="qn"><a class="al" href="grade5-literacy.html#q2">Quarter 2</a></span><span class="qd">Nov 10 – Jan 23 · informational focus</span></div>
+    <table>
+      <thead><tr><th>Window</th><th>Assessment</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr class="ev" data-s="2026-11-09" data-e="2026-11-13" id="t-2026-11-09-science-quarterly-assess"><td class="dt"><a class="al" href="grade5-week.html#w-2026-11-09">Nov 9 – 13</a></td><td class="nm"><a class="al" href="grade5-science.html#q1">Science Quarterly Assessment</a><small>District window after Quarter 1 ends · Grades 3–12 · one week</small></td><td><span class="tag q">Science</span></td></tr>
+        <tr class="ev" data-s="2026-11-17" data-e="2026-11-23" id="t-2026-11-17-fiab-add-subtract-equiva"><td class="dt"><a class="al" href="grade5-week.html#w-2026-11-16">Nov 17 – 23</a></td><td class="nm"><a class="al" href="grade5-interim-calendar.html">FIAB · Add &amp; Subtract Equivalent Fractions</a><small>Math · module taught Nov 4 – 17 · the window opens the day the module ends</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2026-12-07" data-e="2026-12-11" id="t-2026-12-07-fiab-make-support-infere"><td class="dt"><a class="al" href="grade5-week.html#w-2026-12-07">Dec 7 – 11</a></td><td class="nm"><a class="al" href="grade5-interim-calendar.html">FIAB · Make &amp; Support Inferences — Informational</a><small>Interim Opp 1 · same window for Grades 3–8</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-01-11" data-e="2027-01-15" id="t-2027-01-11-iab-read-informational-t"><td class="dt"><a class="al" href="grade5-week.html#w-2027-01-11">Jan 11 – 15</a></td><td class="nm"><a class="al" href="grade5-interim-calendar.html">IAB · Read Informational Text</a><small>Interim Opp 1 · same window for Grades 3–8</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-01-11" data-e="2027-01-25" id="t-2027-01-11-moy-dibels"><td class="dt"><a class="al" href="grade5-week.html#w-2027-01-11">Jan 11 – 25</a></td><td class="nm"><a class="al" href="#dibels">MOY DIBELS</a><small>Middle-of-year screener</small></td><td><span class="tag s">Screener</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="qsec">
+    <div class="qhead q3"><span class="qn"><a class="al" href="grade5-literacy.html#q3">Quarter 3</a></span><span class="qd">Jan 26 – Apr 2 · research focus</span></div>
+    <table>
+      <thead><tr><th>Window</th><th>Assessment</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr class="ev" data-s="2027-01-25" data-e="2027-01-29" id="t-2027-01-25-qps"><td class="dt"><a class="al" href="grade5-week.html#w-2027-01-25">Jan 25 – 29</a></td><td class="nm"><a class="al" href="#qps">QPS</a><small>Quarterly Progress Screener · middle of year (Jan)</small></td><td><span class="tag s">Screener</span></td></tr>
+        <tr class="ev" data-s="2027-01-25" data-e="2027-01-29" id="t-2027-01-25-science-quarterly-assess"><td class="dt"><a class="al" href="grade5-week.html#w-2027-01-25">Jan 25 – 29</a></td><td class="nm"><a class="al" href="grade5-science.html#q2">Science Quarterly Assessment</a><small>District window after Quarter 2 ends · Grades 3–12 · one week</small></td><td><span class="tag q">Science</span></td></tr>
+        <tr class="ev" data-s="2027-01-28" data-e="2027-02-03" id="t-2027-01-28-iab-number-operations-fr"><td class="dt"><a class="al" href="grade5-week.html#w-2027-01-25">Jan 28 – Feb 3</a></td><td class="nm"><a class="al" href="grade5-interim-calendar.html">IAB · Number &amp; Operations — Fractions</a><small>Math · module taught Jan 14 – 28 · the window opens the day the module ends</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-02-08" data-e="2027-02-19" id="t-2027-02-08-fiab-make-support-infere"><td class="dt"><a class="al" href="grade5-week.html#w-2027-02-08">Feb 8 – 19</a></td><td class="nm"><a class="al" href="grade5-interim-calendar.html">FIAB · Make &amp; Support Inferences — Literary</a><small>Only in the Grade 5 and 6 rows of the district Literacy Curriculum Timeline (Nov 5); not on the ELA schedule</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-02-26" data-e="2027-03-04" id="t-2027-02-26-iab-number-operations-in"><td class="dt"><a class="al" href="grade5-week.html#w-2027-02-22">Feb 26 – Mar 4</a></td><td class="nm"><a class="al" href="grade5-interim-calendar.html">IAB · Number &amp; Operations in Base Ten</a><small>Math · module taught Feb 10 – 26 · the window opens the day the module ends</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-03-01" data-e="2027-03-05" id="t-2027-03-01-fiab-research-use-eviden"><td class="dt"><a class="al" href="grade5-week.html#w-2027-03-01">Mar 1 – 5</a></td><td class="nm"><a class="al" href="grade5-interim-calendar.html">FIAB · Research: Use Evidence</a><small>Interim Opp 1 · same window for Grades 3–8</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-03-15" data-e="2027-03-19" id="t-2027-03-15-iab-research"><td class="dt"><a class="al" href="grade5-week.html#w-2027-03-15">Mar 15 – 19</a></td><td class="nm"><a class="al" href="grade5-interim-calendar.html">IAB · Research</a><small>Interim Opp 1 · same window for Grades 3–8</small></td><td><span class="tag i">Interim</span></td></tr>
+        <tr class="ev" data-s="2027-03-22" data-e="2027-05-28" id="t-2027-03-22-ngss-science-assessment"><td class="dt"><a class="al" href="grade5-week.html#w-2027-03-22">Mar 22 – May 28</a></td><td class="nm"><a class="al" href="#ngss">NGSS Science Assessment (state)</a><small>Connecticut&amp;rsquo;s state science test · Grades 5, 8 and 11 only · state window</small></td><td><span class="tag m">Summative prep</span></td></tr>
+        <tr class="ev" data-s="2027-03-25" data-e="2027-03-31" id="t-2027-03-25-fiab-operations-with-who"><td class="dt"><a class="al" href="grade5-week.html#w-2027-03-22">Mar 25 – 31</a></td><td class="nm"><a class="al" href="grade5-interim-calendar.html">FIAB · Operations with Whole Numbers &amp; Decimals</a><small>Math · module taught Mar 17 – 25 · the window opens the day the module ends</small></td><td><span class="tag i">Interim</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="qsec">
+    <div class="qhead q4"><span class="qn"><a class="al" href="grade5-literacy.html#q4">Quarter 4</a></span><span class="qd">Apr 13 – Jun 17 · state testing &amp; close-out</span></div>
+    <table>
+      <thead><tr><th>Window</th><th>Assessment</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr class="ev" data-s="2027-04-05" data-e="2027-04-09" id="t-2027-04-05-science-quarterly-assess"><td class="dt"><a class="al" href="grade5-week.html#w-2027-04-05">Apr 5 – 9</a></td><td class="nm"><a class="al" href="grade5-science.html#q3">Science Quarterly Assessment</a><small>District window after Quarter 3 ends · Grades 3–12 · one week</small></td><td><span class="tag q">Science</span></td></tr>
+        <tr class="ev" data-s="2027-04-19" data-e="2027-04-19" id="t-2027-04-19-sbac-performance-task-pr"><td class="dt"><a class="al" href="grade5-week.html#w-2027-04-19">Apr 19</a></td><td class="nm">SBAC Performance Task practice<small>Math · in each grade’s math pacing guide (Grades 3–6)</small></td><td><span class="tag m">Summative prep</span></td></tr>
+        <tr class="ev" data-s="2027-05-17" data-e="2027-05-28" id="t-2027-05-17-eoy-dibels"><td class="dt"><a class="al" href="grade5-week.html#w-2027-05-17">May 17 – 28</a></td><td class="nm"><a class="al" href="#dibels">EOY DIBELS</a><small>End-of-year screener</small></td><td><span class="tag s">Screener</span></td></tr>
+        <tr class="ev" data-s="2027-05-27" data-e="2027-06-01" id="t-2027-05-27-qps"><td class="dt"><a class="al" href="grade5-week.html#w-2027-05-24">May 27 – Jun 1</a></td><td class="nm"><a class="al" href="#qps">QPS</a><small>Quarterly Progress Screener · end of year (May–Jun)</small></td><td><span class="tag s">Screener</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="claims">
+    <h3>What the math interims measure</h3>
+    <p>Grade 5 math has five FIAB/IAB blocks. Each one stands in for a module test, and its district test window opens the day that module ends. <a href="grade5-interim-calendar.html">See them next to the reading blocks on the IAB &amp; FIAB Calendar →</a></p>
+    <table style="border-radius:12px;">
+      <thead><tr><th>Anchor</th><th>Measures</th><th>Test window</th></tr></thead>
+      <tbody>
+        <tr><td class="dt"><a class="al" href="#t-2026-10-21-fiab-volume">FIAB-VOL</a></td><td class="nm">Volume</td><td class="nm">Oct 21 – 27 · module taught Oct 8 – 21</td></tr>
+        <tr><td class="dt"><a class="al" href="#t-2026-11-17-fiab-add-subtract-equiva">FIAB-EQF</a></td><td class="nm">Add &amp; Subtract Equivalent Fractions</td><td class="nm">Nov 17 – 23 · module taught Nov 4 – 17</td></tr>
+        <tr><td class="dt"><a class="al" href="#t-2027-01-28-iab-number-operations-fr">IAB-NF</a></td><td class="nm">Number &amp; Operations — Fractions</td><td class="nm">Jan 28 – Feb 3 · module taught Jan 14 – 28</td></tr>
+        <tr><td class="dt"><a class="al" href="#t-2027-02-26-iab-number-operations-in">IAB-NBT</a></td><td class="nm">Number &amp; Operations in Base Ten</td><td class="nm">Feb 26 – Mar 4 · module taught Feb 10 – 26</td></tr>
+        <tr><td class="dt"><a class="al" href="#t-2027-03-25-fiab-operations-with-who">FIAB-OWND</a></td><td class="nm">Operations with Whole Numbers &amp; Decimals</td><td class="nm">Mar 25 – 31 · module taught Mar 17 – 25</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="gloss">
+    <h3>What the acronyms mean</h3>
+    <dl>
+      <dt id="dibels">DIBELS</dt><dd>Reading screener, given three times a year — beginning, middle, and end. At Grade 5 it's two timed measures: Oral Reading Fluency (read a passage aloud for 1 minute, scored for words read correctly and accuracy) and Maze (silent-read a passage with words missing and choose the right one, for 3 minutes).
+        <div class="reslinks" style="display:flex; flex-wrap:wrap; gap:6px 10px; font-family:&quot;IBM Plex Mono&quot;,monospace; font-size:11px; margin-top:.4rem;">
+          <a href="open.html#f=1/6abd047de5ecd9b2f00aa77f2f928ecb&amp;t=DIBELS8%20AdminScoringGuide%20National" target="_blank" rel="noopener">Administration &amp; scoring guide (all grades)</a>
+          <a href="open.html#f=3/62c9fb8794e8169732e11a03e06ae7d5&amp;t=DIBELS8%20AdminScoringGuide%20National%20p143-147" target="_blank" rel="noopener">Grade 5 composite score worksheet · p.143</a>
+          <span style="opacity:.7;">Grade 5 benchmark (BOY · MOY · EOY):</span>
+          <a href="open.html#f=3/377124bb1771020c1628b74092d73f7a&amp;t=G5%20Benchmark%20ORF%20StudentMaterials" target="_blank" rel="noopener">ORF student materials</a>
+          <a href="open.html#f=1/447cc5b5fb7d364735b95249888b769d&amp;t=G5%20Benchmark%20ScoringBooklet" target="_blank" rel="noopener">Benchmark scoring booklet</a>
+          <a href="open.html#f=2/5056bc8a53217fa142889033ab1b9e20&amp;t=G5%20Benchmark%20Maze%20StudentMaterials" target="_blank" rel="noopener">Maze student</a>
+          <a href="open.html#f=3/6d9947f67ac06afc04d5a2e6d3a2fec4&amp;t=G5%20Benchmark%20Maze%20ScoringKey" target="_blank" rel="noopener">Maze key</a>
+          <span style="opacity:.7;">Grade 5 progress monitoring:</span>
+          <a href="open.html#f=2/8ef8932c890b134fbd109d25c9335844&amp;t=G5%20PM%20ORF%20StudentMaterials" target="_blank" rel="noopener">ORF student</a>
+          <a href="open.html#f=1/e3f60e00863a5bd16b2d08c45ea4dfaf&amp;t=G5%20PM%20ORF%20ScoringBooklet" target="_blank" rel="noopener">ORF scoring</a>
+          <a href="open.html#f=3/43365635b70528443180e7bfe7ceda0c&amp;t=G5%20PM%20Maze%20StudentBooklet" target="_blank" rel="noopener">Maze student</a>
+          <a href="open.html#f=2/1f8b5c4528667f175b4d9cc12a698740&amp;t=G5%20PM%20Maze%20KeyBooklet" target="_blank" rel="noopener">Maze key</a>
+        </div>
+      </dd>
+      <dt id="qps">QPS</dt><dd>Quarterly Progress Screener — the Wonders Quick Phonics Survey, adapted by the district for consistency across grades. Runs three times a year: beginning (Sep), middle (Jan) and end (May–Jun).
+        <div class="reslinks" style="display:flex; flex-wrap:wrap; gap:6px 10px; font-family:&quot;IBM Plex Mono&quot;,monospace; font-size:11px; margin-top:.4rem;">
+          <a href="open.html#f=1/07ea0a4a9063c1875540ef8265b09457&amp;t=QPS%20Grades2-6%20AdminScoringGuide" target="_blank" rel="noopener">Admin &amp; scoring guide + student probe (Grades 2&ndash;6)</a>
+        </div>
+      </dd>
+      <dt id="fiab">FIAB</dt><dd>Focused Interim Assessment Block — narrow, one skill at a time.</dd>
+      <dt id="iab">IAB</dt><dd>Interim Assessment Block — broader than a FIAB, covering a whole claim area.</dd>
+      <dt>SBAC</dt><dd>Smarter Balanced — the state summative, given in spring. What each test checks is in the <a href="grade5-sbac-guide.html">SBAC Guide</a>.</dd>
+      <dt id="ngss">NGSS Science</dt><dd>Connecticut&rsquo;s state science test. Grade 5 takes it (Grades 3 and 4 don&rsquo;t), in the state window March 22 &ndash; May 28, 2027. It covers the Grades 3&ndash;5 science standards. The state also offers free NGSS science interim blocks for Grades 3&ndash;5 (August &ndash; May), viewable in AVA with answers.
+        <div class="reslinks" style="display:flex; flex-wrap:wrap; gap:6px 10px; font-family:&quot;IBM Plex Mono&quot;,monospace; font-size:11px; margin-top:.4rem;">
+          <a href="https://portal.ct.gov/sde/student-assessment/ngss-science/ngss-science" target="_blank" rel="noopener">State NGSS Science page</a>
+          <a href="https://ctpt.cambiumtds.com/student/?a=Student" target="_blank" rel="noopener">Student practice &amp; training tests</a>
+          <a href="https://ct.portal.cambiumast.com/resource-item/en/next-generation-science-standards-interim-assessment-quick-guide" target="_blank" rel="noopener">NGSS interim quick guide</a>
+          <a href="https://portal.ct.gov/-/media/sde/student-assessment/smarter-interim-assessments/ngss-interim-assessment-overview.pdf" target="_blank" rel="noopener">NGSS interim overview (PDF)</a>
+          <a href="https://ct.portal.cambiumast.com/ngss.html" target="_blank" rel="noopener">Test administration resources</a>
+        </div>
+      </dd>
+      <dt>Science QA</dt><dd>Science Quarterly Assessment — the district's science test for Grades 3–12, given in a one-week window after each marking period (Nov 9–13, Jan 25–29, Apr 5–9).</dd>
+      <dt>Opp 1</dt><dd>Opportunity 1 — the first of the allowed administrations for that block.</dd>
+    </dl>
+  </div>
+
+  <p class="g3note" id="more-tests"><b>More testing material (district warehouse, saved as PDFs Dec 5, 2026):</b> <a href="open.html#f=1/f17134a41ad62e9d16193539ef77182d&amp;t=Level%205%20Computation%20Student%20Booklet" target="_blank" rel="noopener">Acadience Math Level 5 Computation Student Booklet</a> &middot; <a href="open.html#f=3/0d38a2c53ab5f4f573d3fb4dfba0d1d2&amp;t=Grade%205%20Unit%201%20Fall%202024" target="_blank" rel="noopener">Grade 5 Unit 1 Fall 2024</a> &middot; <a href="open.html#f=3/5f7bfc79fff1646202a9658afbee9019&amp;t=Grade%205%20Unit%202%20Assessment%20Winter%2024-25" target="_blank" rel="noopener">Grade 5 Unit 2 Assessment Winter 24-25</a> &middot; <a href="open.html#f=3/fbe4426d76b58a44c4ee143385f662f4&amp;t=5th%20Grade%20Unit%203%20Assessment%20SY%2024-25" target="_blank" rel="noopener">5th Grade Unit 3 Assessment SY 24-25</a> &middot; <a href="open.html#f=1/1f5fba845602886b5904685819fea6cb&amp;t=5th%20Grade%20Unit%204%20Assessment%20SY%2024-25" target="_blank" rel="noopener">5th Grade Unit 4 Assessment SY 24-25</a> &middot; <a href="open.html#f=1/f3b6b5bf5d9dea874c23ce63b54d5631&amp;t=5th%20Grade%20Unit%205%20Assessment%20SY%2024-25" target="_blank" rel="noopener">5th Grade Unit 5 Assessment SY 24-25</a> &middot; <a href="open.html#f=1/e23f4207c6270fbab33d1f10fbd67011&amp;t=Math%20IAB%20Schedule%2026.27" target="_blank" rel="noopener">Math IAB Schedule 26.27</a>. Acadience Math is not on this year&rsquo;s testing calendar; the Wonders unit tests are last year&rsquo;s (2024&ndash;25) modified versions. More in the <a href="grade5-library.html">District Library</a>.</p>
+  <p class="foot"><b>Sources.</b> Reading windows: the Grade 5 rows of the district's <a href="open.html#f=3/66beaa9705a58f9e0d08fd6aea354a91&amp;t=ELA%20FIAB%20IAB%20SBAC%20Schedule" target="_blank" rel="noopener"><i>ELA Grades 3–8 FIAB/IAB/SBAC Assessment Schedule</i></a> (updated 7/29/2026): Q1 Sep 28–Oct 2 / Oct 19–23, Q2 Dec 7–11 / Jan 11–15, Q3 Mar 1–5 / Mar 15–19, and only "SBAC May" in Q4. The Feb 8–19 Inferences (Literary) FIAB is only in the Grade 5 and 6 rows of the <i>2026–27 Literacy Curriculum Timeline</i> (changed Nov 5, 2026). Math windows: the district's <i>Math IAB Schedule 26.27</i> (Curriculum Warehouse → Math → CURRICULUM 26-27; read Nov 18, 2026), as kept on the IAB &amp; FIAB Calendar; each opens the day its module ends. The April 19 SBAC practice date is in the Grades 3–6 math pacing guides. Science Quarterly Assessment windows: the Director of Science's district calendar invitations (sent Sep 8, 2026), for Grades 3–12. NGSS Science Assessment: the Connecticut State Department of Education&rsquo;s <a href="https://portal.ct.gov/-/media/sde/student-assessment/main-assessment/statesummativeassessmentcalendar2025-26.pdf" target="_blank" rel="noopener"><i>2026&ndash;27 State Summative Assessment Calendar</i></a> (read Dec 5, 2026), which gives Smarter Balanced (Grades 3&ndash;8) the same window, March 22 &ndash; May 28, 2027. DIBELS measures: the <a href="open.html#f=3/f7011abca2b4194cbc99b6ee3c75afde&amp;t=DIBELS8%20AdminScoringGuide%20National%20p129-142" target="_blank" rel="noopener">DIBELS 8th Edition Administration and Scoring Guide</a> (Univ. of Oregon, 2023), Table F.1 · p.129; Grade 5 worksheet p.143; timing p.40 (ORF) and p.81 (Maze). DIBELS and QPS dates: the Grade 5 row of the district&rsquo;s <i>2026–27 Literacy Curriculum Timeline</i> (Curriculum Warehouse → ELA, changed Nov 5, 2026), the same dates as the Grade 3, 4 and 6 rows. The district&rsquo;s DIBELS/PM/QPS schedule lists Sep 8–11, Oct 19–23 and Oct 26 for Quarter 1 without saying which date is which test. Grade 5 DIBELS materials: dibels.uoregon.edu (University of Oregon), downloaded Dec 4, 2026 under its Educational Use Agreement: internal educational use only; not for sale or modification. Built Dec 5, 2026 by <code>tools/build-assessment.py</code>.</p>
+</div>
+<script>
+(function(){
+  try{
+    var today=new Date(); today.setHours(12,0,0,0);
+    var rows=[].slice.call(document.querySelectorAll('tr.ev'));
+    var cur=null,next=null;
+    rows.forEach(function(r){
+      var s=new Date(r.dataset.s+'T00:00:00'), e=new Date(r.dataset.e+'T23:59:59');
+      if(today>=s&&today<=e){ if(!cur) cur=r; }
+      else if(today>e){ r.classList.add('past'); }
+      else if(today<s&&!next){ next=r; }
+    });
+    var t=cur||next;
+    function txt(id,v){var el=document.getElementById(id); if(el) el.textContent=v;}
+    function lnk(id,v,h){var el=document.getElementById(id); if(!el) return; el.textContent=''; if(!h){el.textContent=v; return;} var a=document.createElement('a'); a.className='al'; a.setAttribute('hr'+'ef', h); a.textContent=v; el.appendChild(a);}
+    if(t){
+      t.classList.add('nowrow');
+      var name=t.querySelector('.nm').childNodes[0].textContent.trim();
+      var sub=t.querySelector('.nm small');
+      txt('ntag', cur?'Open now':'Next up');
+      lnk('ntitle', name, t.id ? '#'+t.id : null);
+      var wk=t.querySelector('.dt a'); lnk('ndate', t.querySelector('.dt').textContent + (cur?'  ·  window is open':''), wk ? wk.getAttribute('href') : null);
+      txt('nnote', sub?sub.textContent:'');
+    } else {
+      txt('ntag','All windows passed'); txt('ntitle','Year complete'); txt('ndate','');
+    }
+  }catch(e){
+    var d=document.getElementById('ndate'); if(d) d.textContent='(live marker unavailable — full calendar below)';
+  }
+})();
+</script>
+<script id="asm-extras-js">
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('button.lg')), hint=document.getElementById('lghint');
+  if(!btns.length) return;
+  var names={"s": "screener", "i": "interim", "m": "state summative", "q": "science quarterly"};
+  function show(k){
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k===k ? 'true' : 'false'); });
+    [].slice.call(document.querySelectorAll('tr.ev, tr.tbd')).forEach(function(r){
+      var tag=r.querySelector('.tag');
+      r.classList.toggle('off', !!k && !(tag && tag.classList.contains(k)));
+    });
+    [].slice.call(document.querySelectorAll('.qsec')).forEach(function(s){
+      var rows=s.querySelectorAll('tr.ev, tr.tbd'), on=s.querySelectorAll('tr.ev:not(.off), tr.tbd:not(.off)');
+      s.classList.toggle('off', !!k && rows.length>0 && on.length===0);
+    });
+    if(hint) hint.textContent = k ? 'Showing only ' + names[k] + ' tests. Tap the label again to show every test.' : 'Tap a label to show only that kind of test.';
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('aria-pressed')==='true' ? null : b.dataset.k); }); });
+})();
+</script>
+<details class="hq-whole-books" style="max-width:860px;margin:1.5rem auto 4.5rem;padding:0 1rem;font:13px/1.7 system-ui,sans-serif;color:var(--ink-soft,#565A64)"><summary style="cursor:pointer">Whole books (PDF)</summary><p style="margin:.4rem 0">The links above open only the pages they name. These open the whole book: <a href="open.html#f=1/6abd047de5ecd9b2f00aa77f2f928ecb&amp;t=DIBELS8%20AdminScoringGuide%20National" target="_blank" rel="noopener" style="color:inherit">DIBELS8 AdminScoringGuide National</a></p></details>
+</body>
+</html>

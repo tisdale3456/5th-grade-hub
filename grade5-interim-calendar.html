@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEWYqKIkUEtKamTY29UtU0x1jIYsUk1VVVUsUUsaQz1pg3y4wrsA/wARPTe+x8AsUkz29O0AAAAjS0Xu7eYeR0FZdm/U2NEAf38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABuwWlxAAAAGHRSTlP/KP//yP+gA1X///8B///+/wD//////wL/B43PAAACJUlEQVR42qWX65KkIAyFI4jT6uyCh8u8/5tuQHDsKt0GSfWPtsp8hIQTA23JfrZtmEZdaeM0JJdolN1f1d6Z8cqICPji1XWzcRRfO4D99SNLBOJAHvpHwk8EPPZnAgOGbXoOmLaBtpfusNdG32MPYPymQXfZQFMfYKKxDzDShxfwiXAPgMPuDf7XDnDwRDJIKUMgEkAbAFDBnG31aAFASHaSavELWWOt5Se6SccVAD56GfoDYBbBsD//1uoIoGV0MGFPht83wUBUAhwlf2NE8sDf/GgFKiPYA7BG4czjZ1eZg1BiTg5OFQBVAkA5ggUPAd6cknjaQi1AY+FjYNcR7zk1tUmMhfT+OL25CtasaNACjsMPkTdwXUX9Sc56jjvgc2k9GuWsMTvWMWU1CTT3A9YzKzqGH8gDzQ2F6583z+1ghn4KSBkIpPTDLaQ9RAvqURJLFmNPoWdl3OuYENVH+VqdN2e5AvB/NdHNQT6tBVXUFGrVKLw/VQ2iAOxFLa8AFNswvfUHc9sV6aohpRWPqmEpEciaCLJ8T8u5Iweypgq/ARf9NlbhAPxuWBZN6LpzIN9rNh89UdX1xD3i40s2+7x+vRZSGawR8dvqoPaOamyDGkGpjErw1z3sSuSW5hr6gRNkz+OFbW5pcFqVAWelRd9POLdqhCuT1TFstba0qiGPAd2DZveo2z1sd4/73ReO/itP76Wr/9rXffHsv/r2X767rv//ACoz7PUyPvL9AAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEWLnpdQbmh5kIkuUUri49y4wrsYQz1qg30+YFosUkwjS0X7+fLt7OUAAADS1tAeR0EAf38sUUwsUkwsUk3CysNLa2Svu7RhfHYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACjxECSAAAAGHRSTlP///8W///////+////AP//AkTaif/////PjG1sAAAA+klEQVR42oWTQRaDIAxEI0ptJgi2ot7/pg3YRSug2aBv/huSkNA0T/3y5kq8l15FmqcXN+M1zXSlJ4J6voyelmtgoVN+OGdKv2LIcviDfgA8KfrB+a1DFcDohHi1IkKoAFiT8gAP4sSgBAKpsIERj7N02JNDOACLWg4U849PV4RqFSkeycjWy9RYdzO4aLgF6P0inlag7bBvysQnGkBKYtMkfbWTyM5arnMyouxDZ/MjoBO1oFA6DJKdD8AUgD6FE6cWwXw/CgevDkBIZ/WxsHqJ3HWqD2O1D2Bjvdd5MYxGJ49ZQ/hrzWloUQ7t7djfLs7t6t0v7836fwDtWCa7vAA7wgAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEUhSUOZqaJScGrS19AgV1IsUkwsUkw/Pz9eXl53jYdogny5w7x/AAAAAH8qVT8A//++x8AaRD4SPTcsUkz08usAAADv7ucjS0UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsVL28AAAAGHRSTlP5////G6NhBAL///8CAgwB/////v8A//8i811hAAAGS0lEQVR42u2da5fiIAyGU6Bqde9U8v//6UKtTi9JnWkpTc4Zztn94My6jzENkLwEuHPjnP5y7lTX4AsOqOuTcy8AcgD9skv/IgIX5R2SnxL32X0B2l06Yn/o6Lgv7rPQ0cruYOKe29FOMod2UpCf2O499Dk6hhc0opOc30G7+wm8qAGnma1h6honL26cpi4ygr4I8uaJZ1846OjOXugYOzaoYJ5Qgw7mMTUM/Nl72dSXKbR45iH1y9LimRP1GPpyr+VD109TQ/8QKmBO1OcP6IvEeZCeGy8vaOdABzQ89jSgydBPU0foy2/n1Qz3+/KA1vEUDiII3H/cFRk6BesfEfqsydCPsAd3XYbu5kU46wkdzwByBvez1gVd/3SgzTuSf4A270j+AfdaG3R9h19e3fgFTh+0g5M+6BPU+qBrndCgD1ojc6T+hvaICOMRX5EMjRDxzLWphqO5mv4n8qATlqkqG9r5CLaqjM/JDXmcAprK9ojT8XjZ5uSGHG9hqvDgbenx+EHkzoS9GRp9Yz+Ax+Ydgac/mbBhq2Nc7Qfx3LpT7lB5PBoazG2EZ20fNLonksS2DR4LjU0YIKdnrQ/TMZQ0fyjq9NJ2Y8MWb64GXKE1/3AUA41tyQjY2q3UsIF5BBXaCucfah9qyMSc3GP+5jz1QZaef/lmZj/kPKTCI6DnRowkszdDQ8831O/uD42GALnhZx0k/rbB8tDU926pD7eHqWGtoSkYwnr4ZwdTQyaP5qzH+ccmU8Pa0PHJmEA4/zPsFbY07akkBwK7Xl3vH5ApdnBPIv2ldB/xWhyadlRiembml01OnReaCh83OdD0V07sS5APH4Xdg3FUyqfFQNNTBjmPL0FD4cmlIaEb4t3E+DQTyOynVylHhLyIcp2hREPjF+J08cmFcNW0YUX/eejy03hP/bETDyzzLmtT2JQ/GPgz82VzIZ1cxxZIIYDvs6QxLXrl9tdknOHCY4lkTcxtgEljIR+K3Ibc4IG5PHyT6rdtdkPvXXNhVylGMDS926LnTinQ3BanQsElOW4DjILriGDoXC8KLn6mZC/BvD2rDnva2c7zfXHqBLllZuzKBBJrLtRMk0acIbsC0qRwFKo8AoIdLB3n9a4UGialLkF1xGFMtoMq4qQkl9ZUkiq2xIxNECNKVCEwGZw4lXj49xdlSifY5f6t00/EhxMVQT9ruY1BgQ9iy4oQwlP4YbL8h3v4NClECE/9hAfRlg6k7iMDNuSdVfqRhEyW1iE8hAgocBrHTogwmRbzCRF2XOUhjGQK4/SS3D0iAiufCAemEN5j70G9t2yTz+VtEH3srjVl8mKb0qb7C2S56viGvGkBaH56X+vWJaTIbM22kgvNClVWm7oANOsfq726CHTILJ8oIq+3mR/FEtBcKXF1LbEINCsZW+nUW7SmvRZ2ffhYG/Rg/brTpCMLjXmf0ViAvpWEBvM8A5CyXW+wF6BtQehUru03sF1mYzkIyIDG0Y4kvFsci4CeRYOwXDSW4NPYELKJpSW9iOhhvxhxBcRpZiuyID7nFEEFZ0QaYbFCbzOvTSHT8mfhm0Z+F1BqlccsNJegj19PMwgLAPzOpTUoFXpBmVdqj/hl92A3LutlTPkeRC56QX6xKWTbh7BmY9WEUA6asZz1XzV0U1BrSvoo+10viAmLZk2ppQT7HLKntwrr8mjj0S4Nu5zug0zZW9ql/+5zIhF8nl0A6R1QMYHjkELRfJKjzl34in4ED1OLTepWlj6cTdYR7fWo4ieODwVXw+4SnRyoscwZ7AwqJtiiBRtgRx2K6euf3ptXZ4S5WOyKR54bf7jsUKhk+0E3RugKzFnEYpsSkN35/DaM5BFMT4FcpfwcJ/Sxwx54Cdm8oXsp3JpsKdrNou8+qUd2mmhf0rH3Cb+yrTJSew8b2llLksEzmk8IlC+p/kj73ma9X0JqQvHQXHmRPWsSWDzV0DQfDXaiEhZzasT2E6kMWxntgPvdPOq7udh75u9+eaWgVbZTVNm4UmWLUJXNWHW2vdXYYFhlK2eVTbNVtifX2QheZct9lZcb6LxGQuWFHTqvRtF5CY3K6350Xqyk8worpZeFabyWTecFeDqvGtR5qaPO6zN1XlSq80pYpZfv6rzmWOeF0kqv7tZ5Sbr06+j/AyigSg6jSKZZAAAAAElFTkSuQmCC">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAB &amp; FIAB Calendar</title>
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#2C524C; --on-brand:#FFFFFF;
+    --lit:#46579E; --on-lit:#FFFFFF;
+    --math:#BC5A38; --math-a:#EBC3B3; --math-b:#F6E3DA; --on-math:#FFFFFF;
+    --off:#E9E5DA;
+    --q1:#46579E; --q2:#A9761F; --q3:#BC5A38; --q4:#57843A;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1060px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#7FB3AA; --on-brand:#12211E;
+      --lit:#8C9AD8; --on-lit:#14182B;
+      --math:#E38A65; --math-a:#6A3F2E; --math-b:#3E2B22; --on-math:#2A160E;
+      --off:#2E2D27;
+      --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#7FB3AA; --on-brand:#12211E;
+    --lit:#8C9AD8; --on-lit:#14182B;
+    --math:#E38A65; --math-a:#6A3F2E; --math-b:#3E2B22; --on-math:#2A160E;
+    --off:#2E2D27;
+    --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .mono{font-family:"IBM Plex Mono",monospace;}
+
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.6rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.5rem); line-height:1.02; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:64ch; margin:0;}
+
+  /* next up */
+  .next{background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--brand); border-radius:0 14px 14px 0; padding:1.1rem 1.3rem 1.2rem; margin-bottom:1.8rem; box-shadow:var(--shadow);}
+  .next .nh{display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--brand); font-weight:500; margin-bottom:.8rem;}
+  .next .nh .today{letter-spacing:.04em; text-transform:none; color:var(--ink-faint); font-weight:400;}
+  .lanes{display:grid; grid-template-columns:1fr 1fr; gap:.9rem;}
+  .lane{border-radius:11px; padding:.8rem .95rem .85rem; background:var(--surface-2); border:1px solid var(--line-soft); border-top:3px solid var(--lc);}
+  .lane.read{--lc:var(--lit)} .lane.math{--lc:var(--math)}
+  .lane .lh{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--lc); margin-bottom:.3rem;}
+  .lane .lt{font-family:"Fraunces",serif; font-size:1.22rem; line-height:1.25; color:var(--ink);}
+  .lane .ld{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-soft); margin-top:.25rem;}
+  .lane .lp{font-size:.86rem; color:var(--ink-soft); margin-top:.45rem;}
+  .lane .lp .none{color:var(--ink-faint); font-style:italic;}
+  .lane .lp small{display:block; color:var(--ink-faint); font-size:.78rem; margin-top:.1rem;}
+
+  /* legend */
+  .legend{display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; align-items:center; margin:0 0 1.2rem; font-size:.86rem; color:var(--ink-soft);}
+  .legend .k{display:inline-flex; align-items:center; gap:.45rem;}
+  .sw{display:inline-block; width:22px; height:11px; border-radius:3px; flex:none;}
+  .sw.read{background:var(--lit);}
+  .sw.math{background:var(--math);}
+  .sw.off{background:repeating-linear-gradient(45deg,var(--line) 0 2px,var(--off) 2px 5px);}
+  .sw.now{background:transparent; box-shadow:inset 0 0 0 2px var(--brand);}
+
+  /* months */
+  .months{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-bottom:2.6rem;}
+  .mo{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:.8rem .75rem .85rem; box-shadow:var(--shadow); break-inside:avoid;}
+  .mo h3{font-size:1.12rem; margin:0 .15rem .5rem; display:flex; justify-content:space-between; align-items:baseline; gap:.5rem;}
+  .mo h3 .yr{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-faint); font-weight:400;}
+  .dow,.wk{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px;}
+  .dow span{font-family:"IBM Plex Mono",monospace; font-size:10px; color:var(--ink-faint); text-align:center; padding-bottom:.2rem;}
+  .wk{margin-bottom:2px; position:relative; border-radius:7px;}
+  .wk.now{box-shadow:0 0 0 2px var(--brand); }
+  .d{height:52px; background:var(--surface-2); border-radius:5px; position:relative; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .d.out{background:transparent;}
+  .d.past > *{opacity:.5;}
+  .d.today{box-shadow:inset 0 0 0 2px var(--brand);}
+  .d.brk{background:repeating-linear-gradient(45deg,var(--line) 0 2px,var(--off) 2px 5px);}
+  .d .n{position:absolute; top:3px; left:5px; font-family:"IBM Plex Mono",monospace; font-size:10.5px; line-height:1.2; color:var(--ink-soft);}
+  .d.today .n{color:var(--brand); font-weight:500;}
+  .slot{position:absolute; left:0; right:0; height:14px;}
+  .slot.r{top:19px;} .slot.m{top:35px;}
+  .bar{display:block; height:100%; font-family:"IBM Plex Mono",monospace; font-size:9px; letter-spacing:.03em; line-height:14px; padding-left:4px; white-space:nowrap; overflow:hidden; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .bar.read{background:var(--lit); color:var(--on-lit);}
+  .bar.math{background:var(--math); color:var(--on-math);}
+  .bar.rs{margin-left:3px; border-radius:4px 0 0 4px;}
+  .bar.re{margin-right:3px; border-radius:0 4px 4px 0;}
+  .bar.rs.re{border-radius:4px;}
+  .flag{position:absolute; left:4px; z-index:1; font-family:"IBM Plex Mono",monospace; font-size:9px; line-height:14px; white-space:nowrap; font-weight:500;}
+  .flag.pt{color:var(--math);}
+  .flag.off{color:var(--ink-soft); top:22px; right:3px; white-space:normal; line-height:1.15;}
+  .mn{list-style:none; margin:.6rem 0 0; padding:.55rem .1rem 0; border-top:1px solid var(--line-soft); display:grid; gap:.35rem;}
+  .mn li{font-size:12.5px; color:var(--ink-soft); display:grid; grid-template-columns:14px 1fr; gap:.45rem; line-height:1.35;}
+  .mn .sw{width:11px; height:11px; margin-top:.2em;}
+  .mn b{font-weight:500; color:var(--ink);}
+  .mn .when{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-faint); white-space:nowrap;}
+
+  /* full list */
+  .list h2{font-size:1.6rem; margin-bottom:.3rem;}
+  .list > p{color:var(--ink-soft); font-size:.95rem; margin:0 0 1.2rem; max-width:70ch;}
+  .qsec{margin-bottom:1.6rem;}
+  .qhead{display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; padding:.55rem .9rem; border-radius:10px 10px 0 0; background:color-mix(in srgb,var(--qc) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--qc) 28%,transparent); border-bottom:none;}
+  .qhead .qn{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--qc); font-weight:500;}
+  .qhead .qd{font-size:12.5px; color:var(--ink-soft);}
+  .q1{--qc:var(--q1)} .q2{--qc:var(--q2)} .q3{--qc:var(--q3)} .q4{--qc:var(--q4)}
+  .rows{background:var(--surface); border:1px solid var(--line); border-radius:0 0 12px 12px; overflow:hidden;}
+  .row{display:grid; grid-template-columns:9rem minmax(0,1fr) 14rem 8.5rem; gap:.4rem 1rem; padding:.8rem .95rem; border-bottom:1px solid var(--line-soft); align-items:start;}
+  .row:last-child{border-bottom:none;}
+  .row.isnow{background:color-mix(in srgb,var(--brand) 8%,var(--surface)); box-shadow:inset 3px 0 0 var(--brand);}
+  .row .when{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink); font-variant-numeric:tabular-nums; padding-top:.1rem;}
+  .chip{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.05em; text-transform:uppercase; padding:.1rem .45rem; border-radius:6px; border:1px solid var(--cc); color:var(--cc); background:color-mix(in srgb,var(--cc) 9%,var(--surface)); margin-bottom:.25rem;}
+  .chip.read{--cc:var(--lit)} .chip.math{--cc:var(--math)} .chip.ctx{--cc:var(--ink-faint)}
+  .row .nm{font-size:.98rem; color:var(--ink); line-height:1.35;}
+  .row .sub{font-size:.82rem; color:var(--ink-faint); margin-top:.15rem; line-height:1.4;}
+  .row .prac{font-size:.86rem; line-height:1.4; padding-top:.1rem;}
+  .row .prac .none{color:var(--ink-faint);}
+  .row .prac small{display:block; color:var(--ink-faint); font-size:.76rem; margin-top:.1rem;}
+  .st{font-family:"IBM Plex Mono",monospace; font-size:11px; padding-top:.15rem; color:var(--ink-soft);}
+  .st.done{color:var(--q4);}
+  .st.open{color:var(--brand); font-weight:500;}
+  .row.ctx .nm{color:var(--ink-soft);}
+  .chip.g{--cc:var(--brand); margin-right:.3rem;}
+  .row.ag{grid-template-columns:9rem minmax(0,1fr) 8.5rem;}
+  .gfilter{display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 1rem;}
+  .gfilter:empty{display:none;}
+  .gfilter button{font:500 12px "IBM Plex Mono",monospace; letter-spacing:.04em; padding:.35rem .8rem; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); cursor:pointer;}
+  .gfilter button[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:var(--on-brand);}
+  .allg.f3 .row[data-g]:not([data-g~="3"]), .allg.f4 .row[data-g]:not([data-g~="4"]),
+  .allg.f5 .row[data-g]:not([data-g~="5"]), .allg.f6 .row[data-g]:not([data-g~="6"]){display:none;}
+  @media (max-width:760px){ .row.ag{grid-template-columns:1fr; gap:.25rem;} }
+
+  .foot{border-top:1px solid var(--line); margin-top:2.4rem; padding-top:1.4rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:80ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+  .foot p{margin:0 0 .7rem;}
+
+  @media (max-width:940px){ .months{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:760px){
+    .lanes{grid-template-columns:1fr;}
+    .row{grid-template-columns:1fr; gap:.25rem;}
+    .row .prac,.st{padding-top:0;}
+  }
+  @media (max-width:600px){ .months{grid-template-columns:minmax(0,1fr);} .d{height:50px;} }
+  @media print{
+    body{background:#fff;} .next{display:none;} .mo,.rows{box-shadow:none;}
+    .months{grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  </style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span><span><a href="index.html">5th Grade Hub</a> · 2026–27 · Reading + Math</span></div>
+    <h1>IAB &amp; FIAB Calendar</h1>
+    <p class="sub">Every Grade 5 interim block for reading and math on one calendar, each on its district test window. Below the Grade 5 list, a second list shows every window for Grades 3, 4, 5 and 6.</p>
+  </header>
+
+  <section class="next" aria-labelledby="nexttitle">
+    <div class="nh"><span id="nexttitle">Next up</span><span class="today" id="todayline"><!--bake:todayline-->As of Fri, Dec 4, 2026<!--/bake:todayline--></span></div>
+    <div class="lanes">
+      <div class="lane read"><div class="lh">Reading</div><div id="nextread"><!--bake:nextread--><div class="lt">FIAB · Make &amp; Support Inferences — Informational</div><div class="ld">Dec 7 – 11 · Starts in 3 days</div><div class="lp">Practice: <a href="https://mroteacher.com/sbac-g5-inferences-info-fiab/" target="_blank" rel="noopener">SBAC Practice: Inferences (Informational) ↗</a></div><!--/bake:nextread--></div></div>
+      <div class="lane math"><div class="lh">Math</div><div id="nextmath"><!--bake:nextmath--><div class="lt">IAB · Number &amp; Operations — Fractions</div><div class="ld">Jan 28 – Feb 3 · In about 8 weeks</div><div class="lp"><span class="none">No practice site yet</span></div><!--/bake:nextmath--></div></div>
+    </div>
+  </section>
+
+  <div class="legend" aria-label="Calendar key">
+    <span class="k"><span class="sw read"></span>Reading — district test window</span>
+    <span class="k"><span class="sw math"></span>Math — district test window (opens when the module ends)</span>
+    <span class="k"><span class="sw off"></span>No school</span>
+    <span class="k"><span class="sw now"></span>This week</span>
+  </div>
+
+  <!-- The calendar and list below are pre-written by tools/bake-interim-calendar.js so the page
+       reads fully even where scripts don't run. The script re-draws them live on load.
+       After changing BLOCKS, run: node tools/bake-interim-calendar.js -->
+  <div class="months" id="months"><!--bake:months--><section class="mo" aria-label="September 2026"><h3>September <span class="yr">2026</span></h3><div class="dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span></div><div class="wk" aria-hidden="true"><div class="d out"></div><div class="d past"><span class="n">1</span></div><div class="d past"><span class="n">2</span></div><div class="d past"><span class="n">3</span></div><div class="d past"><span class="n">4</span></div></div><div class="wk" aria-hidden="true"><div class="d past brk"><span class="n">7</span><span class="flag off">Labor Day</span></div><div class="d past"><span class="n">8</span></div><div class="d past"><span class="n">9</span></div><div class="d past"><span class="n">10</span></div><div class="d past"><span class="n">11</span></div></div><div class="wk" aria-hidden="true"><div class="d past"><span class="n">14</span></div><div class="d past"><span class="n">15</span></div><div class="d past"><span class="n">16</span></div><div class="d past"><span class="n">17</span></div><div class="d past"><span class="n">18</span></div></div><div class="wk" aria-hidden="true"><div class="d past brk"><span class="n">21</span><span class="flag off">Yom Kippur</span></div><div class="d past"><span class="n">22</span></div><div class="d past"><span class="n">23</span></div><div class="d past"><span class="n">24</span></div><div class="d past"><span class="n">25</span></div></div><div class="wk" aria-hidden="true"><div class="d past"><span class="n">28</span><span class="slot r"><span class="bar read rs">FIAB</span></span></div><div class="d past"><span class="n">29</span><span class="slot r"><span class="bar read"></span></span></div><div class="d past"><span class="n">30</span><span class="slot r"><span class="bar read"></span></span></div><div class="d out"></div><div class="d out"></div></div><ul class="mn"><li><span class="sw off"></span><span><span class="when">Sep 7</span> · Labor Day · no school</span></li><li><span class="sw off"></span><span><span class="when">Sep 21</span> · Yom Kippur · no school</span></li><li><span class="sw read"></span><span><span class="when">Sep 28 – Oct 2</span> · <b>Reading FIAB</b> · Make &amp; Support Inferences — Literary</span></li></ul></section><section class="mo" aria-label="October 2026"><h3>October <span class="yr">2026</span></h3><div class="dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span></div><div class="wk" aria-hidden="true"><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d past"><span class="n">1</span><span class="slot r"><span class="bar read">FIAB</span></span></div><div class="d past"><span class="n">2</span><span class="slot r"><span class="bar read re"></span></span></div></div><div class="wk" aria-hidden="true"><div class="d past"><span class="n">5</span></div><div class="d past"><span class="n">6</span></div><div class="d past"><span class="n">7</span></div><div class="d past"><span class="n">8</span></div><div class="d past"><span class="n">9</span></div></div><div class="wk" aria-hidden="true"><div class="d past brk"><span class="n">12</span><span class="flag off">Italian Heritage</span></div><div class="d past"><span class="n">13</span></div><div class="d past"><span class="n">14</span></div><div class="d past"><span class="n">15</span></div><div class="d past"><span class="n">16</span></div></div><div class="wk" aria-hidden="true"><div class="d past"><span class="n">19</span><span class="slot r"><span class="bar read rs">IAB</span></span></div><div class="d past"><span class="n">20</span><span class="slot r"><span class="bar read"></span></span></div><div class="d past"><span class="n">21</span><span class="slot r"><span class="bar read"></span></span><span class="slot m"><span class="bar math rs">FIAB</span></span></div><div class="d past"><span class="n">22</span><span class="slot r"><span class="bar read"></span></span><span class="slot m"><span class="bar math"></span></span></div><div class="d past"><span class="n">23</span><span class="slot r"><span class="bar read re"></span></span><span class="slot m"><span class="bar math"></span></span></div></div><div class="wk" aria-hidden="true"><div class="d past"><span class="n">26</span><span class="slot m"><span class="bar math">FIAB</span></span></div><div class="d past"><span class="n">27</span><span class="slot m"><span class="bar math re"></span></span></div><div class="d past"><span class="n">28</span></div><div class="d past"><span class="n">29</span></div><div class="d past"><span class="n">30</span></div></div><ul class="mn"><li><span class="sw read"></span><span><span class="when">Sep 28 – Oct 2</span> · <b>Reading FIAB</b> · Make &amp; Support Inferences — Literary</span></li><li><span class="sw off"></span><span><span class="when">Oct 12</span> · Italian Heritage · no school</span></li><li><span class="sw read"></span><span><span class="when">Oct 19 – 23</span> · <b>Reading IAB</b> · Read Literary Text</span></li><li><span class="sw math"></span><span><span class="when">Oct 21 – 27</span> · <b>Math FIAB</b> · Volume <span class="when">(after Module 5)</span></span></li></ul></section><section class="mo" aria-label="November 2026"><h3>November <span class="yr">2026</span></h3><div class="dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span></div><div class="wk" aria-hidden="true"><div class="d past"><span class="n">2</span></div><div class="d past brk"><span class="n">3</span><span class="flag off">Election Day</span></div><div class="d past"><span class="n">4</span></div><div class="d past"><span class="n">5</span></div><div class="d past"><span class="n">6</span></div></div><div class="wk" aria-hidden="true"><div class="d past"><span class="n">9</span></div><div class="d past"><span class="n">10</span></div><div class="d past"><span class="n">11</span></div><div class="d past"><span class="n">12</span></div><div class="d past"><span class="n">13</span></div></div><div class="wk" aria-hidden="true"><div class="d past"><span class="n">16</span></div><div class="d past"><span class="n">17</span><span class="slot m"><span class="bar math rs">FIAB</span></span></div><div class="d past"><span class="n">18</span><span class="slot m"><span class="bar math"></span></span></div><div class="d past"><span class="n">19</span><span class="slot m"><span class="bar math"></span></span></div><div class="d past"><span class="n">20</span><span class="slot m"><span class="bar math"></span></span></div></div><div class="wk" aria-hidden="true"><div class="d past"><span class="n">23</span><span class="slot m"><span class="bar math re">FIAB</span></span></div><div class="d past"><span class="n">24</span></div><div class="d past brk"><span class="n">25</span><span class="flag off">Thanksgiving</span></div><div class="d past brk"><span class="n">26</span></div><div class="d past brk"><span class="n">27</span></div></div><div class="wk now" aria-hidden="true"><div class="d past"><span class="n">30</span></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div></div><ul class="mn"><li><span class="sw off"></span><span><span class="when">Nov 3</span> · Election Day · no school</span></li><li><span class="sw math"></span><span><span class="when">Nov 17 – 23</span> · <b>Math FIAB</b> · Add &amp; Subtract Equivalent Fractions <span class="when">(after Module 7)</span></span></li><li><span class="sw off"></span><span><span class="when">Nov 25 – 27</span> · Thanksgiving · no school</span></li></ul></section><section class="mo" aria-label="December 2026"><h3>December <span class="yr">2026</span></h3><div class="dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span></div><div class="wk now" aria-hidden="true"><div class="d out"></div><div class="d past"><span class="n">1</span></div><div class="d past"><span class="n">2</span></div><div class="d past"><span class="n">3</span></div><div class="d today"><span class="n">4</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">7</span><span class="slot r"><span class="bar read rs">FIAB</span></span></div><div class="d"><span class="n">8</span><span class="slot r"><span class="bar read"></span></span></div><div class="d"><span class="n">9</span><span class="slot r"><span class="bar read"></span></span></div><div class="d"><span class="n">10</span><span class="slot r"><span class="bar read"></span></span></div><div class="d"><span class="n">11</span><span class="slot r"><span class="bar read re"></span></span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">14</span></div><div class="d"><span class="n">15</span></div><div class="d"><span class="n">16</span></div><div class="d"><span class="n">17</span></div><div class="d"><span class="n">18</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">21</span></div><div class="d"><span class="n">22</span></div><div class="d"><span class="n">23</span></div><div class="d brk"><span class="n">24</span><span class="flag off">Winter recess</span></div><div class="d brk"><span class="n">25</span></div></div><div class="wk" aria-hidden="true"><div class="d brk"><span class="n">28</span><span class="flag off">Winter recess</span></div><div class="d brk"><span class="n">29</span></div><div class="d brk"><span class="n">30</span></div><div class="d brk"><span class="n">31</span></div><div class="d out"></div></div><ul class="mn"><li><span class="sw read"></span><span><span class="when">Dec 7 – 11</span> · <b>Reading FIAB</b> · Make &amp; Support Inferences — Informational</span></li><li><span class="sw off"></span><span><span class="when">Dec 24 – Jan 1</span> · Winter recess · no school</span></li></ul></section><section class="mo" aria-label="January 2027"><h3>January <span class="yr">2027</span></h3><div class="dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span></div><div class="wk" aria-hidden="true"><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d brk"><span class="n">1</span><span class="flag off">Winter recess</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">4</span></div><div class="d"><span class="n">5</span></div><div class="d brk"><span class="n">6</span><span class="flag off">Three Kings</span></div><div class="d"><span class="n">7</span></div><div class="d"><span class="n">8</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">11</span><span class="slot r"><span class="bar read rs">IAB</span></span></div><div class="d"><span class="n">12</span><span class="slot r"><span class="bar read"></span></span></div><div class="d"><span class="n">13</span><span class="slot r"><span class="bar read"></span></span></div><div class="d"><span class="n">14</span><span class="slot r"><span class="bar read"></span></span></div><div class="d"><span class="n">15</span><span class="slot r"><span class="bar read re"></span></span></div></div><div class="wk" aria-hidden="true"><div class="d brk"><span class="n">18</span><span class="flag off">MLK Day</span></div><div class="d"><span class="n">19</span></div><div class="d"><span class="n">20</span></div><div class="d"><span class="n">21</span></div><div class="d"><span class="n">22</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">25</span></div><div class="d"><span class="n">26</span></div><div class="d"><span class="n">27</span></div><div class="d"><span class="n">28</span><span class="slot m"><span class="bar math rs">IAB</span></span></div><div class="d"><span class="n">29</span><span class="slot m"><span class="bar math"></span></span></div></div><ul class="mn"><li><span class="sw off"></span><span><span class="when">Dec 24 – Jan 1</span> · Winter recess · no school</span></li><li><span class="sw off"></span><span><span class="when">Jan 6</span> · Three Kings · no school</span></li><li><span class="sw read"></span><span><span class="when">Jan 11 – 15</span> · <b>Reading IAB</b> · Read Informational Text</span></li><li><span class="sw off"></span><span><span class="when">Jan 18</span> · MLK Day · no school</span></li><li><span class="sw math"></span><span><span class="when">Jan 28 – Feb 3</span> · <b>Math IAB</b> · Number &amp; Operations — Fractions <span class="when">(after Module 11)</span></span></li></ul></section><section class="mo" aria-label="February 2027"><h3>February <span class="yr">2027</span></h3><div class="dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">1</span><span class="slot m"><span class="bar math">IAB</span></span></div><div class="d"><span class="n">2</span><span class="slot m"><span class="bar math"></span></span></div><div class="d"><span class="n">3</span><span class="slot m"><span class="bar math re"></span></span></div><div class="d"><span class="n">4</span></div><div class="d"><span class="n">5</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">8</span><span class="slot r"><span class="bar read rs">FIAB</span></span></div><div class="d"><span class="n">9</span><span class="slot r"><span class="bar read"></span></span></div><div class="d"><span class="n">10</span><span class="slot r"><span class="bar read"></span></span></div><div class="d brk"><span class="n">11</span><span class="flag off">Presidents’ Day</span></div><div class="d brk"><span class="n">12</span></div></div><div class="wk" aria-hidden="true"><div class="d brk"><span class="n">15</span><span class="flag off">Presidents’ Day</span></div><div class="d"><span class="n">16</span><span class="slot r"><span class="bar read">FIAB</span></span></div><div class="d"><span class="n">17</span><span class="slot r"><span class="bar read"></span></span></div><div class="d"><span class="n">18</span><span class="slot r"><span class="bar read"></span></span></div><div class="d"><span class="n">19</span><span class="slot r"><span class="bar read re"></span></span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">22</span></div><div class="d"><span class="n">23</span></div><div class="d"><span class="n">24</span></div><div class="d"><span class="n">25</span></div><div class="d"><span class="n">26</span><span class="slot m"><span class="bar math rs">IAB</span></span></div></div><ul class="mn"><li><span class="sw math"></span><span><span class="when">Jan 28 – Feb 3</span> · <b>Math IAB</b> · Number &amp; Operations — Fractions <span class="when">(after Module 11)</span></span></li><li><span class="sw read"></span><span><span class="when">Feb 8 – 19</span> · <b>Reading FIAB</b> · Make &amp; Support Inferences — Literary</span></li><li><span class="sw off"></span><span><span class="when">Feb 11 – 12</span> · Presidents’ Day · no school</span></li><li><span class="sw off"></span><span><span class="when">Feb 15</span> · Presidents’ Day · no school</span></li><li><span class="sw math"></span><span><span class="when">Feb 26 – Mar 4</span> · <b>Math IAB</b> · Number &amp; Operations in Base Ten <span class="when">(after Module 14)</span></span></li></ul></section><section class="mo" aria-label="March 2027"><h3>March <span class="yr">2027</span></h3><div class="dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">1</span><span class="slot r"><span class="bar read rs">FIAB</span></span><span class="slot m"><span class="bar math">IAB</span></span></div><div class="d"><span class="n">2</span><span class="slot r"><span class="bar read"></span></span><span class="slot m"><span class="bar math"></span></span></div><div class="d"><span class="n">3</span><span class="slot r"><span class="bar read"></span></span><span class="slot m"><span class="bar math"></span></span></div><div class="d"><span class="n">4</span><span class="slot r"><span class="bar read"></span></span><span class="slot m"><span class="bar math re"></span></span></div><div class="d"><span class="n">5</span><span class="slot r"><span class="bar read re"></span></span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">8</span></div><div class="d brk"><span class="n">9</span><span class="flag off">Eid al-Fitr</span></div><div class="d"><span class="n">10</span></div><div class="d"><span class="n">11</span></div><div class="d"><span class="n">12</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">15</span><span class="slot r"><span class="bar read rs">IAB</span></span></div><div class="d"><span class="n">16</span><span class="slot r"><span class="bar read"></span></span></div><div class="d"><span class="n">17</span><span class="slot r"><span class="bar read"></span></span></div><div class="d"><span class="n">18</span><span class="slot r"><span class="bar read"></span></span></div><div class="d"><span class="n">19</span><span class="slot r"><span class="bar read re"></span></span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">22</span></div><div class="d"><span class="n">23</span></div><div class="d"><span class="n">24</span></div><div class="d"><span class="n">25</span><span class="slot m"><span class="bar math rs">FIAB</span></span></div><div class="d brk"><span class="n">26</span><span class="flag off">Good Friday</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">29</span><span class="slot m"><span class="bar math">FIAB</span></span></div><div class="d"><span class="n">30</span><span class="slot m"><span class="bar math"></span></span></div><div class="d"><span class="n">31</span><span class="slot m"><span class="bar math re"></span></span></div><div class="d out"></div><div class="d out"></div></div><ul class="mn"><li><span class="sw math"></span><span><span class="when">Feb 26 – Mar 4</span> · <b>Math IAB</b> · Number &amp; Operations in Base Ten <span class="when">(after Module 14)</span></span></li><li><span class="sw read"></span><span><span class="when">Mar 1 – 5</span> · <b>Reading FIAB</b> · Research: Use Evidence</span></li><li><span class="sw off"></span><span><span class="when">Mar 9</span> · Eid al-Fitr · no school</span></li><li><span class="sw read"></span><span><span class="when">Mar 15 – 19</span> · <b>Reading IAB</b> · Research</span></li><li><span class="sw math"></span><span><span class="when">Mar 25 – 31</span> · <b>Math FIAB</b> · Operations with Whole Numbers &amp; Decimals <span class="when">(after Module 16)</span></span></li><li><span class="sw off"></span><span><span class="when">Mar 26</span> · Good Friday · no school</span></li></ul></section><section class="mo" aria-label="April 2027"><h3>April <span class="yr">2027</span></h3><div class="dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span></div><div class="wk" aria-hidden="true"><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d"><span class="n">1</span></div><div class="d"><span class="n">2</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">5</span></div><div class="d"><span class="n">6</span></div><div class="d"><span class="n">7</span></div><div class="d"><span class="n">8</span></div><div class="d"><span class="n">9</span></div></div><div class="wk" aria-hidden="true"><div class="d brk"><span class="n">12</span><span class="flag off">Spring recess</span></div><div class="d brk"><span class="n">13</span></div><div class="d brk"><span class="n">14</span></div><div class="d brk"><span class="n">15</span></div><div class="d brk"><span class="n">16</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">19</span><span class="flag pt" style="top:35px">◆ SBAC PT</span></div><div class="d"><span class="n">20</span></div><div class="d"><span class="n">21</span></div><div class="d"><span class="n">22</span></div><div class="d"><span class="n">23</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">26</span></div><div class="d"><span class="n">27</span></div><div class="d"><span class="n">28</span></div><div class="d"><span class="n">29</span></div><div class="d"><span class="n">30</span></div></div><ul class="mn"><li><span class="sw off"></span><span><span class="when">Apr 12 – 16</span> · Spring recess · no school</span></li><li><span class="sw" style="background:var(--math)"></span><span><span class="when">Apr 19</span> · SBAC Performance Task practice (math)</span></li></ul></section><section class="mo" aria-label="May 2027"><h3>May <span class="yr">2027</span></h3><div class="dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">3</span></div><div class="d"><span class="n">4</span></div><div class="d"><span class="n">5</span></div><div class="d"><span class="n">6</span></div><div class="d"><span class="n">7</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">10</span></div><div class="d"><span class="n">11</span></div><div class="d"><span class="n">12</span></div><div class="d"><span class="n">13</span></div><div class="d"><span class="n">14</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">17</span></div><div class="d"><span class="n">18</span></div><div class="d"><span class="n">19</span></div><div class="d"><span class="n">20</span></div><div class="d"><span class="n">21</span></div></div><div class="wk" aria-hidden="true"><div class="d"><span class="n">24</span></div><div class="d"><span class="n">25</span></div><div class="d"><span class="n">26</span></div><div class="d"><span class="n">27</span></div><div class="d"><span class="n">28</span></div></div><div class="wk" aria-hidden="true"><div class="d brk"><span class="n">31</span><span class="flag off">Memorial Day</span></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div></div><ul class="mn"><li><span class="sw" style="background:var(--ink-faint)"></span><span><b>SBAC</b> (state test) · May. The district schedule gives no exact days.</span></li><li><span class="sw off"></span><span><span class="when">May 31</span> · Memorial Day · no school</span></li></ul></section><!--/bake:months--></div>
+
+  <section class="list" aria-labelledby="listtitle">
+    <h2 id="listtitle">Grade 5 — every block, in order</h2>
+    <p>Eleven blocks: six in reading, five in math. Each row shows its practice site, if one is built.</p>
+    <div id="list"><!--bake:list--><div class="qsec"><div class="qhead q1"><span class="qn">Quarter 1</span><span class="qd">through Nov 7 · literary</span></div><div class="rows"><div class="row"><div class="when">Sep 28 – Oct 2</div><div><span class="chip read">Reading · FIAB</span><div class="nm">Make &amp; Support Inferences — Literary</div><div class="sub">District test window · Interim Opp 1</div></div><div class="prac"><span class="none">No practice site yet</span></div><div class="st ">Window closed</div></div><div class="row"><div class="when">Oct 19 – 23</div><div><span class="chip read">Reading · IAB</span><div class="nm">Read Literary Text</div><div class="sub">District test window · Interim Opp 1</div></div><div class="prac"><span class="none">No practice site yet</span></div><div class="st ">Window closed</div></div><div class="row"><div class="when">Oct 21 – 27</div><div><span class="chip math">Math · FIAB</span><div class="nm">Volume</div><div class="sub">District test window · after Module 5 (Volume, taught Oct 8 – 21) · 5.MD.C</div></div><div class="prac"><span class="none">No practice site yet</span></div><div class="st ">Window closed</div></div></div></div><div class="qsec"><div class="qhead q2"><span class="qn">Quarter 2</span><span class="qd">Nov 10 – Jan 23 · informational</span></div><div class="rows"><div class="row"><div class="when">Nov 17 – 23</div><div><span class="chip math">Math · FIAB</span><div class="nm">Add &amp; Subtract Equivalent Fractions</div><div class="sub">District test window · after Module 7 (Add/Sub Fractions and Mixed Numbers, taught Nov 4 – 17) · 5.NF.A</div></div><div class="prac"><a href="https://mroteacher.com/sbac-g5-fractions-fiab/" target="_blank" rel="noopener">SBAC Practice: Add &amp; Subtract with Equivalent Fractions ↗</a></div><div class="st ">Window closed</div></div><div class="row"><div class="when">Dec 7 – 11</div><div><span class="chip read">Reading · FIAB</span><div class="nm">Make &amp; Support Inferences — Informational</div><div class="sub">District test window · Interim Opp 1</div></div><div class="prac"><a href="https://mroteacher.com/sbac-g5-inferences-info-fiab/" target="_blank" rel="noopener">SBAC Practice: Inferences (Informational) ↗</a></div><div class="st ">Starts in 3 days</div></div><div class="row"><div class="when">Jan 11 – 15</div><div><span class="chip read">Reading · IAB</span><div class="nm">Read Informational Text</div><div class="sub">District test window · Interim Opp 1</div></div><div class="prac"><span class="none">No practice site yet</span></div><div class="st ">In about 5 weeks</div></div></div></div><div class="qsec"><div class="qhead q3"><span class="qn">Quarter 3</span><span class="qd">Jan 26 – Apr 2 · research and fractions</span></div><div class="rows"><div class="row"><div class="when">Jan 28 – Feb 3</div><div><span class="chip math">Math · IAB</span><div class="nm">Number &amp; Operations — Fractions</div><div class="sub">District test window · after Module 11 (Divide with Whole Numbers and Unit Fractions, taught Jan 14 – 28) · 5.NF.B</div></div><div class="prac"><span class="none">No practice site yet</span></div><div class="st ">In about 8 weeks</div></div><div class="row"><div class="when">Feb 8 – 19</div><div><span class="chip read">Reading · FIAB</span><div class="nm">Make &amp; Support Inferences — Literary</div><div class="sub">District test window · Interim Opp 1</div></div><div class="prac"><span class="none">No practice site yet</span></div><div class="st ">In about 9 weeks</div></div><div class="row"><div class="when">Feb 26 – Mar 4</div><div><span class="chip math">Math · IAB</span><div class="nm">Number &amp; Operations in Base Ten</div><div class="sub">District test window · after Module 14 (Add and Subtract Decimals, taught Feb 10 – 26) · 5.NBT.B</div></div><div class="prac"><span class="none">No practice site yet</span></div><div class="st ">In about 12 weeks</div></div><div class="row"><div class="when">Mar 1 – 5</div><div><span class="chip read">Reading · FIAB</span><div class="nm">Research: Use Evidence</div><div class="sub">District test window · Interim Opp 1</div></div><div class="prac"><span class="none">No practice site yet</span></div><div class="st ">In about 12 weeks</div></div><div class="row"><div class="when">Mar 15 – 19</div><div><span class="chip read">Reading · IAB</span><div class="nm">Research</div><div class="sub">District test window · Interim Opp 1</div></div><div class="prac"><span class="none">No practice site yet</span></div><div class="st ">In about 14 weeks</div></div><div class="row"><div class="when">Mar 25 – 31</div><div><span class="chip math">Math · FIAB</span><div class="nm">Operations with Whole Numbers &amp; Decimals</div><div class="sub">District test window · after Module 16 (Multiply Decimals, taught Mar 17 – 25) · 5.NBT.B</div></div><div class="prac"><span class="none">No practice site yet</span></div><div class="st ">In about 16 weeks</div></div></div></div><div class="qsec"><div class="qhead q4"><span class="qn">Quarter 4</span><span class="qd">Apr 13 – Jun 17 · state testing</span></div><div class="rows"><div class="row ctx"><div class="when">Apr 19</div><div><span class="chip ctx">Math · practice</span><div class="nm">SBAC Performance Task practice</div><div class="sub">From the pacing calendar · not an IAB or FIAB</div></div><div class="prac"><span class="none">—</span></div><div class="st">Upcoming</div></div><div class="row ctx"><div class="when">May</div><div><span class="chip ctx">Reading + Math · state</span><div class="nm">SBAC summative</div><div class="sub">No Grade 5 IAB or FIAB in Quarter 4. The district gives no exact days.</div></div><div class="prac"><span class="none">—</span></div><div class="st">Upcoming</div></div></div></div><!--/bake:list--></div>
+  </section>
+
+  <section class="list allg" id="allgsec" aria-labelledby="alltitle">
+    <h2 id="alltitle">All grades 3–6 — every window, in order</h2>
+    <p>Reading windows are the same week for Grades 3, 4, 5 and 6. Each grade has its own five math blocks, and each math window opens the day that grade's module ends. Quarters follow the district schedules.</p>
+    <div class="gfilter" id="gfilter"></div>
+    <div id="allgrades"><!--bake:allgrades--><div class="qsec"><div class="qhead q1"><span class="qn">Quarter 1</span></div><div class="rows"><div class="row ag" data-g="4"><div class="when">Sep 14 – 18</div><div><span class="chip g">Grade 4</span><span class="chip math">Math · FIAB</span><div class="nm">Place Value &amp; Multidigit Whole Numbers</div><div class="sub">District test window · opens when the module ends · module taught Sep 1 – 14</div></div><div class="st ">Window closed</div></div><div class="row ag" data-g="3 4 5 6"><div class="when">Sep 28 – Oct 2</div><div><span class="chip g">Grades 3–6</span><span class="chip read">Reading · FIAB</span><div class="nm">Make &amp; Support Inferences — Literary</div><div class="sub">District test window · Interim Opp 1 · same week for Grades 3–6</div></div><div class="st ">Window closed</div></div><div class="row ag" data-g="6"><div class="when">Oct 14 – 20</div><div><span class="chip g">Grade 6</span><span class="chip math">Math · FIAB</span><div class="nm">Divide Fractions by Fractions</div><div class="sub">District test window · opens when the module ends · module taught Sep 28 – Oct 14</div></div><div class="st ">Window closed</div></div><div class="row ag" data-g="3 4 5 6"><div class="when">Oct 19 – 23</div><div><span class="chip g">Grades 3–6</span><span class="chip read">Reading · IAB</span><div class="nm">Read Literary Text</div><div class="sub">District test window · Interim Opp 1 · same week for Grades 3–6</div></div><div class="st ">Window closed</div></div><div class="row ag" data-g="5"><div class="when">Oct 21 – 27</div><div><span class="chip g">Grade 5</span><span class="chip math">Math · FIAB</span><div class="nm">Volume</div><div class="sub">District test window · opens when the module ends · module taught Oct 8 – 21</div></div><div class="st ">Window closed</div></div><div class="row ag" data-g="3"><div class="when">Oct 27 – Nov 2</div><div><span class="chip g">Grade 3</span><span class="chip math">Math · FIAB</span><div class="nm">Number &amp; Operations in Base Ten</div><div class="sub">District test window · opens when the module ends · module taught Oct 14 – 27</div></div><div class="st ">Window closed</div></div></div></div><div class="qsec"><div class="qhead q2"><span class="qn">Quarter 2</span></div><div class="rows"><div class="row ag" data-g="5"><div class="when">Nov 17 – 23</div><div><span class="chip g">Grade 5</span><span class="chip math">Math · FIAB</span><div class="nm">Add &amp; Subtract Equivalent Fractions</div><div class="sub">District test window · opens when the module ends · module taught Nov 4 – 17</div></div><div class="st ">Window closed</div></div><div class="row ag isnow" data-g="4"><div class="when">Nov 24 – Dec 4</div><div><span class="chip g">Grade 4</span><span class="chip math">Math · IAB</span><div class="nm">Number &amp; Operations in Base Ten</div><div class="sub">District test window · opens when the module ends · module taught Nov 5 – 24</div></div><div class="st open">Window open now</div></div><div class="row ag" data-g="3 4 5 6"><div class="when">Dec 7 – 11</div><div><span class="chip g">Grades 3–6</span><span class="chip read">Reading · FIAB</span><div class="nm">Make &amp; Support Inferences — Informational</div><div class="sub">District test window · Interim Opp 1 · same week for Grades 3–6</div></div><div class="st ">Starts in 3 days</div></div><div class="row ag" data-g="6"><div class="when">Dec 9 – 15</div><div><span class="chip g">Grade 6</span><span class="chip math">Math · FIAB</span><div class="nm">Ratios &amp; Rate Relationships</div><div class="sub">District test window · opens when the module ends · module taught Nov 30 – Dec 9</div></div><div class="st ">Starts in 5 days</div></div><div class="row ag" data-g="3"><div class="when">Dec 22 – Jan 8</div><div><span class="chip g">Grade 3</span><span class="chip math">Math · IAB</span><div class="nm">Operations &amp; Algebraic Thinking</div><div class="sub">District test window · opens when the module ends · module taught Dec 9 – 22</div></div><div class="st ">In about 3 weeks</div></div><div class="row ag" data-g="3 4 5 6"><div class="when">Jan 11 – 15</div><div><span class="chip g">Grades 3–6</span><span class="chip read">Reading · IAB</span><div class="nm">Read Informational Text</div><div class="sub">District test window · Interim Opp 1 · same week for Grades 3–6</div></div><div class="st ">In about 5 weeks</div></div></div></div><div class="qsec"><div class="qhead q3"><span class="qn">Quarter 3</span></div><div class="rows"><div class="row ag" data-g="6"><div class="when">Jan 25 – 29</div><div><span class="chip g">Grade 6</span><span class="chip math">Math · IAB</span><div class="nm">Expressions &amp; Equations</div><div class="sub">District test window · opens when the module ends · module taught Jan 8 – 25</div></div><div class="st ">In about 7 weeks</div></div><div class="row ag" data-g="4"><div class="when">Jan 26 – Feb 1</div><div><span class="chip g">Grade 4</span><span class="chip math">Math · IAB</span><div class="nm">Operations &amp; Algebraic Thinking</div><div class="sub">District test window · opens when the module ends · module taught Jan 15 – 26</div></div><div class="st ">In about 8 weeks</div></div><div class="row ag" data-g="5"><div class="when">Jan 28 – Feb 3</div><div><span class="chip g">Grade 5</span><span class="chip math">Math · IAB</span><div class="nm">Number &amp; Operations — Fractions</div><div class="sub">District test window · opens when the module ends · module taught Jan 14 – 28</div></div><div class="st ">In about 8 weeks</div></div><div class="row ag" data-g="3"><div class="when">Feb 4 – 10</div><div><span class="chip g">Grade 3</span><span class="chip math">Math · FIAB</span><div class="nm">Multiply &amp; Divide within 100</div><div class="sub">District test window · opens when the module ends · module taught Jan 22 – Feb 4</div></div><div class="st ">In about 9 weeks</div></div><div class="row ag" data-g="5 6"><div class="when">Feb 8 – 19</div><div><span class="chip g">Grades 5–6</span><span class="chip read">Reading · FIAB</span><div class="nm">Make &amp; Support Inferences — Literary</div><div class="sub">District test window · Interim Opp 1 · same week for Grades 3–6</div></div><div class="st ">In about 9 weeks</div></div><div class="row ag" data-g="6"><div class="when">Feb 25 – Mar 3</div><div><span class="chip g">Grade 6</span><span class="chip math">Math · FIAB</span><div class="nm">Rational Number System I</div><div class="sub">District test window · opens when the module ends · module taught Feb 8 – 25</div></div><div class="st ">In about 12 weeks</div></div><div class="row ag" data-g="4"><div class="when">Feb 26 – Mar 4</div><div><span class="chip g">Grade 4</span><span class="chip math">Math · FIAB</span><div class="nm">Fractions &amp; Decimal Notation</div><div class="sub">District test window · opens when the module ends · module taught Feb 16 – 26</div></div><div class="st ">In about 12 weeks</div></div><div class="row ag" data-g="5"><div class="when">Feb 26 – Mar 4</div><div><span class="chip g">Grade 5</span><span class="chip math">Math · IAB</span><div class="nm">Number &amp; Operations in Base Ten</div><div class="sub">District test window · opens when the module ends · module taught Feb 10 – 26</div></div><div class="st ">In about 12 weeks</div></div><div class="row ag" data-g="3 4 5 6"><div class="when">Mar 1 – 5</div><div><span class="chip g">Grades 3–6</span><span class="chip read">Reading · FIAB</span><div class="nm">Research: Use Evidence</div><div class="sub">District test window · Interim Opp 1 · same week for Grades 3–6</div></div><div class="st ">In about 12 weeks</div></div><div class="row ag" data-g="3 4 5 6"><div class="when">Mar 15 – 19</div><div><span class="chip g">Grades 3–6</span><span class="chip read">Reading · IAB</span><div class="nm">Research</div><div class="sub">District test window · Interim Opp 1 · same week for Grades 3–6</div></div><div class="st ">In about 14 weeks</div></div><div class="row ag" data-g="3"><div class="when">Mar 18 – 24</div><div><span class="chip g">Grade 3</span><span class="chip math">Math · FIAB</span><div class="nm">Number &amp; Operations — Fractions</div><div class="sub">District test window · opens when the module ends · module taught Mar 12 – 18</div></div><div class="st ">In about 15 weeks</div></div><div class="row ag" data-g="5"><div class="when">Mar 25 – 31</div><div><span class="chip g">Grade 5</span><span class="chip math">Math · FIAB</span><div class="nm">Operations with Whole Numbers &amp; Decimals</div><div class="sub">District test window · opens when the module ends · module taught Mar 17 – 25</div></div><div class="st ">In about 16 weeks</div></div><div class="row ag" data-g="3"><div class="when">Apr 9 – 22</div><div><span class="chip g">Grade 3</span><span class="chip math">Math · IAB</span><div class="nm">Measurement &amp; Data</div><div class="sub">District test window · opens when the module ends · module taught Mar 29 – Apr 9</div></div><div class="st ">In about 18 weeks</div></div><div class="row ag" data-g="4"><div class="when">Apr 9 – 22</div><div><span class="chip g">Grade 4</span><span class="chip math">Math · IAB</span><div class="nm">Number &amp; Operations — Fractions</div><div class="sub">District test window · opens when the module ends · module taught Mar 29 – Apr 9</div></div><div class="st ">In about 18 weeks</div></div><div class="row ag" data-g="6"><div class="when">Apr 9 – 22</div><div><span class="chip g">Grade 6</span><span class="chip math">Math · FIAB</span><div class="nm">Volume Concepts</div><div class="sub">District test window · opens when the module ends · module taught Mar 17 – Apr 9</div></div><div class="st ">In about 18 weeks</div></div></div></div><div class="qsec"><div class="qhead q4"><span class="qn">Quarter 4</span></div><div class="rows"><div class="row ag" data-g="3 4 5 6"><div class="when">Apr 19</div><div><span class="chip g">Grades 3–6</span><span class="chip ctx">Math · practice</span><div class="nm">SBAC Performance Task practice</div><div class="sub">In each grade’s math pacing guide · not an IAB or FIAB</div></div><div class="st ">Upcoming</div></div><div class="row ag" data-g="3 4 5 6"><div class="when">May</div><div><span class="chip g">Grades 3–6</span><span class="chip ctx">Reading + Math · state</span><div class="nm">SBAC summative</div><div class="sub">The district schedule gives no exact days</div></div><div class="st ">Upcoming</div></div></div></div><!--/bake:allgrades--></div>
+  </section>
+
+  <div class="foot">
+    <p><b>Reading dates:</b> the Grade 5 rows of the district's <a href="open.html#f=3/66beaa9705a58f9e0d08fd6aea354a91&amp;t=ELA%20FIAB%20IAB%20SBAC%20Schedule" target="_blank" rel="noopener"><i>ELA Grades 3–8 FIAB/IAB/SBAC Assessment Schedule 2026–2027</i></a> (updated 7/29/2026). They are the same weeks as Grades 3, 4 and 6. The district's <i>2026–27 Literacy Curriculum Timeline</i> (changed Nov 5, 2026) adds one more for Grades 5 and 6 in Quarter 3: <b>FIAB Make &amp; Support Inferences Literary, Feb 8–19</b>. The schedule doesn't list that one, so it is shown here from the timeline. All six are "Interim Opp 1." For Quarter 4 the schedule says only "SBAC — May," with no days.</p>
+    <p><b>Math windows:</b> the district's <i>Math IAB Schedule 26.27</i> (Curriculum Warehouse → Math → CURRICULUM 26-27; read Nov 18, 2026). It lists each grade's blocks with the module end date, and each test window opens on that date. The "module taught" dates and the Grade 5 module names and standards come from each grade's 2026–27 math pacing guide (Grade 5: <i>Grade 5 Mathematics Pacing Guide 2026–2027</i>, read Dec 4, 2026; its measures column names the same five interims). The SBAC Performance Task practice on Apr 19 is in all four grades' math pacing guides.</p>
+    <p><b>No school:</b> every student day off from the district's 2026–27 school calendar (BOE approved 3/9/2026). No test bar is drawn on a day off, even inside a window.</p>
+    <p><b>Practice sites</b> are on mroteacher.com. The two Grade 5 sites opened (HTTP 200) on Dec 4, 2026.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var SITE='https://mroteacher.com/';
+
+  var BLOCKS=[
+    {subj:'read', type:'FIAB', name:'Make & Support Inferences — Literary', s:'2026-09-28', e:'2026-10-02', q:1},
+    {subj:'read', type:'IAB', name:'Read Literary Text', s:'2026-10-19', e:'2026-10-23', q:1},
+    {subj:'math', type:'FIAB', name:'Volume', s:'2026-10-21', e:'2026-10-27', ms:'2026-10-08', me:'2026-10-21', q:1,
+     mod:'Module 5', modName:'Volume', std:'5.MD.C'},
+    {subj:'math', type:'FIAB', name:'Add & Subtract Equivalent Fractions', s:'2026-11-17', e:'2026-11-23', ms:'2026-11-04', me:'2026-11-17', q:2,
+     mod:'Module 7', modName:'Add/Sub Fractions and Mixed Numbers', std:'5.NF.A',
+     practice:{label:'SBAC Practice: Add & Subtract with Equivalent Fractions', url:SITE+'sbac-g5-fractions-fiab/'}},
+    {subj:'read', type:'FIAB', name:'Make & Support Inferences — Informational', s:'2026-12-07', e:'2026-12-11', q:2,
+     practice:{label:'SBAC Practice: Inferences (Informational)', url:SITE+'sbac-g5-inferences-info-fiab/'}},
+    {subj:'read', type:'IAB', name:'Read Informational Text', s:'2027-01-11', e:'2027-01-15', q:2},
+    {subj:'math', type:'IAB', name:'Number & Operations — Fractions', s:'2027-01-28', e:'2027-02-03', ms:'2027-01-14', me:'2027-01-28', q:3,
+     mod:'Module 11', modName:'Divide with Whole Numbers and Unit Fractions', std:'5.NF.B'},
+    {subj:'read', type:'FIAB', name:'Make & Support Inferences — Literary', s:'2027-02-08', e:'2027-02-19', q:3},
+    {subj:'math', type:'IAB', name:'Number & Operations in Base Ten', s:'2027-02-26', e:'2027-03-04', ms:'2027-02-10', me:'2027-02-26', q:3,
+     mod:'Module 14', modName:'Add and Subtract Decimals', std:'5.NBT.B'},
+    {subj:'read', type:'FIAB', name:'Research: Use Evidence', s:'2027-03-01', e:'2027-03-05', q:3},
+    {subj:'read', type:'IAB', name:'Research', s:'2027-03-15', e:'2027-03-19', q:3},
+    {subj:'math', type:'FIAB', name:'Operations with Whole Numbers & Decimals', s:'2027-03-25', e:'2027-03-31', ms:'2027-03-17', me:'2027-03-25', q:3,
+     mod:'Module 16', modName:'Multiply Decimals', std:'5.NBT.B'}
+  ];
+  var MARKS=[{d:'2027-04-19', short:'SBAC PT', label:'SBAC Performance Task practice (math)'}];
+  var BREAKS=[
+    {s:'2026-09-07', e:'2026-09-07', label:'Labor Day'}, {s:'2026-09-21', e:'2026-09-21', label:'Yom Kippur'},
+    {s:'2026-10-12', e:'2026-10-12', label:'Italian Heritage'}, {s:'2026-11-03', e:'2026-11-03', label:'Election Day'},
+    {s:'2026-11-25', e:'2026-11-27', label:'Thanksgiving'}, {s:'2026-12-24', e:'2027-01-01', label:'Winter recess'},
+    {s:'2027-01-06', e:'2027-01-06', label:'Three Kings'}, {s:'2027-01-18', e:'2027-01-18', label:'MLK Day'},
+    {s:'2027-02-11', e:'2027-02-12', label:'Presidents’ Day'}, {s:'2027-02-15', e:'2027-02-15', label:'Presidents’ Day'},
+    {s:'2027-03-09', e:'2027-03-09', label:'Eid al-Fitr'}, {s:'2027-03-26', e:'2027-03-26', label:'Good Friday'},
+    {s:'2027-04-12', e:'2027-04-16', label:'Spring recess'}, {s:'2027-05-31', e:'2027-05-31', label:'Memorial Day'}
+  ];
+  /* Grades 3, 4 and 6 math: district Math IAB Schedule 26.27 (window) + each grade's pacing guide (module taught). */
+  var OTHER_MATH=[
+    {g:[3], type:'FIAB', name:'Number & Operations in Base Ten', s:'2026-10-27', e:'2026-11-02', ms:'2026-10-14', me:'2026-10-27', q:1},
+    {g:[3], type:'IAB', name:'Operations & Algebraic Thinking', s:'2026-12-22', e:'2027-01-08', ms:'2026-12-09', me:'2026-12-22', q:2},
+    {g:[3], type:'FIAB', name:'Multiply & Divide within 100', s:'2027-02-04', e:'2027-02-10', ms:'2027-01-22', me:'2027-02-04', q:3},
+    {g:[3], type:'FIAB', name:'Number & Operations — Fractions', s:'2027-03-18', e:'2027-03-24', ms:'2027-03-12', me:'2027-03-18', q:3},
+    {g:[3], type:'IAB', name:'Measurement & Data', s:'2027-04-09', e:'2027-04-22', ms:'2027-03-29', me:'2027-04-09', q:3},
+    {g:[4], type:'FIAB', name:'Place Value & Multidigit Whole Numbers', s:'2026-09-14', e:'2026-09-18', ms:'2026-09-01', me:'2026-09-14', q:1},
+    {g:[4], type:'IAB', name:'Number & Operations in Base Ten', s:'2026-11-24', e:'2026-12-04', ms:'2026-11-05', me:'2026-11-24', q:2},
+    {g:[4], type:'IAB', name:'Operations & Algebraic Thinking', s:'2027-01-26', e:'2027-02-01', ms:'2027-01-15', me:'2027-01-26', q:3},
+    {g:[4], type:'FIAB', name:'Fractions & Decimal Notation', s:'2027-02-26', e:'2027-03-04', ms:'2027-02-16', me:'2027-02-26', q:3},
+    {g:[4], type:'IAB', name:'Number & Operations — Fractions', s:'2027-04-09', e:'2027-04-22', ms:'2027-03-29', me:'2027-04-09', q:3},
+    {g:[6], type:'FIAB', name:'Divide Fractions by Fractions', s:'2026-10-14', e:'2026-10-20', ms:'2026-09-28', me:'2026-10-14', q:1},
+    {g:[6], type:'FIAB', name:'Ratios & Rate Relationships', s:'2026-12-09', e:'2026-12-15', ms:'2026-11-30', me:'2026-12-09', q:2},
+    {g:[6], type:'IAB', name:'Expressions & Equations', s:'2027-01-25', e:'2027-01-29', ms:'2027-01-08', me:'2027-01-25', q:3},
+    {g:[6], type:'FIAB', name:'Rational Number System I', s:'2027-02-25', e:'2027-03-03', ms:'2027-02-08', me:'2027-02-25', q:3},
+    {g:[6], type:'FIAB', name:'Volume Concepts', s:'2027-04-09', e:'2027-04-22', ms:'2027-03-17', me:'2027-04-09', q:3}
+  ];
+  var QUARTERS=[
+    {q:1, label:'Quarter 1', note:'through Nov 7 · literary'},
+    {q:2, label:'Quarter 2', note:'Nov 10 – Jan 23 · informational'},
+    {q:3, label:'Quarter 3', note:'Jan 26 – Apr 2 · research and fractions'},
+    {q:4, label:'Quarter 4', note:'Apr 13 – Jun 17 · state testing'}
+  ];
+
+  function D(s){ var p=s.split('-'); return new Date(+p[0], p[1]-1, +p[2], 12); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function key(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function range(s,e){
+    var a=D(s), b=D(e);
+    if(s===e) return MON[a.getMonth()]+' '+a.getDate();
+    if(a.getMonth()===b.getMonth()) return MON[a.getMonth()]+' '+a.getDate()+' – '+b.getDate();
+    return MON[a.getMonth()]+' '+a.getDate()+' – '+MON[b.getMonth()]+' '+b.getDate();
+  }
+  var today=new Date(); today.setHours(12,0,0,0);
+  var TK=key(today);
+
+  function status(b){
+    if(TK>=b.s && TK<=b.e) return {cls:'open', text:'Window open now'};
+    if(TK>b.e) return {cls:'', text:'Window closed'};
+    var days=Math.round((D(b.s)-today)/864e5);
+    if(days===1) return {cls:'', text:'Starts tomorrow'};
+    if(days<14) return {cls:'', text:'Starts in '+days+' days'};
+    return {cls:'', text:'In about '+Math.round(days/7)+' weeks'};
+  }
+  function blockOn(subj,k){
+    for(var i=0;i<BLOCKS.length;i++){ var b=BLOCKS[i]; if(b.subj===subj && k>=b.s && k<=b.e) return b; }
+    return null;
+  }
+  function breakOn(k){
+    for(var i=0;i<BREAKS.length;i++){ if(k>=BREAKS[i].s && k<=BREAKS[i].e) return BREAKS[i]; }
+    return null;
+  }
+  function markOn(k){
+    for(var i=0;i<MARKS.length;i++){ if(MARKS[i].d===k) return MARKS[i]; }
+    return null;
+  }
+  function practiceHTML(b){
+    if(b.practice){
+      return '<a href="'+esc(b.practice.url)+'" target="_blank" rel="noopener">'+esc(b.practice.label)+' ↗</a>'+
+        (b.practice.note?'<small>'+esc(b.practice.note)+'</small>':'');
+    }
+    return '<span class="none">No practice site yet</span>'+(b.old?'<small>'+esc(b.old)+'</small>':'');
+  }
+  function basisText(b){
+    if(b.subj==='read') return 'District test window · Interim Opp 1';
+    if(!b.mod) return 'District test window · opens when the module ends · module taught '+range(b.ms,b.me);
+    return 'District test window · after '+b.mod+' ('+b.modName+', taught '+range(b.ms,b.me)+') · '+b.std;
+  }
+
+  /* next-up lanes */
+  function renderNext(subj, elId){
+    var el=document.getElementById(elId), b=null;
+    for(var i=0;i<BLOCKS.length;i++){ var x=BLOCKS[i]; if(x.subj===subj && !x.done && TK<=x.e){ b=x; break; } }
+    if(!b){ el.innerHTML='<div class="lt">All '+(subj==='read'?'reading':'math')+' blocks are done for the year</div>'; return; }
+    var st=status(b);
+    var dates = range(b.s,b.e);
+    el.innerHTML='<div class="lt">'+b.type+' · '+esc(b.name)+'</div>'+
+      '<div class="ld">'+esc(dates)+' · '+esc(st.text)+'</div>'+
+      '<div class="lp">'+(b.practice?'Practice: ':'')+practiceHTML(b)+'</div>';
+  }
+
+  /* month grids */
+  function renderMonths(){
+    var host=document.getElementById('months'), html='';
+    for(var m=0;m<9;m++){
+      var mo=(8+m)%12, y=2026+(8+m>=12?1:0);
+      var first=new Date(y,mo,1,12), last=new Date(y,mo+1,0,12);
+      var fk=key(first), lk=key(last);
+      var dow=first.getDay();
+      var start = dow===0 ? addDays(first,1) : dow===6 ? addDays(first,2) : addDays(first,1-dow);
+      var notes=[];
+      html+='<section class="mo" aria-label="'+MONTHS[mo]+' '+y+'"><h3>'+MONTHS[mo]+' <span class="yr">'+y+'</span></h3>';
+      html+='<div class="dow" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span></div>';
+      for(var wk=new Date(start); wk<=last; wk=addDays(wk,7)){
+        var isNow = today>=wk && today<=addDays(wk,6);
+        html+='<div class="wk'+(isNow?' now':'')+'" aria-hidden="true">';
+        var labelled={read:false, math:false}, brkLabelled=false;
+        for(var i=0;i<5;i++){
+          var d=addDays(wk,i), k=key(d);
+          if(d.getMonth()!==mo){ html+='<div class="d out"></div>'; continue; }
+          var cls='d', inner='<span class="n">'+d.getDate()+'</span>';
+          if(k<TK) cls+=' past';
+          if(k===TK) cls+=' today';
+          var br=breakOn(k);
+          if(br){ cls+=' brk'; if(!brkLabelled){ inner+='<span class="flag off">'+esc(br.label)+'</span>'; brkLabelled=true; } }
+          ['read','math'].forEach(function(subj){
+            var b=br ? null : blockOn(subj,k); if(!b) { labelled[subj]=false; return; }
+            var bc='bar '+subj+(k===b.s?' rs':'')+(k===b.e?' re':'');
+            var lbl = labelled[subj] ? '' : b.type;
+            labelled[subj]=true;
+            inner+='<span class="slot '+(subj==='read'?'r':'m')+'"><span class="'+bc+'">'+lbl+'</span></span>';
+          });
+          var mk=markOn(k);
+          if(mk) inner+='<span class="flag pt" style="top:'+((!br && blockOn('math',k)) ? 19 : 35)+'px">◆ '+esc(mk.short)+'</span>';
+          html+='<div class="'+cls+'">'+inner+'</div>';
+        }
+        html+='</div>';
+      }
+      BLOCKS.forEach(function(b){
+        if(b.s<=lk && b.e>=fk) notes.push({k:b.s, html:'<li><span class="sw '+b.subj+'"></span><span><span class="when">'+range(b.s,b.e)+'</span> · <b>'+(b.subj==='read'?'Reading':'Math')+' '+b.type+'</b> · '+esc(b.name)+(b.subj==='math'&&b.mod?' <span class="when">(after '+esc(b.mod)+')</span>':'')+'</span></li>'});
+      });
+      MARKS.forEach(function(x){
+        if(x.d>=fk && x.d<=lk) notes.push({k:x.d, html:'<li><span class="sw" style="background:var(--math)"></span><span><span class="when">'+range(x.d,x.d)+'</span> · '+esc(x.label)+'</span></li>'});
+      });
+      BREAKS.forEach(function(x){
+        if(x.s<=lk && x.e>=fk) notes.push({k:x.s, html:'<li><span class="sw off"></span><span><span class="when">'+range(x.s,x.e)+'</span> · '+esc(x.label)+' · no school</span></li>'});
+      });
+      if(mo===4) notes.push({k:fk, html:'<li><span class="sw" style="background:var(--ink-faint)"></span><span><b>SBAC</b> (state test) · May. The district schedule gives no exact days.</span></li>'});
+      notes.sort(function(a,b){ return a.k<b.k?-1:a.k>b.k?1:0; });
+      html+='<ul class="mn">'+notes.map(function(n){return n.html;}).join('')+'</ul></section>';
+    }
+    host.innerHTML=html;
+  }
+
+  /* full list */
+  function renderList(){
+    var host=document.getElementById('list'), html='';
+    QUARTERS.forEach(function(Q){
+      var rows=BLOCKS.filter(function(b){ return b.q===Q.q; });
+      html+='<div class="qsec"><div class="qhead q'+Q.q+'"><span class="qn">'+Q.label+'</span><span class="qd">'+esc(Q.note)+'</span></div><div class="rows">';
+      rows.forEach(function(b){
+        var st=status(b);
+        html+='<div class="row'+(st.cls==='open'?' isnow':'')+'">'+
+          '<div class="when">'+range(b.s,b.e)+'</div>'+
+          '<div><span class="chip '+b.subj+'">'+(b.subj==='read'?'Reading':'Math')+' · '+b.type+'</span>'+
+            '<div class="nm">'+esc(b.name)+'</div><div class="sub">'+esc(basisText(b))+'</div></div>'+
+          '<div class="prac">'+practiceHTML(b)+'</div>'+
+          '<div class="st '+st.cls+'">'+esc(st.text)+'</div></div>';
+      });
+      if(Q.q===4){
+        html+='<div class="row ctx"><div class="when">Apr 19</div><div><span class="chip ctx">Math · practice</span><div class="nm">SBAC Performance Task practice</div><div class="sub">From the pacing calendar · not an IAB or FIAB</div></div><div class="prac"><span class="none">—</span></div><div class="st">'+(TK>'2027-04-19'?'Done':'Upcoming')+'</div></div>';
+        html+='<div class="row ctx"><div class="when">May</div><div><span class="chip ctx">Reading + Math · state</span><div class="nm">SBAC summative</div><div class="sub">No Grade 5 IAB or FIAB in Quarter 4. The district gives no exact days.</div></div><div class="prac"><span class="none">—</span></div><div class="st">Upcoming</div></div>';
+      }
+      html+='</div></div>';
+    });
+    host.innerHTML=html;
+  }
+
+  /* all grades 3-6 */
+  function gradeLabel(g){ return g.length===4 ? 'Grades 3–6' : g.length>1 ? 'Grades '+g[0]+'–'+g[g.length-1] : 'Grade '+g[0]; }
+  function allRows(){
+    var rows=[];
+    BLOCKS.forEach(function(b){
+      rows.push({subj:b.subj, type:b.type, name:b.name, s:b.s, e:b.e, ms:b.ms, me:b.me, q:b.q, g: b.subj==='read' ? (b.s==='2027-02-08' ? [5,6] : [3,4,5,6]) : [5]});
+    });
+    OTHER_MATH.forEach(function(b){ rows.push({subj:'math', type:b.type, name:b.name, s:b.s, e:b.e, ms:b.ms, me:b.me, q:b.q, g:b.g}); });
+    rows.sort(function(a,b){ return a.s<b.s?-1:a.s>b.s?1:(a.g[0]-b.g[0]); });
+    return rows;
+  }
+  function agRow(when, g, chipCls, chipText, name, sub, st){
+    return '<div class="row ag'+(st.cls==='open'?' isnow':'')+'" data-g="'+g.join(' ')+'">'+
+      '<div class="when">'+when+'</div>'+
+      '<div><span class="chip g">'+gradeLabel(g)+'</span><span class="chip '+chipCls+'">'+chipText+'</span>'+
+        '<div class="nm">'+esc(name)+'</div><div class="sub">'+esc(sub)+'</div></div>'+
+      '<div class="st '+st.cls+'">'+esc(st.text)+'</div></div>';
+  }
+  function renderAll(){
+    var host=document.getElementById('allgrades'), rows=allRows(), html='';
+    [1,2,3,4].forEach(function(q){
+      html+='<div class="qsec"><div class="qhead q'+q+'"><span class="qn">Quarter '+q+'</span></div><div class="rows">';
+      rows.filter(function(r){ return r.q===q; }).forEach(function(r){
+        var st=status(r);
+        var sub = r.subj==='read' ? 'District test window · Interim Opp 1 · same week for Grades 3–6'
+                                  : 'District test window · opens when the module ends · module taught '+range(r.ms,r.me);
+        html+=agRow(range(r.s,r.e), r.g, r.subj, (r.subj==='read'?'Reading':'Math')+' · '+r.type, r.name, sub, st);
+      });
+      if(q===4){
+        html+=agRow('Apr 19', [3,4,5,6], 'ctx', 'Math · practice', 'SBAC Performance Task practice', 'In each grade’s math pacing guide · not an IAB or FIAB', {cls:'', text: TK>'2027-04-19'?'Done':'Upcoming'});
+        html+=agRow('May', [3,4,5,6], 'ctx', 'Reading + Math · state', 'SBAC summative', 'The district schedule gives no exact days', {cls:'', text:'Upcoming'});
+      }
+      html+='</div></div>';
+    });
+    host.innerHTML=html;
+  }
+  function wireFilter(){
+    var fb=document.getElementById('gfilter'), sec=document.getElementById('allgsec');
+    var opts=[['','All grades'],['3','Grade 3'],['4','Grade 4'],['5','Grade 5'],['6','Grade 6']];
+    var saved=''; try{ saved=window.localStorage.getItem('hq-allg-grade')||''; }catch(_){}
+    function apply(g){
+      sec.className='list allg'+(g?' f'+g:'');
+      fb.innerHTML=opts.map(function(o){ return '<button type="button" data-f="'+o[0]+'" aria-pressed="'+(o[0]===g?'true':'false')+'">'+o[1]+'</button>'; }).join('');
+      try{ window.localStorage.setItem('hq-allg-grade', g); }catch(_){}
+    }
+    fb.onclick=function(e){ var t=e.target; if(t && t.getAttribute && t.getAttribute('data-f')!==null) apply(t.getAttribute('data-f')); };
+    apply(saved);
+  }
+
+  try{
+    document.getElementById('todayline').textContent='Today is '+WD[today.getDay()]+', '+MON[today.getMonth()]+' '+today.getDate()+', '+today.getFullYear();
+    renderNext('read','nextread');
+    renderNext('math','nextmath');
+    renderMonths();
+    renderList();
+    renderAll();
+    if(typeof window!=='undefined') wireFilter();
+  }catch(err){
+    document.getElementById('todayline').textContent='(calendar could not load: '+err.message+')';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEWYqKIkUEtKamTY29UtU0x1jIYsUk1VVVUsUUsaQz1pg3y4wrsA/wARPTe+x8AsUkz29O0AAAAjS0Xu7eYeR0FZdm/U2NEAf38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABuwWlxAAAAGHRSTlP/KP//yP+gA1X///8B///+/wD//////wL/B43PAAACJUlEQVR42qWX65KkIAyFI4jT6uyCh8u8/5tuQHDsKt0GSfWPtsp8hIQTA23JfrZtmEZdaeM0JJdolN1f1d6Z8cqICPji1XWzcRRfO4D99SNLBOJAHvpHwk8EPPZnAgOGbXoOmLaBtpfusNdG32MPYPymQXfZQFMfYKKxDzDShxfwiXAPgMPuDf7XDnDwRDJIKUMgEkAbAFDBnG31aAFASHaSavELWWOt5Se6SccVAD56GfoDYBbBsD//1uoIoGV0MGFPht83wUBUAhwlf2NE8sDf/GgFKiPYA7BG4czjZ1eZg1BiTg5OFQBVAkA5ggUPAd6cknjaQi1AY+FjYNcR7zk1tUmMhfT+OL25CtasaNACjsMPkTdwXUX9Sc56jjvgc2k9GuWsMTvWMWU1CTT3A9YzKzqGH8gDzQ2F6583z+1ghn4KSBkIpPTDLaQ9RAvqURJLFmNPoWdl3OuYENVH+VqdN2e5AvB/NdHNQT6tBVXUFGrVKLw/VQ2iAOxFLa8AFNswvfUHc9sV6aohpRWPqmEpEciaCLJ8T8u5Iweypgq/ARf9NlbhAPxuWBZN6LpzIN9rNh89UdX1xD3i40s2+7x+vRZSGawR8dvqoPaOamyDGkGpjErw1z3sSuSW5hr6gRNkz+OFbW5pcFqVAWelRd9POLdqhCuT1TFstba0qiGPAd2DZveo2z1sd4/73ReO/itP76Wr/9rXffHsv/r2X767rv//ACoz7PUyPvL9AAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEWLnpdQbmh5kIkuUUri49y4wrsYQz1qg30+YFosUkwjS0X7+fLt7OUAAADS1tAeR0EAf38sUUwsUkwsUk3CysNLa2Svu7RhfHYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACjxECSAAAAGHRSTlP///8W///////+////AP//AkTaif/////PjG1sAAAA+klEQVR42oWTQRaDIAxEI0ptJgi2ot7/pg3YRSug2aBv/huSkNA0T/3y5kq8l15FmqcXN+M1zXSlJ4J6voyelmtgoVN+OGdKv2LIcviDfgA8KfrB+a1DFcDohHi1IkKoAFiT8gAP4sSgBAKpsIERj7N02JNDOACLWg4U849PV4RqFSkeycjWy9RYdzO4aLgF6P0inlag7bBvysQnGkBKYtMkfbWTyM5arnMyouxDZ/MjoBO1oFA6DJKdD8AUgD6FE6cWwXw/CgevDkBIZ/WxsHqJ3HWqD2O1D2Bjvdd5MYxGJ49ZQ/hrzWloUQ7t7djfLs7t6t0v7836fwDtWCa7vAA7wgAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 5 SBAC Guide</title>
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#2C524C; --on-brand:#FFFFFF;
+    --screen:#46579E; --interim:#57843A; --summ:#BC5A38; --warn:#A9761F; --sci:#2E7D6B;
+    --q1:#46579E; --q2:#A9761F; --q3:#BC5A38; --q4:#57843A;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#7FB3AA; --on-brand:#12211E;
+      --screen:#8C9AD8; --interim:#8FBE6E; --summ:#E38A65; --warn:#D6A94F; --sci:#6FC0AC;
+      --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#7FB3AA; --on-brand:#12211E;
+    --screen:#8C9AD8; --interim:#8FBE6E; --summ:#E38A65; --warn:#D6A94F; --sci:#6FC0AC;
+    --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+  
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.6rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.5rem); line-height:1.02; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:62ch;}
+  
+  .legend{display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:2rem;}
+  .lg{font-family:"IBM Plex Mono",monospace; font-size:11.5px; padding:.25rem .65rem; border-radius:20px; border:1px solid var(--lc); color:var(--lc); background:color-mix(in srgb,var(--lc) 10%,var(--surface));}
+  .lg.s{--lc:var(--screen)} .lg.i{--lc:var(--interim)} .lg.m{--lc:var(--summ)} .lg.q{--lc:var(--sci)}
+  
+  .next{background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--brand); border-radius:0 14px 14px 0; padding:1.1rem 1.3rem; margin-bottom:2.2rem; box-shadow:var(--shadow);}
+  .next .nh{display:flex; align-items:center; gap:.5rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--brand); font-weight:500; margin-bottom:.5rem;}
+  .next .nh .live{width:7px;height:7px;border-radius:50%;background:var(--brand);}
+  .next .nt{font-family:"Fraunces",serif; font-size:1.5rem; color:var(--ink); margin-bottom:.15rem;}
+  .next .nd{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-faint);}
+  .next .nn{margin-top:.7rem; font-size:.9rem; color:var(--ink-soft);}
+  
+  .qsec{margin-bottom:2.2rem;}
+  .qhead{display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; padding:.55rem .9rem; border-radius:10px 10px 0 0; background:color-mix(in srgb,var(--qc) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--qc) 28%,transparent); border-bottom:none;}
+  .qhead .qn{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--qc); font-weight:500;}
+  .qhead .qd{font-size:12.5px; color:var(--ink-soft);}
+  .q1{--qc:var(--q1)} .q2{--qc:var(--q2)} .q3{--qc:var(--q3)} .q4{--qc:var(--q4)}
+  
+  table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:0 0 12px 12px; overflow:hidden;}
+  thead th{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); text-align:left; font-weight:500; padding:.6rem .85rem; border-bottom:1px solid var(--line);}
+  td{padding:.7rem .85rem; border-bottom:1px solid var(--line-soft); vertical-align:top; font-size:.92rem;}
+  tr:last-child td{border-bottom:none;}
+  .dt{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums; width:8.6rem;}
+  .nm{color:var(--ink);}
+  .nm small{display:block; color:var(--ink-faint); font-size:11.5px; margin-top:.1rem;}
+  .tag{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.04em; text-transform:uppercase; padding:.12rem .45rem; border-radius:6px; border:1px solid var(--tc); color:var(--tc); white-space:nowrap;}
+  .tag.s{--tc:var(--screen)} .tag.i{--tc:var(--interim)} .tag.m{--tc:var(--summ)} .tag.q{--tc:var(--sci)}
+  .past td{opacity:.45;}
+  .nowrow{background:color-mix(in srgb,var(--brand) 9%,var(--surface)); box-shadow:inset 3px 0 0 var(--brand);}
+  .nowrow td{opacity:1;}
+  
+  .gloss{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-top:2.2rem; box-shadow:var(--shadow);}
+  .gloss h3{font-size:1.12rem; margin-bottom:.7rem;}
+  .gloss dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:.5rem 1rem;}
+  .gloss dt{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--brand); font-weight:500; padding-top:.15rem;}
+  .gloss dd{margin:0; font-size:.9rem; color:var(--ink-soft); line-height:1.5;}
+  
+  .claims{margin-top:1.4rem;}
+  .claims h3{font-size:1.12rem; margin-bottom:.2rem;}
+  .claims p{font-size:.88rem; color:var(--ink-soft); margin:.2rem 0 .8rem;}
+  
+  .foot{border-top:1px solid var(--line); margin-top:2.4rem; padding-top:1.4rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:78ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+  
+  @media (max-width:700px){ .gloss dl{grid-template-columns:1fr;} .dt{width:auto;} }
+  </style>
+<style>/* Grade 5: keep the tables inside a phone screen */ td,th{overflow-wrap:anywhere;} @media (max-width:600px){table{table-layout:fixed;width:100%;}}</style>
+<style id="asm-extras">
+  button.lg{font-family:"IBM Plex Mono",monospace; cursor:pointer; line-height:inherit;}
+  button.lg:hover{background:color-mix(in srgb,var(--lc) 22%,var(--surface));}
+  button.lg[aria-pressed="true"]{background:var(--lc); color:var(--surface);}
+  .lghint{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-faint); margin:-1.4rem 0 2rem;}
+  tr.ev.off, tr.tbd.off, .qsec.off{display:none;}
+  .next .nt a, .next .nd a{color:inherit;}
+  .mats{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-bottom:2.2rem;}
+  .mats h2{font-family:"Fraunces",serif; font-weight:500; font-size:1.35rem; margin:0 0 .2rem; color:var(--ink);}
+  .mats .msub{font-size:.88rem; color:var(--ink-soft); margin:0 0 .8rem;}
+  .mats .mgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.8rem 1.2rem;}
+  .mats .mg{min-width:0;}
+  .mats .mg b{display:block; font-size:.92rem; color:var(--ink); margin-bottom:.3rem;}
+  .mats .mg div{font-family:"IBM Plex Mono",monospace; font-size:11.5px; line-height:1.6;}
+  .mats .mg a{overflow-wrap:anywhere;}
+  .mats .mg .pair{display:block; margin:.15rem 0 .35rem;}
+  .mats .mg .pair a + a{color:var(--ink-faint); margin-left:.35rem;}
+</style>
+<style id="al-style">a.al{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:3px}a.al:hover,a.al:focus-visible{text-decoration-style:solid}</style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+<style>.kind{font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 .35rem;color:var(--ink-soft);white-space:nowrap}.guide h2{font-size:1.7rem;margin:2.4rem 0 .5rem}.guide p{max-width:66ch}.guide table{border-radius:12px;margin:.7rem 0 1.2rem}.guide .tw{overflow-x:auto}.guide td a{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;color:inherit}.guide ul{padding-left:1.2rem}.guide li{margin:.3rem 0}.which{border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:0 12px 12px 0;background:var(--surface);padding:.7rem 1rem;margin:0 0 1rem}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin:1rem 0}.three div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}.three b{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:1.25rem;margin-bottom:.2rem}</style></head>
+<body>
+<div class="wrap guide">
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span><a href="index.html" style="color:inherit;">5th Grade Hub</a> · SBAC</div>
+    <h1>SBAC Guide</h1>
+    <p class="sub">What each Grade 5 test checks, when it is, and what to teach first.</p>
+  </header>
+  
+  <h2>The three kinds of practice tests</h2>
+  <div class="three"><div><b>FIAB</b>Short. Checks one or two skills.</div><div><b>IAB</b>A little wider. Checks one big area, like all of fractions.</div><div><b>ICA</b>A full-length practice of the state test.</div></div>
+  <h2>This year’s tests, in order</h2>
+  <p>Tap a date to see that week, or a test to see it on the Assessments page. “Teach first” opens the lessons or books.</p>
+  <div class="tw"><table><thead><tr><th>When</th><th>Test</th><th>What it checks</th><th>Teach first</th></tr></thead><tbody>
+  <tr><td class="dt"><a href="grade5-week.html#w-2026-09-28">Sep 28 – Oct 2</a></td><td><a href="grade5-assessment.html#t-2026-09-28-fiab-make-support-infere">Make and Support Inferences (Literary)</a><br><span class="kind">FIAB</span> <span class="kind">11 questions</span></td><td>Read stories. Make an inference and pick the details from the text that support it.</td><td>Unit <a href="grade5-literacy.html#inside-u1">1</a> books</td></tr>
+  <tr><td class="dt"><a href="grade5-week.html#w-2026-10-19">Oct 19 – 23</a></td><td><a href="grade5-assessment.html#t-2026-10-19-iab-read-literary-text">Read Literary Texts</a><br><span class="kind">IAB</span> <span class="kind">14 questions</span></td><td>Read stories and answer all kinds of questions: details, theme, word meaning, inferences and how the story is built.</td><td>Unit <a href="grade5-literacy.html#inside-u1">1</a> books</td></tr>
+  <tr><td class="dt"><a href="grade5-week.html#w-2026-10-19">Oct 21 – 27</a></td><td><a href="grade5-assessment.html#t-2026-10-21-fiab-volume">Volume Concepts</a><br><span class="kind">FIAB</span> <span class="kind">11 questions</span></td><td>Volume with unit cubes; the volume of rectangular prisms (V = l × w × h) and of figures made of two prisms.</td><td><a href="grade5-lessons.html#mod5">Module 5</a></td></tr>
+  <tr><td class="dt"><a href="grade5-week.html#w-2026-11-16">Nov 17 – 23</a></td><td><a href="grade5-assessment.html#t-2026-11-17-fiab-add-subtract-equiva">Add and Subtract with Equivalent Fractions</a><br><span class="kind">FIAB</span> <span class="kind">15 questions</span></td><td>Add and subtract fractions and mixed numbers with unlike denominators, including word problems.</td><td>Modules <a href="grade5-lessons.html#mod6">6</a>, <a href="grade5-lessons.html#mod7">7</a></td></tr>
+  <tr><td class="dt"><a href="grade5-week.html#w-2026-12-07">Dec 7 – 11</a></td><td><a href="grade5-assessment.html#t-2026-12-07-fiab-make-support-infere">Make and Support Inferences (Informational)</a><br><span class="kind">FIAB</span> <span class="kind">14 questions</span></td><td>Read nonfiction. Make an inference and pick the evidence that supports it.</td><td>Units <a href="grade5-literacy.html#inside-u1">1</a>, <a href="grade5-literacy.html#inside-u2">2</a> books</td></tr>
+  <tr><td class="dt"><a href="grade5-week.html#w-2027-01-11">Jan 11 – 15</a></td><td><a href="grade5-assessment.html#t-2027-01-11-iab-read-informational-t">Read Informational Texts</a><br><span class="kind">IAB</span> <span class="kind">15 questions</span></td><td>Read nonfiction and answer all kinds of questions: main ideas, details, word meaning, inferences and text structure.</td><td>Units <a href="grade5-literacy.html#inside-u2">2</a>, <a href="grade5-literacy.html#inside-u3">3</a> books</td></tr>
+  <tr><td class="dt"><a href="grade5-week.html#w-2027-01-25">Jan 28 – Feb 3</a></td><td><a href="grade5-assessment.html#t-2027-01-28-iab-number-operations-fr">Number and Operations – Fractions</a><br><span class="kind">IAB</span> <span class="kind">14 questions</span></td><td>Add, subtract, multiply and divide with fractions, and solve word problems with them.</td><td>Modules <a href="grade5-lessons.html#mod6">6</a>, <a href="grade5-lessons.html#mod7">7</a>, <a href="grade5-lessons.html#mod8">8</a>, <a href="grade5-lessons.html#mod9">9</a>, <a href="grade5-lessons.html#mod10">10</a>, <a href="grade5-lessons.html#mod11">11</a></td></tr>
+  <tr><td class="dt"><a href="grade5-week.html#w-2027-02-08">Feb 8 – 19</a></td><td><a href="grade5-assessment.html#t-2027-02-08-fiab-make-support-infere">Make and Support Inferences (Literary)</a><br><span class="kind">FIAB</span> <span class="kind">11 questions</span></td><td>Read stories. Make an inference and pick the details from the text that support it. <b>This window is only in the district literacy timeline, not the ELA testing schedule.</b></td><td>Units <a href="grade5-literacy.html#inside-u3">3</a>, <a href="grade5-literacy.html#inside-u4">4</a> books</td></tr>
+  <tr><td class="dt"><a href="grade5-week.html#w-2027-02-22">Feb 26 – Mar 4</a></td><td><a href="grade5-assessment.html#t-2027-02-26-iab-number-operations-in">Number and Operations in Base Ten</a><br><span class="kind">IAB</span> <span class="kind">15 questions</span></td><td>Place value with whole numbers and decimals, powers of 10, and multiplying and dividing whole numbers and decimals. <b>Multiplying and dividing decimals (Modules 15–17) come after this test.</b></td><td>Modules <a href="grade5-lessons.html#mod1">1</a>, <a href="grade5-lessons.html#mod2">2</a>, <a href="grade5-lessons.html#mod3">3</a>, <a href="grade5-lessons.html#mod13">13</a>, <a href="grade5-lessons.html#mod14">14</a></td></tr>
+  <tr><td class="dt"><a href="grade5-week.html#w-2027-03-01">Mar 1 – 5</a></td><td><a href="grade5-assessment.html#t-2027-03-01-fiab-research-use-eviden">Research: Use Evidence</a><br><span class="kind">FIAB</span> <span class="kind">10 questions</span></td><td>Look at information from sources and choose the parts that support an idea or opinion.</td><td>Units <a href="grade5-literacy.html#inside-u4">4</a>, <a href="grade5-literacy.html#inside-u5">5</a> books</td></tr>
+  <tr><td class="dt"><a href="grade5-week.html#w-2027-03-15">Mar 15 – 19</a></td><td><a href="grade5-assessment.html#t-2027-03-15-iab-research">Research</a><br><span class="kind">IAB</span> <span class="kind">17 questions</span></td><td>Use sources: find and judge information, and choose the evidence that fits.</td><td>Units <a href="grade5-literacy.html#inside-u4">4</a>, <a href="grade5-literacy.html#inside-u5">5</a> books</td></tr>
+  <tr><td class="dt"><a href="grade5-week.html#w-2027-03-22">Mar 25 – 31</a></td><td><a href="grade5-assessment.html#t-2027-03-25-fiab-operations-with-who">Operations with Whole Numbers and Decimals</a><br><span class="kind">FIAB</span> <span class="kind">12 questions</span></td><td>Multiply multi-digit whole numbers, divide, and add, subtract, multiply and divide decimals. <b>Dividing decimals (Module 17) starts March 29, during this window.</b></td><td>Modules <a href="grade5-lessons.html#mod1">1</a>, <a href="grade5-lessons.html#mod2">2</a>, <a href="grade5-lessons.html#mod3">3</a>, <a href="grade5-lessons.html#mod14">14</a>, <a href="grade5-lessons.html#mod15">15</a>, <a href="grade5-lessons.html#mod16">16</a></td></tr>
+  </tbody></table></div>
+  <p>On April 19 there is also a math performance task practice (from the pacing calendar).</p>
+  <h2>Other Grade 5 blocks</h2>
+  <p>From the July 2025 blueprints. They don’t have a district window this year. Use them if your students need the practice.</p>
+  <h3>Reading</h3>
+  <div class="tw"><table><thead><tr><th>Test</th><th>Kind</th><th>Questions</th><th>What it checks</th></tr></thead><tbody>
+  <tr><td>Text Analysis (Literary)</td><td><span class="kind">FIAB</span></td><td>11</td><td>How a story is built and how point of view shapes it</td></tr>
+  <tr><td>Text Analysis (Informational)</td><td><span class="kind">FIAB</span></td><td>12</td><td>How ideas connect, the author’s point of view and how a text is built</td></tr>
+  </tbody></table></div>
+  <h3>Research</h3>
+  <div class="tw"><table><thead><tr><th>Test</th><th>Kind</th><th>Questions</th><th>What it checks</th></tr></thead><tbody>
+  <tr><td>Research: Interpret and Integrate</td><td><span class="kind">FIAB</span></td><td>12</td><td>Find and explain information from texts and pictures that fits a purpose</td></tr>
+  <tr><td>Research: Analyze Information</td><td><span class="kind">FIAB</span></td><td>10</td><td>Judge which sources and information are useful</td></tr>
+  </tbody></table></div>
+  <h3>Writing</h3>
+  <div class="tw"><table><thead><tr><th>Test</th><th>Kind</th><th>Questions</th><th>What it checks</th></tr></thead><tbody>
+  <tr><td>Brief Writes</td><td><span class="kind">IAB</span></td><td>6</td><td>Write short pieces: story, informational and opinion. Scored by hand</td></tr>
+  <tr><td>Revision</td><td><span class="kind">IAB</span></td><td>14</td><td>Make a student’s draft better: story, informational and opinion</td></tr>
+  <tr><td>Write and Revise Narratives</td><td><span class="kind">FIAB</span></td><td>10</td><td>Improve a story and write parts of one</td></tr>
+  <tr><td>Write and Revise Informational Texts</td><td><span class="kind">FIAB</span></td><td>10</td><td>Improve an informational piece and write parts of one</td></tr>
+  <tr><td>Write and Revise Opinion Texts</td><td><span class="kind">FIAB</span></td><td>10</td><td>Improve an opinion piece and write parts of one</td></tr>
+  <tr><td>Language and Vocabulary Use</td><td><span class="kind">FIAB</span></td><td>15</td><td>Choose the most precise word or phrase</td></tr>
+  <tr><td>Editing</td><td><span class="kind">FIAB</span></td><td>14</td><td>Fix grammar, punctuation and spelling</td></tr>
+  <tr><td>Informational Performance Task</td><td><span class="kind">IAB</span></td><td>4</td><td>Read sources on one topic, answer research questions, and write a full informational piece</td></tr>
+  </tbody></table></div>
+  <h3>Listening</h3>
+  <div class="tw"><table><thead><tr><th>Test</th><th>Kind</th><th>Questions</th><th>What it checks</th></tr></thead><tbody>
+  <tr><td>Listen/Interpret</td><td><span class="kind">FIAB</span></td><td>14</td><td>Listen, then find the main ideas, key points and supporting evidence</td></tr>
+  </tbody></table></div>
+  <h3>Math</h3>
+  <div class="tw"><table><thead><tr><th>Test</th><th>Kind</th><th>Questions</th><th>What it checks</th></tr></thead><tbody>
+  <tr><td>Operations and Algebraic Thinking</td><td><span class="kind">IAB</span></td><td>15</td><td>Write and evaluate expressions, and work with number patterns and ordered pairs</td></tr>
+  <tr><td>Measurement and Data</td><td><span class="kind">IAB</span></td><td>14</td><td>Convert units, line plots with fractions, and volume</td></tr>
+  <tr><td>Numerical Expressions</td><td><span class="kind">FIAB</span></td><td>14</td><td>Write and evaluate expressions with parentheses</td></tr>
+  <tr><td>Place Value System</td><td><span class="kind">FIAB</span></td><td>11</td><td>Place value with whole numbers and decimals, powers of 10, comparing and rounding decimals</td></tr>
+  <tr><td>Multiply and Divide Fractions I</td><td><span class="kind">FIAB</span></td><td>11</td><td>Fractions as division, and multiplying fractions</td></tr>
+  <tr><td>Multiply and Divide Fractions II</td><td><span class="kind">FIAB</span></td><td>12</td><td>Multiplying as scaling, area with fractions, and dividing with unit fractions</td></tr>
+  <tr><td>Convert Measurements</td><td><span class="kind">FIAB</span></td><td>13</td><td>Convert units within one system and solve problems with them</td></tr>
+  <tr><td>Patterns and Relationships</td><td><span class="kind">FIAB</span></td><td>12</td><td>Two number patterns, ordered pairs and graphing them</td></tr>
+  <tr><td>Geometry</td><td><span class="kind">FIAB</span></td><td>13</td><td>The coordinate plane, and sorting two-dimensional figures by their properties</td></tr>
+  <tr><td>Math Performance Task</td><td><span class="kind">IAB</span></td><td>6</td><td>Real-world problem solving with several parts</td></tr>
+  </tbody></table></div>
+  <h2>The kinds of questions students will see</h2>
+  <ul><li><b>Multiple choice:</b> Pick one answer.</li><li><b>Multi select:</b> Pick more than one answer.</li><li><b>Evidence-based selected response:</b> Pick an answer, then pick the evidence that proves it.</li><li><b>Hot text:</b> Click words or sentences in a passage.</li><li><b>Match interaction:</b> Check boxes in a chart.</li><li><b>Table interaction:</b> Type answers into a table.</li><li><b>Equation:</b> Build a number or equation with on-screen keys.</li><li><b>Grid items:</b> Drag and drop, click a spot, or draw a graph.</li><li><b>Short answer:</b> Write a few sentences.</li><li><b>Extended writing:</b> Write a full piece.</li></ul>
+  <p><a href="https://sampleitems.smarterbalanced.org/AboutItems" target="_blank" rel="noopener">Smarter Balanced’s question types page</a> lets you try each kind.</p>
+  <h2>Try real public sample questions</h2>
+  <ul><li><a href="https://sampleitems.smarterbalanced.org/BrowseItems?Grade=3&amp;Subject=ELA" target="_blank" rel="noopener">Grade 5 reading and writing samples</a></li><li><a href="https://sampleitems.smarterbalanced.org/BrowseItems?Grade=3&amp;Subject=MATH" target="_blank" rel="noopener">Grade 5 math samples</a></li><li><a href="https://portal.ct.gov/sde/student-assessment/smarter-balanced/smarter-balanced-interim-assessments" target="_blank" rel="noopener">Connecticut’s interim assessment page</a></li></ul>
+  <h2>Official blueprints</h2>
+  <p>The full details, from Smarter Balanced (July 2025).</p>
+  <ul><li><a href="open.html#f=3/d4f9dc975d1380eb1c60e02955f3d0f5&amp;t=English-Language-Arts-Literacy-Interim-Assessment-Blocks-Fixed-Form-Blueprint" target="_blank" rel="noopener">Reading and writing blocks (IAB)</a></li><li><a href="open.html#f=2/e1863e3dab512ce19a2a6716b7ca64f2&amp;t=English-Language-Arts-Literacy-Focused-Interim-Assessment-Blocks-Blueprint" target="_blank" rel="noopener">Reading and writing focused blocks (FIAB)</a></li><li><a href="open.html#f=1/b4b47e99c035f078d725e32c1759bfe8&amp;t=English-Language-Arts-Literacy-Interim-Comprehensive-Assessment-Blueprint" target="_blank" rel="noopener">Reading and writing full test (ICA)</a></li><li><a href="open.html#f=3/a3ab78eba42d7ea4f97009b51f6cc106&amp;t=Mathematics-Interim-Assessment-Blocks-Blueprint" target="_blank" rel="noopener">Math blocks (IAB)</a></li><li><a href="open.html#f=1/fc7c59ea002b3fc6bb48755c6b6e98e1&amp;t=Mathematics-Focused-Interim-Assessment-Blocks-Blueprint" target="_blank" rel="noopener">Math focused blocks (FIAB)</a></li><li><a href="open.html#f=1/32bfc4fc6bcad464a71e63a7327187d7&amp;t=Mathematics-Interim-Comprehensive-Assessment-Blueprint" target="_blank" rel="noopener">Math full test (ICA)</a></li></ul>
+  <p class="foot" style="border-top:1px solid var(--line);margin-top:2.4rem;padding-top:1rem;font-size:.82rem;color:var(--ink-faint)">A teacher’s summary of Smarter Balanced’s public July 2025 blueprints. Not an official document, and it has no real test questions.</p>
+</div>
+</body>
+</html>

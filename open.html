@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEWYqKIkUEtKamTY29UtU0x1jIYsUk1VVVUsUUsaQz1pg3y4wrsA/wARPTe+x8AsUkz29O0AAAAjS0Xu7eYeR0FZdm/U2NEAf38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABuwWlxAAAAGHRSTlP/KP//yP+gA1X///8B///+/wD//////wL/B43PAAACJUlEQVR42qWX65KkIAyFI4jT6uyCh8u8/5tuQHDsKt0GSfWPtsp8hIQTA23JfrZtmEZdaeM0JJdolN1f1d6Z8cqICPji1XWzcRRfO4D99SNLBOJAHvpHwk8EPPZnAgOGbXoOmLaBtpfusNdG32MPYPymQXfZQFMfYKKxDzDShxfwiXAPgMPuDf7XDnDwRDJIKUMgEkAbAFDBnG31aAFASHaSavELWWOt5Se6SccVAD56GfoDYBbBsD//1uoIoGV0MGFPht83wUBUAhwlf2NE8sDf/GgFKiPYA7BG4czjZ1eZg1BiTg5OFQBVAkA5ggUPAd6cknjaQi1AY+FjYNcR7zk1tUmMhfT+OL25CtasaNACjsMPkTdwXUX9Sc56jjvgc2k9GuWsMTvWMWU1CTT3A9YzKzqGH8gDzQ2F6583z+1ghn4KSBkIpPTDLaQ9RAvqURJLFmNPoWdl3OuYENVH+VqdN2e5AvB/NdHNQT6tBVXUFGrVKLw/VQ2iAOxFLa8AFNswvfUHc9sV6aohpRWPqmEpEciaCLJ8T8u5Iweypgq/ARf9NlbhAPxuWBZN6LpzIN9rNh89UdX1xD3i40s2+7x+vRZSGawR8dvqoPaOamyDGkGpjErw1z3sSuSW5hr6gRNkz+OFbW5pcFqVAWelRd9POLdqhCuT1TFstba0qiGPAd2DZveo2z1sd4/73ReO/itP76Wr/9rXffHsv/r2X767rv//ACoz7PUyPvL9AAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEWLnpdQbmh5kIkuUUri49y4wrsYQz1qg30+YFosUkwjS0X7+fLt7OUAAADS1tAeR0EAf38sUUwsUkwsUk3CysNLa2Svu7RhfHYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACjxECSAAAAGHRSTlP///8W///////+////AP//AkTaif/////PjG1sAAAA+klEQVR42oWTQRaDIAxEI0ptJgi2ot7/pg3YRSug2aBv/huSkNA0T/3y5kq8l15FmqcXN+M1zXSlJ4J6voyelmtgoVN+OGdKv2LIcviDfgA8KfrB+a1DFcDohHi1IkKoAFiT8gAP4sSgBAKpsIERj7N02JNDOACLWg4U849PV4RqFSkeycjWy9RYdzO4aLgF6P0inlag7bBvysQnGkBKYtMkfbWTyM5arnMyouxDZ/MjoBO1oFA6DJKdD8AUgD6FE6cWwXw/CgevDkBIZ/WxsHqJ3HWqD2O1D2Bjvdd5MYxGJ49ZQ/hrzWloUQ7t7djfLs7t6t0v7836fwDtWCa7vAA7wgAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>5th Grade Hub</title>
+<style>
+  :root{--ground:#F3F1EA;--surface:#FBFAF5;--ink:#23252C;--soft:#565A64;--line:#D9D5C8;--brand:#2C524C}
+  @media (prefers-color-scheme:dark){:root{--ground:#1A1B18;--surface:#222320;--ink:#EDEAE0;--soft:#B0AEA3;--line:#3A392F;--brand:#7FB3AA}}
+  [hidden]{display:none!important} *{box-sizing:border-box} html,body{height:100%}
+  body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+  main{max-width:640px;margin:0 auto;padding:12vh 16px 40px}
+  h1{font:600 1.8rem/1.15 Georgia,serif;margin:.3rem 0} a{color:var(--brand)} p{margin:.4rem 0;color:var(--soft)}
+  form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.1rem 0}
+  #p{font:inherit;padding:.65rem .85rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);flex:1 1 16rem;min-width:0}
+  button{font:inherit;font-weight:600;padding:.65rem 1.3rem;border:0;border-radius:10px;background:var(--brand);color:var(--ground);cursor:pointer}
+  label.r{display:flex;gap:.45rem;align-items:center;color:var(--soft);flex-basis:100%}
+  #msg{min-height:1.5em;color:var(--ink)}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
+</style>
+</head>
+<body>
+<main id="box" hidden>
+  <p><a href="index.html">← 5th Grade Hub</a></p>
+  <h1 id="name">Open a file</h1>
+  <p id="tip">Type the hub password. You only need to do this once on this computer. Capital letters and extra spaces don’t matter.</p>
+  <form id="f">
+    <input id="p" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Hub password" placeholder="Hub password">
+    <button type="submit">Open</button>
+    <label class="r"><input id="see" type="checkbox"> Show what I type</label>
+    <label class="r"><input id="keep" type="checkbox" checked> Remember on this computer</label>
+  </form>
+  <p id="msg" role="status"></p>
+  <p id="saveline" hidden><a id="save" href="#">Download it again</a></p>
+  <p id="forgetline" hidden><a id="forget" href="#">Forget the password on this computer</a></p>
+</main>
+<iframe id="pdf" title="PDF"></iframe>
+<script>
+(function(){
+  var SALT='fe28263f5d1e33a053c76eb994c48b97', CHECK='e3032c43aa39879d1db1c9d99e2f8d68', SITES=["https://tisdale3456.github.io/5th-grade-files-1/", "https://tisdale3456.github.io/5th-grade-files-2/", "https://tisdale3456.github.io/5th-grade-files-3/"], ADMIN={"salt": "2cd140985a654ba079647c3146c611b0", "wrap": "75540f50d2404708e52a40d9d1e3e154c6bdd9ac0e4a1eccc4fe8fa0d001a6ae826abe76aa81b4883000d1369e31e1d890c349e3de506f8ab2513170"};   // ADMIN: null, or this hub's key sealed with the administrator password (set-admin-password.js)
+  var $=function(i){ return document.getElementById(i); }, q=new URLSearchParams(location.hash.slice(1)), f=(q.get('f')||'').match(/^(\d+)\/([0-9a-f]{32})(?:\.(\d+))?$/), NAME='key-'+SALT.slice(0,12);
+  if(q.get('t')){ document.title=q.get('t'); $('name').textContent=q.get('t'); }
+  function hex(s){ var a=new Uint8Array(s.length/2); for(var i=0;i<a.length;i++) a[i]=parseInt(s.substr(i*2,2),16); return a; }
+  function say(t){ $('msg').textContent=t; }
+  function ask(){ $('box').hidden=false; $('p').focus(); }
+  function db(fn){ return new Promise(function(ok,no){ var r; try{ r=indexedDB.open('hub-lock',1); }catch(e){ return no(e); } r.onupgradeneeded=function(){ r.result.createObjectStore('k'); }; r.onerror=function(){ no(r.error); };
+    r.onsuccess=function(){ var t=r.result.transaction('k','readwrite'), g=fn(t.objectStore('k')); t.oncomplete=function(){ ok(g&&g.result); r.result.close(); }; t.onerror=function(){ no(t.error); }; }; }); }
+  // capitals, extra spaces, curly quotes and long dashes do not matter (the same rule is in set-hub-password.js)
+  function canon(p){ return p.normalize('NFC').toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\s+/g,' ').trim(); }
+  function bitsFrom(pass,salt){ return crypto.subtle.importKey('raw',new TextEncoder().encode(canon(pass)),'PBKDF2',false,['deriveBits']).then(function(m){
+    return crypto.subtle.deriveBits({name:'PBKDF2',salt:hex(salt),iterations:600000,hash:'SHA-256'},m,256); }); }
+  function checkOf(bits){ return crypto.subtle.importKey('raw',bits,{name:'HMAC',hash:'SHA-256'},false,['sign']).then(function(h){ return crypto.subtle.sign('HMAC',h,new TextEncoder().encode('check')); }).then(function(s){
+    return [].map.call(new Uint8Array(s),function(x){ return ('0'+x.toString(16)).slice(-2); }).join('').slice(0,32); }); }
+  // the hub password makes this hub's key; the administrator password opens a sealed copy of the same key
+  function viaAdmin(pass){ if(!ADMIN) return Promise.reject(new Error('password'));
+    return bitsFrom(pass,ADMIN.salt).then(function(a){ return crypto.subtle.importKey('raw',a,'AES-GCM',false,['decrypt']); }).then(function(ak){
+      var w=hex(ADMIN.wrap); return crypto.subtle.decrypt({name:'AES-GCM',iv:w.subarray(0,12)},ak,w.subarray(12)); }).then(function(bits){
+      return checkOf(bits).then(function(c){ if(c!==CHECK) throw new Error('password'); return bits; }); },function(){ throw new Error('password'); }); }
+  function derive(pass){ return bitsFrom(pass,SALT).then(function(bits){ return checkOf(bits).then(function(c){ return c===CHECK ? bits : viaAdmin(pass); }); }).then(function(bits){
+    return crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']); }); }
+  function part(i){ return fetch(SITES[f[1]-1]+f[2].slice(0,2)+'/'+f[2]+'.hql'+(i?'.'+i:'')).then(function(r){ if(!r.ok) throw new Error('file'); return r.arrayBuffer(); },function(){ throw new Error('file'); }); }
+  function load(){ var n=Number(f[3]||1), i=0, got=[]; function next(){ if(i>=n) return got; if(n>1) say('Opening a big book… part '+(i+1)+' of '+n); return part(i++).then(function(b){ got.push(new Uint8Array(b)); return next(); }); }
+    return Promise.resolve(next()).then(function(a){ var len=0, at=0; a.forEach(function(x){ len+=x.length; }); var all=a.length===1?a[0]:new Uint8Array(len); if(a.length>1) a.forEach(function(x){ all.set(x,at); at+=x.length; });
+      if(String.fromCharCode.apply(null,all.subarray(0,4))!=='HQL2') throw new Error('file'); return all; }); }
+  function show(key){ say('Opening…'); if(!f||!SITES[f[1]-1]) return Promise.reject(new Error('link'));
+    return load().then(function(b){ return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(4,16)},key,b.subarray(16)); }).then(function(d){
+      var h=String.fromCharCode.apply(null,new Uint8Array(d).subarray(0,4)), x=q.get('x'), isPdf=h==='%PDF', save=!isPdf&&/^[a-z0-9]{2,5}$/.test(x||'');
+      var u=URL.createObjectURL(new Blob([d],{type:isPdf?'application/pdf':save?'application/octet-stream':'text/html;charset=utf-8'}));
+      if(save){ var a=$('save'); a.setAttribute('href',u); a.setAttribute('download',(q.get('t')||'file')+'.'+x); $('saveline').hidden=false; $('f').hidden=true; $('tip').hidden=true; $('box').hidden=false; a.click(); say('Downloaded. Look in your Downloads folder.'); return; }
+      var pg=q.get('p'), at=q.get('a');
+      $('pdf').setAttribute('src',u+(isPdf?'#'+(/^\d+$/.test(pg||'')?'page='+pg+'&':'')+'view=FitH':at?'#'+encodeURIComponent(at):'')); $('pdf').style.display='block'; $('box').hidden=true; say(''); }); }
+  function fail(x){ ask(); var m=x&&x.message; say(m==='password'?'That password did not work. Check “Show what I type” to see it, then try again.':m==='link'?'This link is not complete. Go back to the hub and click it again.':m==='file'?'The file could not be loaded. Check the internet and try again.':'This file could not be opened. Type the hub password again.'); }
+  $('f').addEventListener('submit',function(e){ e.preventDefault(); var p=$('p').value; if(!p){ say('Type the password first.'); return; } say('Opening…');
+    derive(p).then(function(k){ $('p').value=''; return ($('keep').checked ? db(function(s){ return s.put(k,NAME); }).catch(function(){}) : Promise.resolve()).then(function(){ return show(k); }); }).catch(fail); });
+  $('see').addEventListener('change',function(){ $('p').type=$('see').checked?'text':'password'; $('p').focus(); });
+  $('forget').addEventListener('click',function(e){ e.preventDefault(); db(function(s){ return s.delete(NAME); }).catch(function(){}).then(function(){ say('Forgotten on this computer.'); $('forgetline').hidden=true; }); });
+  window.addEventListener('hashchange',function(){ location.reload(); });
+  db(function(s){ return s.get(NAME); }).catch(function(){ return null; }).then(function(k){ if(k){ $('forgetline').hidden=false; } if(!f){ ask(); if(!k) say(''); return; } if(k) return show(k).catch(fail); ask(); });
+})();
+</script>
+</body>
+</html>

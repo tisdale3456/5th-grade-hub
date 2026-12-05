@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEWYqKIkUEtKamTY29UtU0x1jIYsUk1VVVUsUUsaQz1pg3y4wrsA/wARPTe+x8AsUkz29O0AAAAjS0Xu7eYeR0FZdm/U2NEAf38AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABuwWlxAAAAGHRSTlP/KP//yP+gA1X///8B///+/wD//////wL/B43PAAACJUlEQVR42qWX65KkIAyFI4jT6uyCh8u8/5tuQHDsKt0GSfWPtsp8hIQTA23JfrZtmEZdaeM0JJdolN1f1d6Z8cqICPji1XWzcRRfO4D99SNLBOJAHvpHwk8EPPZnAgOGbXoOmLaBtpfusNdG32MPYPymQXfZQFMfYKKxDzDShxfwiXAPgMPuDf7XDnDwRDJIKUMgEkAbAFDBnG31aAFASHaSavELWWOt5Se6SccVAD56GfoDYBbBsD//1uoIoGV0MGFPht83wUBUAhwlf2NE8sDf/GgFKiPYA7BG4czjZ1eZg1BiTg5OFQBVAkA5ggUPAd6cknjaQi1AY+FjYNcR7zk1tUmMhfT+OL25CtasaNACjsMPkTdwXUX9Sc56jjvgc2k9GuWsMTvWMWU1CTT3A9YzKzqGH8gDzQ2F6583z+1ghn4KSBkIpPTDLaQ9RAvqURJLFmNPoWdl3OuYENVH+VqdN2e5AvB/NdHNQT6tBVXUFGrVKLw/VQ2iAOxFLa8AFNswvfUHc9sV6aohpRWPqmEpEciaCLJ8T8u5Iweypgq/ARf9NlbhAPxuWBZN6LpzIN9rNh89UdX1xD3i40s2+7x+vRZSGawR8dvqoPaOamyDGkGpjErw1z3sSuSW5hr6gRNkz+OFbW5pcFqVAWelRd9POLdqhCuT1TFstba0qiGPAd2DZveo2z1sd4/73ReO/itP76Wr/9rXffHsv/r2X767rv//ACoz7PUyPvL9AAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEWLnpdQbmh5kIkuUUri49y4wrsYQz1qg30+YFosUkwjS0X7+fLt7OUAAADS1tAeR0EAf38sUUwsUkwsUk3CysNLa2Svu7RhfHYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACjxECSAAAAGHRSTlP///8W///////+////AP//AkTaif/////PjG1sAAAA+klEQVR42oWTQRaDIAxEI0ptJgi2ot7/pg3YRSug2aBv/huSkNA0T/3y5kq8l15FmqcXN+M1zXSlJ4J6voyelmtgoVN+OGdKv2LIcviDfgA8KfrB+a1DFcDohHi1IkKoAFiT8gAP4sSgBAKpsIERj7N02JNDOACLWg4U849PV4RqFSkeycjWy9RYdzO4aLgF6P0inlag7bBvysQnGkBKYtMkfbWTyM5arnMyouxDZ/MjoBO1oFA6DJKdD8AUgD6FE6cWwXw/CgevDkBIZ/WxsHqJ3HWqD2O1D2Bjvdd5MYxGJ49ZQ/hrzWloUQ7t7djfLs7t6t0v7836fwDtWCa7vAA7wgAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5th Grade Hub</title>
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#2C524C; --brand-soft:#4A736C; --on-brand:#FFFFFF;
+    --lit:#46579E; --math:#BC5A38; --week:#2C524C; --ss:#A9761F; --sci:#2E7D6B; --sbac:#6E4A86;
+    --now-tint:#E4EDEA;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 8px 24px rgba(35,37,44,.06);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#7FB3AA; --brand-soft:#9AC7BF; --on-brand:#12211E;
+      --lit:#8C9AD8; --math:#E38A65; --week:#7FB3AA; --ss:#D6A94F; --sci:#6FC0AC; --sbac:#C9A3DC;
+      --now-tint:#20302C;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 10px 30px rgba(0,0,0,.3);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#7FB3AA; --brand-soft:#9AC7BF; --on-brand:#12211E;
+    --lit:#8C9AD8; --math:#E38A65; --week:#7FB3AA; --ss:#D6A94F; --sci:#6FC0AC; --sbac:#C9A3DC;
+    --now-tint:#20302C;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 10px 30px rgba(0,0,0,.3);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.6rem,5vw,3.6rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:3px; border-radius:6px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+  
+  /* masthead */
+  .mast{margin-bottom:2rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase;}
+  .mast .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);}
+  .mast h1{font-size:clamp(3rem,10vw,5.5rem); line-height:.98; margin:.4rem 0 .3rem; letter-spacing:-.02em;}
+  .mast .sub{font-size:1.1rem; color:var(--ink-soft); max-width:56ch;}
+  
+  /* live now hero */
+  .now{display:block; background:var(--surface); border:1px solid var(--line); border-left:6px solid var(--week); border-radius:16px; padding:1.3rem 1.5rem 1.4rem; box-shadow:var(--shadow); margin-bottom:2.6rem;}
+  .now:hover{border-color:var(--brand-soft);}
+  .now .tag{display:flex; align-items:center; gap:.5rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--week); font-weight:500; margin-bottom:.5rem;}
+  .now .tag .live{width:7px;height:7px;border-radius:50%;background:var(--week); animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.now .tag .live{animation:none}}
+  .now .wk{font-family:"Fraunces",serif; font-size:1.7rem; color:var(--ink); margin-bottom:.1rem;}
+  .now .dates{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-faint); margin-bottom:1rem;}
+  .now .lanes{display:grid; grid-template-columns:1fr 1fr; gap:.9rem;}
+  .now .lane{border-radius:11px; padding:.75rem .9rem; background:var(--surface-2); border:1px solid var(--line-soft);}
+  .now .lane .lh{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.25rem;}
+  .now .lane.lit .lh{color:var(--lit);} .now .lane.math .lh{color:var(--math);}
+  .now .lane .lv{font-size:.96rem; color:var(--ink);}
+  .now .assess{margin-top:.9rem; display:flex; flex-wrap:wrap; gap:.35rem; align-items:center;}
+  .now .assess .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint);}
+  .now .assess .pill{font-family:"IBM Plex Mono",monospace; font-size:11px; background:var(--now-tint); color:var(--week); border:1px solid color-mix(in srgb,var(--week) 30%,transparent); border-radius:20px; padding:.12rem .55rem;}
+  .now .assess .none{font-size:12px; color:var(--ink-faint); font-style:italic;}
+  .now .go{margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--brand); display:inline-flex; align-items:center; gap:.4rem;}
+  
+  /* explore cards */
+  .eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:1rem;}
+  .cards{display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; margin-bottom:2.8rem;}
+  .card{display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:15px; padding:1.2rem 1.2rem 1.3rem; box-shadow:var(--shadow); border-top:4px solid var(--ac); transition:transform .15s ease, border-color .15s ease;}
+  .card:hover{transform:translateY(-3px); border-color:var(--ac);}
+  .card.lit{--ac:var(--lit)} .card.math{--ac:var(--math)} .card.week{--ac:var(--week)} .card.ss{--ac:var(--ss)} .card.sci{--ac:var(--sci)} .card.sbac{--ac:var(--sbac)}
+  .card .ci{font-size:1.4rem; margin-bottom:.5rem;}
+  .card h3{font-size:1.35rem; margin-bottom:.3rem;}
+  .card .cd{font-size:.9rem; color:var(--ink-soft); line-height:1.5; flex:1;}
+  .card .cmeta{margin-top:.9rem; display:flex; gap:.3rem; flex-wrap:wrap;}
+  .card .cmeta .m{font-family:"IBM Plex Mono",monospace; font-size:10.5px; padding:.12rem .45rem; border-radius:6px; color:var(--ac); background:color-mix(in srgb,var(--ac) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--ac) 28%,transparent);}
+  .card .open{margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.04em; color:var(--ac); display:inline-flex; align-items:center; gap:.35rem;}
+  
+  /* upcoming / structure */
+  .next{background:var(--surface); border:1px dashed var(--line); border-radius:14px; padding:1.2rem 1.4rem; margin-bottom:2.4rem;}
+  .next h3{font-size:1.15rem; margin-bottom:.6rem;}
+  .next ul{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:.5rem .9rem;}
+  .next li{font-size:.9rem; color:var(--ink-soft); display:flex; gap:.5rem; align-items:baseline;}
+  .next li .s{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); border:1px solid var(--line); border-radius:5px; padding:.05rem .35rem; flex:none;}
+  
+  .foot{border-top:1px solid var(--line); padding-top:1.4rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:76ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+  .foot a{color:var(--brand);}
+  
+  @media (max-width:760px){
+    .now .lanes{grid-template-columns:1fr;}
+    .cards{grid-template-columns:1fr;}
+    .next ul{grid-template-columns:1fr;}
+  }
+    .card.soon{opacity:.6;cursor:default;} .card.soon:hover{transform:none;box-shadow:none;} .card.soon .open{font-style:italic;}
+  .now.tests .lanes{display:none;}
+</style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Grade 5 curriculum hub: literacy, math and this week, testing windows, SBAC, assessments and small-group resources.</h2>
+
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> Bridgeport Public Schools · 2026–27</div>
+    <h1>5th Grade Hub</h1>
+    <p class="sub">One place for the Grade 5 year: literacy and math from the district's own Grade 5 plans, this week on one track, every test window and what each test asks, and the small-group toolkit.</p>
+  </header>
+
+  <a class="now" id="nowcard" href="grade5-week.html">
+    <div class="tag"><span class="live"></span> <span id="nowtag">This week</span></div>
+    <div class="wk" id="nowweek">Week 16</div>
+    <div class="dates" id="nowdates">Dec 7 – 11</div>
+    <div class="lanes">
+      <div class="lane lit"><div class="lh">Literacy</div><div class="lv" id="nowlit">Unit 3 · Realistic Fiction</div></div>
+      <div class="lane math"><div class="lh">Math</div><div class="lv" id="nowmath">Module 8: Understand Multiplication of Fractions → Module 9: Apply Multiplication of Mixed Numbers</div></div>
+    </div>
+    <div class="assess" id="nowassess"><span class="lbl">Testing</span><span class="pill">Reading FIAB · Make &amp; Support Inferences — Informational</span></div>
+    <div class="go">Open the full week-by-week track →</div>
+  </a>
+
+  <div class="eyebrow">The three views</div>
+  <div class="cards" style="margin-bottom:2.2rem;">
+    <a class="card lit" href="grade5-literacy.html">
+      <div class="ci">📖</div>
+      <h3>Literacy</h3>
+      <div class="cd">Wonders Grade 5 and the extended writing projects: the whole year, quarter by quarter, all six units with their Teacher Edition parts, and week by week through Unit 3.</div>
+      <div class="cmeta"><span class="m">6 units</span><span class="m">18 genre studies</span><span class="m">18 weeks</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card math" href="grade5-math.html">
+      <div class="ci">➗</div>
+      <h3>Math</h3>
+      <div class="cd">HMH Into Math Grade 5 in the district&#x27;s order: the year, each quarter with real dates and standards, all 20 modules, and every lesson opening its page in the Teacher and Student Editions.</div>
+      <div class="cmeta"><span class="m">20 modules</span><span class="m">98 lessons</span><span class="m">TE + SE pages</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card week" href="grade5-week.html">
+      <div class="ci">🧭</div>
+      <h3>This Week</h3>
+      <div class="cd">Both subjects on one week-by-week track for the whole year, with every testing window, opening on the current school week.</div>
+      <div class="cmeta"><span class="m">43 weeks</span><span class="m">Live</span></div>
+      <div class="open">Open →</div>
+    </a>
+  </div>
+
+  <div class="eyebrow">SBAC and testing</div>
+  <div class="cards" style="margin-bottom:2.2rem;">
+    <a class="card sbac" href="grade5-interim-calendar.html">
+      <div class="ci">🗓️</div>
+      <h3>IAB &amp; FIAB Calendar</h3>
+      <div class="cd">Grade 5 reading and math interim blocks on one month-by-month calendar, each on its district test window, plus a list of every window for Grades 3–6.</div>
+      <div class="cmeta"><span class="m">12 Grade 5 blocks</span><span class="m">Grades 3–6 list</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card sbac" href="grade5-sbac-guide.html">
+      <div class="ci">📘</div>
+      <h3>SBAC Guide</h3>
+      <div class="cd">The short version: what each Grade 5 test checks, when it is, and what to teach first.</div>
+      <div class="cmeta"><span class="m">start here</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card week" href="grade5-assessment.html">
+      <div class="ci">📋</div>
+      <h3>Assessments</h3>
+      <div class="cd">Every testing window — DIBELS, QPS, FIAB, IAB, SBAC, Science Quarterly — with what each one measures and which is next.</div>
+      <div class="cmeta"><span class="m">23 windows</span><span class="m">live marker</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card week" href="grade5-assessment.html#materials">
+      <div class="ci">🗂️</div>
+      <h3>Testing Materials</h3>
+      <div class="cd">DIBELS benchmark forms, progress monitoring (forms and dates), the fluency (ORF) passages and QPS, each form with its scoring copy right after it.</div>
+      <div class="cmeta"><span class="m">DIBELS</span><span class="m">progress monitoring</span><span class="m">fluency</span><span class="m">QPS</span></div>
+      <div class="open">Open →</div>
+    </a>
+  </div>
+
+  <div class="eyebrow">Small groups</div>
+  <div class="cards" style="margin-bottom:2.2rem;">
+    <a class="card lit" href="grade5-routines.html">
+      <div class="ci">🧰</div>
+      <h3>Small-Group Toolkit</h3>
+      <div class="cd">Everything from HILL&#x27;s small-group training (Grades 3–6) in one place: which plan fits each group, the steps to teach, every routine with its card and videos, and the files.</div>
+      <div class="cmeta"><span class="m">3 plans</span><span class="m">15 routines</span><span class="m">14 files</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card lit" href="open.html#f=1/b09adabdb25ccf573fe29dfdf98e01ba&amp;t=HILL%20Training%20Notes" data-hq-private="1" title="Opens with the hub password">
+      <div class="ci">📝</div>
+      <h3>🔒 HILL Training Notes</h3>
+      <div class="cd">A teacher&#x27;s summary of HILL&#x27;s six Small Group Training courses for the intermediate grades, course by course.</div>
+      <div class="cmeta"><span class="m">6 courses</span></div>
+      <div class="open">Open →</div>
+    </a>
+  </div>
+
+  <div class="eyebrow">Teaching resources</div>
+  <div class="cards" style="margin-bottom:2.2rem;">
+    <a class="card math" href="grade5-unitplans.html">
+      <div class="ci">📐</div>
+      <h3>Unit Plans</h3>
+      <div class="cd">Every Grade 5 math unit plan, mapped onto this year&#x27;s module order: the 2026–27 module plans, plus the older 2024–25 plans, slides, intellectual prep and exit tickets, all saved as PDFs.</div>
+      <div class="cmeta"><span class="m">20 modules</span><span class="m">2026–27 + 2024–25</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card week" href="grade5-library.html">
+      <div class="ci">🗄️</div>
+      <h3>District Library</h3>
+      <div class="cd">Every other Grade 5 file in the district warehouse, saved as PDFs: last year&#x27;s reading and social studies unit plans, math lesson slides, SEL, technology, multilingual supports and more.</div>
+      <div class="cmeta"><span class="m">196 files</span><span class="m">8 subjects</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card math" href="grade5-lessons.html">
+      <div class="ci">🧮</div>
+      <h3>Lessons</h3>
+      <div class="cd">Every Grade 5 math lesson&#x27;s I Can, learning and language objectives and vocabulary, with its homework page and book pages.</div>
+      <div class="cmeta"><span class="m">98 lessons</span><span class="m">20 modules</span></div>
+      <div class="open">Open →</div>
+    </a>
+  </div>
+
+  <div class="eyebrow">Other subjects</div>
+  <div class="cards">
+    <a class="card sci" href="grade5-science.html">
+      <div class="ci">🔬</div>
+      <h3>Science</h3>
+      <div class="cd">The Grade 5 district science units by quarter: lessons, NGSS codes, weekly vocabulary and assessments.</div>
+      <div class="cmeta"><span class="m">4 units</span><span class="m">NGSS</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card ss" href="grade5-socialstudies.html">
+      <div class="ci">🌎</div>
+      <h3>Social Studies</h3>
+      <div class="cd">Early America in four units, one per quarter, with Units 1 and 2 in full: standards, essential questions, what students will know and do, and vocabulary; plus last year&#x27;s plans for all four.</div>
+      <div class="cmeta"><span class="m">4 units</span><span class="m">2 in full</span></div>
+      <div class="open">Open →</div>
+    </a>
+  </div>
+
+  <p class="foot"><b>Where this comes from.</b> Test windows: the district's ELA Grades 3–8 FIAB/IAB/SBAC schedule (updated 7/29/2026) and Math IAB Schedule 26.27 (read Nov 18, 2026). SBAC: the Grade 5 knowledge base and the Smarter Balanced item portal. Small groups: HILL for Literacy's Small Group Training for Intermediate Grades. Literacy, Math and This Week: the district's Grade 5 ELA and math pacing guides, Week at a Glance (Quarters 1–2) and module plans, from the Curriculum Warehouse (Dec 4, 2026). Lessons: the HMH Into Math Grade 5 Teacher Edition. Science: the district's Grade 5 science Scope &amp; Sequence (SY 2025–26). Social studies: the Grade 5 pacing calendar and Unit 1–2 planning organizers (2026–27). Unit plans: the 2026–27 module plans and the 2024–25 warehouse folders. Built Dec 5, 2026 by <code>tools/build-hub.py</code>.</p>
+</div>
+<script>
+(function(){
+  var W=[["2026-09-08", "2026-09-11", "QPS"], ["2026-09-22", "2026-10-06", "BOY DIBELS"], ["2026-09-28", "2026-10-02", "Reading FIAB · Make & Support Inferences — Literary"], ["2026-10-19", "2026-10-23", "Reading IAB · Read Literary Text"], ["2026-10-21", "2026-10-27", "Math FIAB · Volume"], ["2026-11-09", "2026-11-13", "Science Quarterly Assessment"], ["2026-11-17", "2026-11-23", "Math FIAB · Add & Subtract Equivalent Fractions"], ["2026-12-07", "2026-12-11", "Reading FIAB · Make & Support Inferences — Informational"], ["2027-01-11", "2027-01-15", "Reading IAB · Read Informational Text"], ["2027-01-11", "2027-01-25", "MOY DIBELS"], ["2027-01-25", "2027-01-29", "QPS"], ["2027-01-25", "2027-01-29", "Science Quarterly Assessment"], ["2027-01-28", "2027-02-03", "Math IAB · Number & Operations — Fractions"], ["2027-02-08", "2027-02-19", "Reading FIAB · Make & Support Inferences — Literary"], ["2027-02-26", "2027-03-04", "Math IAB · Number & Operations in Base Ten"], ["2027-03-01", "2027-03-05", "Reading FIAB · Research: Use Evidence"], ["2027-03-15", "2027-03-19", "Reading IAB · Research"], ["2027-03-22", "2027-05-28", "NGSS Science Assessment (state)"], ["2027-03-25", "2027-03-31", "Math FIAB · Operations with Whole Numbers & Decimals"], ["2027-04-05", "2027-04-09", "Science Quarterly Assessment"], ["2027-04-19", "2027-04-19", "SBAC Performance Task practice"], ["2027-05-17", "2027-05-28", "EOY DIBELS"], ["2027-05-27", "2027-06-01", "QPS"]], WK=[{"m": "2026-08-24", "f": "2026-08-28", "l": "Unit 1 · Narrative Nonfiction", "t": "Math Class Procedures", "d": "Aug 24 – 28", "n": "Week 1"}, {"m": "2026-08-31", "f": "2026-09-04", "l": "Unit 1 · Narrative Nonfiction", "t": "Module 1: Whole Number Place Value and Multiplication", "d": "Aug 31 – Sep 4", "n": "Week 2"}, {"m": "2026-09-07", "f": "2026-09-11", "l": "Unit 1 · Narrative Nonfiction", "t": "Module 1: Whole Number Place Value and Multiplication", "d": "Sep 7 – 11", "n": "Week 3"}, {"m": "2026-09-14", "f": "2026-09-18", "l": "Unit 1 · Narrative Nonfiction and Realistic Fiction", "t": "Module 1: Whole Number Place Value and Multiplication → Module 2: Understand Division of Whole Numbers", "d": "Sep 14 – 18", "n": "Week 4"}, {"m": "2026-09-21", "f": "2026-09-25", "l": "Unit 1 · Realistic Fiction", "t": "Module 2: Understand Division of Whole Numbers", "d": "Sep 21 – 25", "n": "Week 5"}, {"m": "2026-09-28", "f": "2026-10-02", "l": "Unit 1 · Realistic Fiction and Argumentative Text", "t": "Module 3: Practice Division of Whole Numbers", "d": "Sep 28 – Oct 2", "n": "Week 6"}, {"m": "2026-10-05", "f": "2026-10-09", "l": "Unit 1 · Argumentative Text and EWP Narrative Essay Day 1 and 2", "t": "Module 3: Practice Division of Whole Numbers → Module 5: Volume", "d": "Oct 5 – 9", "n": "Week 7"}, {"m": "2026-10-12", "f": "2026-10-16", "l": "Unit 2 · EWP Narrative Essay Day 3-5 and Expository Text", "t": "Module 5: Volume", "d": "Oct 12 – 16", "n": "Week 8"}, {"m": "2026-10-19", "f": "2026-10-23", "l": "Unit 2 · Expository Text", "t": "Module 5: Volume → Module 6: Add/Sub Fractions with Unlike Denominators", "d": "Oct 19 – 23", "n": "Week 9"}, {"m": "2026-10-26", "f": "2026-10-30", "l": "Unit 2 · Expository Text and Folktale", "t": "Module 6: Add/Sub Fractions with Unlike Denominators", "d": "Oct 26 – 30", "n": "Week 10"}, {"m": "2026-11-02", "f": "2026-11-06", "l": "Unit 2 · Folktale FIRST WEEK of QUARTER 2", "t": "Module 6: Add/Sub Fractions with Unlike Denominators → Module 7: Add/Sub Fractions and Mixed Numbers", "d": "Nov 2 – 6", "n": "Week 11"}, {"m": "2026-11-09", "f": "2026-11-13", "l": "Unit 2 · Folktale", "t": "Module 7: Add/Sub Fractions and Mixed Numbers", "d": "Nov 9 – 13", "n": "Week 12"}, {"m": "2026-11-16", "f": "2026-11-20", "l": "Unit 2 · Poetry", "t": "Module 7: Add/Sub Fractions and Mixed Numbers → Module 8: Understand Multiplication of Fractions", "d": "Nov 16 – 20", "n": "Week 13"}, {"m": "2026-11-23", "f": "2026-11-27", "l": "Unit 2 · Poetry", "t": "Module 8: Understand Multiplication of Fractions", "d": "Nov 23 – 27", "n": "Week 14"}, {"m": "2026-11-30", "f": "2026-12-04", "l": "Unit 2 · EWP: Expository Essay", "t": "Module 8: Understand Multiplication of Fractions", "d": "Nov 30 – Dec 4", "n": "Week 15"}, {"m": "2026-12-07", "f": "2026-12-11", "l": "Unit 3 · Realistic Fiction", "t": "Module 8: Understand Multiplication of Fractions → Module 9: Apply Multiplication of Mixed Numbers", "d": "Dec 7 – 11", "n": "Week 16"}, {"m": "2026-12-14", "f": "2026-12-18", "l": "Unit 3 · Realistic Fiction", "t": "Module 9: Apply Multiplication of Mixed Numbers → Module 10: Understand Division with Whole Numbers and Unit Fractions", "d": "Dec 14 – 18", "n": "Week 17"}, {"m": "2026-12-21", "f": "2026-12-25", "l": "Unit 3 · Realistic Fiction", "t": "Module 10: Understand Division with Whole Numbers and Unit Fractions", "d": "Dec 21 – 25", "n": "Week 18"}, {"m": "2026-12-28", "f": "2027-01-01", "l": "Nothing listed for this week", "t": "Module 10: Understand Division with Whole Numbers and Unit Fractions", "d": "Dec 28 – Jan 1", "n": "Week 19"}, {"m": "2027-01-04", "f": "2027-01-08", "l": "Unit 3 · Biography", "t": "Module 10: Understand Division with Whole Numbers and Unit Fractions", "d": "Jan 4 – 8", "n": "Week 20"}, {"m": "2027-01-11", "f": "2027-01-15", "l": "Unit 3 · Biography", "t": "Module 10: Understand Division with Whole Numbers and Unit Fractions → Module 11: Divide with Whole Numbers and Unit Fractions", "d": "Jan 11 – 15", "n": "Week 21"}, {"m": "2027-01-18", "f": "2027-01-22", "l": "Unit 3 · Argumentative Text", "t": "Module 11: Divide with Whole Numbers and Unit Fractions", "d": "Jan 18 – 22", "n": "Week 22"}, {"m": "2027-01-25", "f": "2027-01-29", "l": "Unit 4: What We Notice and Why It Matters", "t": "Module 11: Divide with Whole Numbers and Unit Fractions → Module 13: Decimal Place Value", "d": "Jan 25 – 29", "n": "Week 23"}, {"m": "2027-02-01", "f": "2027-02-05", "l": "Unit 4: What We Notice and Why It Matters", "t": "Module 13: Decimal Place Value", "d": "Feb 1 – 5", "n": "Week 24"}, {"m": "2027-02-08", "f": "2027-02-12", "l": "Unit 4: What We Notice and Why It Matters", "t": "Module 13: Decimal Place Value → Module 14: Add and Subtract Decimals", "d": "Feb 8 – 12", "n": "Week 25"}, {"m": "2027-02-15", "f": "2027-02-19", "l": "Unit 4: What We Notice and Why It Matters", "t": "Module 14: Add and Subtract Decimals", "d": "Feb 15 – 19", "n": "Week 26"}, {"m": "2027-02-22", "f": "2027-02-26", "l": "Unit 4: What We Notice and Why It Matters", "t": "Module 14: Add and Subtract Decimals", "d": "Feb 22 – 26", "n": "Week 27"}, {"m": "2027-03-01", "f": "2027-03-05", "l": "Unit 4: What We Notice and Why It Matters", "t": "Module 15: Multiply Decimals and Whole Numbers", "d": "Mar 1 – 5", "n": "Week 28"}, {"m": "2027-03-08", "f": "2027-03-12", "l": "Unit 5: Changing Worlds", "t": "Module 15: Multiply Decimals and Whole Numbers", "d": "Mar 8 – 12", "n": "Week 29"}, {"m": "2027-03-15", "f": "2027-03-19", "l": "Unit 5: Changing Worlds", "t": "Module 15: Multiply Decimals and Whole Numbers → Module 16: Multiply Decimals", "d": "Mar 15 – 19", "n": "Week 30"}, {"m": "2027-03-22", "f": "2027-03-26", "l": "Unit 5: Changing Worlds", "t": "Module 16: Multiply Decimals", "d": "Mar 22 – 26", "n": "Week 31"}, {"m": "2027-03-29", "f": "2027-04-02", "l": "Unit 5: Changing Worlds", "t": "Module 17: Divide Decimals", "d": "Mar 29 – Apr 2", "n": "Week 32"}, {"m": "2027-04-05", "f": "2027-04-09", "l": "Unit 5: Changing Worlds", "t": "Module 17: Divide Decimals", "d": "Apr 5 – 9", "n": "Week 33"}, {"m": "2027-04-12", "f": "2027-04-16", "l": "SPRING break – NO SCHOOL (no school)", "t": "SPRING break – NO SCHOOL (no school)", "d": "Apr 12 – 16", "n": "Week 34"}, {"m": "2027-04-19", "f": "2027-04-23", "l": "Unit 5: Changing Worlds", "t": "SBAC Performance Task Practice → Module 12: Customary Measurement", "d": "Apr 19 – 23", "n": "Week 35"}, {"m": "2027-04-26", "f": "2027-04-30", "l": "Unit 6: Our World, Our Role", "t": "Module 12: Customary Measurement → Module 18: Customary and Metric Measurement", "d": "Apr 26 – 30", "n": "Week 36"}, {"m": "2027-05-03", "f": "2027-05-07", "l": "Unit 6: Our World, Our Role", "t": "Module 18: Customary and Metric Measurement → Module 20: Classify 2D Figures", "d": "May 3 – 7", "n": "Week 37"}, {"m": "2027-05-10", "f": "2027-05-14", "l": "Unit 6: Our World, Our Role", "t": "Module 20: Classify 2D Figures", "d": "May 10 – 14", "n": "Week 38"}, {"m": "2027-05-17", "f": "2027-05-21", "l": "Unit 6: Our World, Our Role", "t": "Module 20: Classify 2D Figures → Module 19: Graphs and Patterns", "d": "May 17 – 21", "n": "Week 39"}, {"m": "2027-05-24", "f": "2027-05-28", "l": "Unit 6: Our World, Our Role", "t": "Module 19: Graphs and Patterns → Module 4: Expressions", "d": "May 24 – 28", "n": "Week 40"}, {"m": "2027-05-31", "f": "2027-06-04", "l": "Unit 6: Our World, Our Role → June: EOY or Extension Projects; Continue small group foundation skills lessons", "t": "Module 4: Expressions", "d": "May 31 – Jun 4", "n": "Week 41"}, {"m": "2027-06-07", "f": "2027-06-11", "l": "June: EOY or Extension Projects; Continue small group foundation skills lessons", "t": "Module 4: Expressions", "d": "Jun 7 – 11", "n": "Week 42"}, {"m": "2027-06-14", "f": "2027-06-18", "l": "June: EOY or Extension Projects; Continue small group foundation skills lessons", "t": "Nothing listed for this week", "d": "Jun 14 – 18", "n": "Week 43"}];
+  function key(d){ var m=d.getMonth()+1, x=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x; }
+  function txt(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+  try{
+    var t=key(new Date()), cur=null, next=null;
+    for(var i=0;i<WK.length;i++){
+      if(t>=WK[i].m && t<=WK[i].f){ cur=WK[i]; break; }
+      if(t<WK[i].m){ next=WK[i]; break; }
+    }
+    var w=cur||next||WK[WK.length-1];
+    txt('nowtag', cur ? 'This week' : (next ? 'Next school week' : 'After this calendar'));
+    txt('nowweek', w.n); txt('nowdates', w.d); txt('nowlit', w.l); txt('nowmath', w.t);
+    var box=document.getElementById('nowassess'); if(!box) return;
+    box.innerHTML='<span class="lbl">Testing</span>';
+    var n=0;
+    W.forEach(function(x){ if(x[0]<=w.f && x[1]>=w.m){ var s=document.createElement('span'); s.className='pill'; s.textContent=x[2]; box.appendChild(s); n++; } });
+    if(!n){ var x=document.createElement('span'); x.className='none'; x.textContent='none this week'; box.appendChild(x); }
+  }catch(err){ txt('nowdates','(live week unavailable — open the weekly track below)'); }
+})();
+</script>
+</body>
+</html>
