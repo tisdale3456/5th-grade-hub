@@ -22,6 +22,9 @@
   label.r{display:flex;gap:.45rem;align-items:center;color:var(--soft);flex-basis:100%}
   #msg{min-height:1.5em;color:var(--ink)}
   iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
+  /* 12/6/2026 (Marcos: "the links for the mm tests only open one page on cell phone"): iPhones and iPads draw only a picture of
+     page 1 of a PDF inside a page, in every browser. On a phone a bar opens the PDF by itself, where every page shows. */
+  #phonebar{position:fixed;left:0;right:0;top:0;z-index:2;display:block;padding:.75rem 1rem;background:var(--brand);color:var(--ground);font-weight:600;text-align:center;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -40,9 +43,11 @@
   <p id="forgetline" hidden><a id="forget" href="#">Forget the password on this computer</a></p>
 </main>
 <iframe id="pdf" title="PDF"></iframe>
+<a id="phonebar" href="#" target="_blank" hidden>On a phone only page 1 shows here. Tap to open all pages ↗</a>
 <script>
 (function(){
   var SALT='fe28263f5d1e33a053c76eb994c48b97', CHECK='e3032c43aa39879d1db1c9d99e2f8d68', SITES=["https://tisdale3456.github.io/5th-grade-files-1/", "https://tisdale3456.github.io/5th-grade-files-2/", "https://tisdale3456.github.io/5th-grade-files-3/"], ADMIN={"salt": "2cd140985a654ba079647c3146c611b0", "wrap": "75540f50d2404708e52a40d9d1e3e154c6bdd9ac0e4a1eccc4fe8fa0d001a6ae826abe76aa81b4883000d1369e31e1d890c349e3de506f8ab2513170"};   // ADMIN: null, or this hub's key sealed with the administrator password (set-admin-password.js)
+  var PHONE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);   // iPads say Macintosh
   var $=function(i){ return document.getElementById(i); }, q=new URLSearchParams(location.hash.slice(1)), f=(q.get('f')||'').match(/^(\d+)\/([0-9a-f]{32})(?:\.(\d+))?$/), NAME='key-'+SALT.slice(0,12);
   if(q.get('t')){ document.title=q.get('t'); $('name').textContent=q.get('t'); }
   function hex(s){ var a=new Uint8Array(s.length/2); for(var i=0;i<a.length;i++) a[i]=parseInt(s.substr(i*2,2),16); return a; }
@@ -73,7 +78,8 @@
       var u=URL.createObjectURL(new Blob([d],{type:isPdf?'application/pdf':save?'application/octet-stream':'text/html;charset=utf-8'}));
       if(save){ var a=$('save'); a.setAttribute('href',u); a.setAttribute('download',(q.get('t')||'file')+'.'+x); $('saveline').hidden=false; $('f').hidden=true; $('tip').hidden=true; $('box').hidden=false; a.click(); say('Downloaded. Look in your Downloads folder.'); return; }
       var pg=q.get('p'), at=q.get('a');
-      $('pdf').setAttribute('src',u+(isPdf?'#'+(/^\d+$/.test(pg||'')?'page='+pg+'&':'')+'view=FitH':at?'#'+encodeURIComponent(at):'')); $('pdf').style.display='block'; $('box').hidden=true; say(''); }); }
+      $('pdf').setAttribute('src',u+(isPdf?'#'+(/^\d+$/.test(pg||'')?'page='+pg+'&':'')+'view=FitH':at?'#'+encodeURIComponent(at):'')); $('pdf').style.display='block'; $('box').hidden=true; say('');
+      if(isPdf&&PHONE){ var b=$('phonebar'); b.setAttribute('href',u); if(/^\d+$/.test(pg||'')) b.textContent='On a phone only page 1 shows here. Tap to open all pages ↗ (this link is page '+pg+')'; b.hidden=false; } }); }
   function fail(x){ ask(); var m=x&&x.message; say(m==='password'?'That password did not work. Check “Show what I type” to see it, then try again.':m==='link'?'This link is not complete. Go back to the hub and click it again.':m==='file'?'The file could not be loaded. Check the internet and try again.':'This file could not be opened. Type the hub password again.'); }
   $('f').addEventListener('submit',function(e){ e.preventDefault(); var p=$('p').value; if(!p){ say('Type the password first.'); return; } say('Opening…');
     derive(p).then(function(k){ $('p').value=''; return ($('keep').checked ? db(function(s){ return s.put(k,NAME); }).catch(function(){}) : Promise.resolve()).then(function(){ return show(k); }); }).catch(fail); });
