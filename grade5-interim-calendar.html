@@ -166,25 +166,94 @@
     .months{grid-template-columns:repeat(3,minmax(0,1fr));}
   }
   </style>
-<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<!-- hq-theme-switch:start · A− / A+ text size and the Auto / Light / Dark button, both remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
 <script>
-(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+(function(){var r=document.documentElement;
+  try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')r.setAttribute('data-theme',t);}catch(e){}
+  try{var s=localStorage.getItem('hq-size');if(/^(85|115|130|150|175)$/.test(s||''))r.setAttribute('data-hq-size',s);}catch(e){}
+})();
 </script>
 <style>
-  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
-    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
-    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+  /* Text size: the whole page grows or shrinks together (these pages mix px and rem sizes). The buttons keep their own size. */
+  html[data-hq-size="85"]{zoom:.85;} html[data-hq-size="115"]{zoom:1.15;} html[data-hq-size="130"]{zoom:1.3;}
+  html[data-hq-size="150"]{zoom:1.5;} html[data-hq-size="175"]{zoom:1.75;}
+  html[data-hq-size="85"] .hq-tools{zoom:1.17647;} html[data-hq-size="115"] .hq-tools{zoom:.869565;} html[data-hq-size="130"] .hq-tools{zoom:.769231;}
+  html[data-hq-size="150"] .hq-tools{zoom:.666667;} html[data-hq-size="175"] .hq-tools{zoom:.571429;}
+  .hq-tools{position:fixed; right:14px; bottom:14px; z-index:60; display:flex; flex-direction:column; align-items:stretch; gap:8px; width:88px;}
+  .hq-sizes{display:flex; flex-direction:column; gap:8px;}
+  .hq-size{width:100%; height:36px; padding:0; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
+    font:700 16px/1 ui-rounded,"SF Pro Rounded",Nunito,"Public Sans",system-ui,sans-serif; color:var(--brand,#2C524C);
+    background:var(--surface,#fbfaf5); border:2.5px solid color-mix(in srgb,var(--brand,#2C524C) 32%,var(--surface,#fbfaf5)); border-radius:999px;
     box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
-  .hq-theme:hover{color:var(--ink,#23221e);}
-  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
-  .hq-theme .ic{font-size:14px; line-height:1;}
-  @media print{.hq-theme{display:none;}}
+  .hq-size:hover{border-color:var(--brand,#2C524C);}
+  .hq-size[aria-disabled="true"]{opacity:.45; cursor:default;}
+  .hq-size[aria-disabled="true"]:hover{border-color:color-mix(in srgb,var(--brand,#2C524C) 32%,var(--surface,#fbfaf5));}
+  .hq-theme{width:100%; height:36px; padding:0; box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:7px;
+    font:600 14px/1 ui-rounded,"SF Pro Rounded",Nunito,"Public Sans",system-ui,sans-serif; color:var(--brand,#2C524C);
+    background:var(--surface,#fbfaf5); border:2.5px solid color-mix(in srgb,var(--brand,#2C524C) 32%,var(--surface,#fbfaf5)); border-radius:999px;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{border-color:var(--brand,#2C524C);}
+  .hq-size:focus-visible,.hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{display:block; width:14px; height:14px;} .hq-theme .ic svg{display:block; width:100%; height:100%;}
+  .hq-say{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+  @media print{.hq-tools{display:none;} html[data-hq-size]{zoom:1 !important;}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', function(){
-  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  var root=document.documentElement, box=document.createElement('div');
+  box.className='hq-tools';
+
+  /* text size */
+  var SIZES=[85,100,115,130,150,175];
+  function savedSize(){ try{ var n=+localStorage.getItem('hq-size'); return SIZES.indexOf(n)>=0 ? n : 100; }catch(e){ return 100; } }
+  var want=savedSize(), size=want, row=document.createElement('div'), say=document.createElement('span');
+  row.className='hq-sizes'; row.setAttribute('role','group'); row.setAttribute('aria-label','Text size');
+  say.className='hq-say'; say.setAttribute('role','status');
+  function sizeButton(text, step, what){
+    var b=document.createElement('button'); b.type='button'; b.className='hq-size'; b.textContent=text;
+    b.addEventListener('click', function(){
+      var i=SIZES.indexOf(size)+step; if(i<0||i>=SIZES.length) return;
+      var keep=topLine(), old=size, pick=SIZES[i]; setSize(pick); full=size!==pick;
+      if(size!==old){ want=size; try{ if(want===100) localStorage.removeItem('hq-size'); else localStorage.setItem('hq-size', want); }catch(e){} }
+      less._show(); more._show(); if(keep && size!==old) backTo(keep);
+      say.textContent=full ? 'That is the biggest size that fits this screen.' : 'Text size '+size+'%';
+    });
+    b._show=function(){ var end=SIZES.indexOf(size)+step, stop=end<0||end>=SIZES.length||(step>0&&full);
+      b.setAttribute('aria-disabled', stop?'true':'false'); b.setAttribute('aria-label', what+' text');
+      b.title=(stop&&step>0) ? 'Biggest size that fits this screen ('+size+'%)' : what+' text (now '+size+'%)'; };
+    row.appendChild(b); return b;
+  }
+  /* the line nearest the top of the screen, so the page stays where you were reading */
+  function topLine(){
+    if(window.scrollY<40) return null;
+    var all=document.querySelectorAll('h1,h2,h3,h4,p,li,tr,summary,.card'), best=null;
+    for(var i=0;i<all.length;i++){ var q=all[i].getBoundingClientRect(); if(q.height>0 && q.top>=-4 && (!best || q.top<best.top)) best={el:all[i], top:q.top}; }
+    return best;
+  }
+  function backTo(line){ for(var i=0;i<12;i++){ var off=line.el.getBoundingClientRect().top-line.top; if(Math.abs(off)<1) return; window.scrollBy({top:off, behavior:'instant'}); } }
+  /* Bigger than 100%: use the biggest size up to the one picked that does not push the page wider than the screen (phones). */
+  var full=false;
+  function put(n){ if(n===100) root.removeAttribute('data-hq-size'); else root.setAttribute('data-hq-size', n); size=n; }
+  function wide(){ return root.scrollWidth/root.clientWidth; }
+  function setSize(n){
+    if(n<=100){ put(n); return; }
+    put(100); var usual=Math.max(1, wide())+.004;
+    for(var i=SIZES.indexOf(n); SIZES[i]>100; i--){ put(SIZES[i]); if(wide()<=usual) return; }
+    put(100);
+  }
+  function applySize(){ setSize(want); full=size!==want; less._show(); more._show(); }
+  var more=sizeButton('A+',1,'Bigger'), less=sizeButton('A−',-1,'Smaller');   /* stacked: bigger on top */
+  applySize();
+  var wait; window.addEventListener('resize', function(){ if(want<=100) return; clearTimeout(wait); wait=setTimeout(applySize, 200); });
+  window.addEventListener('load', function(){ if(want>100) applySize(); });
+
+  /* light / dark */
+  var MODES=['auto','light','dark'], ICON={
+    auto:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.75" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 1.25a6.75 6.75 0 0 0 0 13.5z" fill="currentColor"/></svg>',
+    light:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.4" fill="currentColor"/><path d="M8 .9v2M8 13.1v2M.9 8h2M13.1 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    dark:'<svg viewBox="0 0 16 16"><path d="M13.9 10.1A6.4 6.4 0 0 1 5.9 2.1a6.4 6.4 0 1 0 8 8z" fill="currentColor"/></svg>'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
   function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
-  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  function apply(m){ if(m==='auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', m); }
   var cur=saved(), b=document.createElement('button');
   b.type='button'; b.className='hq-theme';
   function show(){
@@ -198,8 +267,11 @@ document.addEventListener('DOMContentLoaded', function(){
     try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
     apply(cur); show();
   });
-  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
-  show(); document.body.appendChild(b);
+  window.addEventListener('storage', function(ev){
+    if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); }
+    if(ev.key==='hq-size'){ want=savedSize(); applySize(); }
+  });
+  show(); box.appendChild(row); box.appendChild(b); box.appendChild(say); document.body.appendChild(box);
 });
 </script>
 <!-- hq-theme-switch:end -->
